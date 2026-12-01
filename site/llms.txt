@@ -1,0 +1,18 @@
+# Panda — TeamSpeak 6 Music Bot
+
+> Lightweight, open-source TeamSpeak 6 & 3 music bot (.NET 10) with YouTube, SoundCloud, Spotify/Apple/Deezer link resolution, internet radio, local song library, 10-band EQ/effects, REST/SSE API, and a modern web panel.
+
+## Quick Links for AI Agents
+
+- [AI Agent Setup Runbook (Recommended starting point)](https://raw.githubusercontent.com/KaanBahaSever/panda/main/AGENT_SETUP.md): Deterministic, non-interactive installation instructions for Linux (systemd), Docker Compose, and Windows/macOS, plus verification and post-install security checks.
+- [Full Guide & Reference](https://raw.githubusercontent.com/KaanBahaSever/panda/main/docs/GUIDE.md): Complete chat commands (EN/TR/FR/DE), music sources, `config.json` schema, HTTPS/reverse-proxy/Cloudflare configuration, YouTube cookies, and REST/SSE API documentation.
+- [Contributing Guide](https://raw.githubusercontent.com/KaanBahaSever/panda/main/CONTRIBUTING.md): Local `.NET 10` development setup, repository map, `i18n-check.mjs` translation verification, and end-to-end test suite.
+- [GitHub Repository](https://github.com/KaanBahaSever/panda)
+- [Latest Release](https://github.com/KaanBahaSever/panda/releases/latest)
+
+## One-Line Non-Interactive Linux Install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/KaanBahaSever/panda/main/scripts/install.sh \
+  | sudo bash -s -- --server "<TS_SERVER_ADDRESS>" --port 8080
+```

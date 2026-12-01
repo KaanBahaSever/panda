@@ -3,7 +3,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", "docs/**", "assets/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "docs/**", "assets/**", "AGENT_SETUP.md", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -23,9 +23,12 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Add images
-        # The logo and screenshots live in assets/ and docs/ (the README uses them too).
-        run: mkdir -p site/img && cp assets/logo.svg assets/avatar.png docs/*.png site/img/
+      - name: Add images and agent setup
+        # Logo, screenshots, and agent runbook live in assets/, docs/, and repo root.
+        run: |
+          mkdir -p site/img
+          cp assets/logo.svg assets/avatar.png docs/*.png site/img/
+          cp AGENT_SETUP.md site/agent-setup.md
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
