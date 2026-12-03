@@ -684,7 +684,13 @@ async function loadBot() {
   $('no-bots').hidden = !!botId;
   if (!botId) { stopStream(); return; }
   try { setState(await api('GET', B('/state'))); }
-  catch (e) { if (e.status !== 404) throw e; await pickBot(); setState(await api('GET', B('/state'))); }   // it was removed
+  catch (e) {
+    if (e.status !== 404) throw e;
+    await pickBot();
+    $('no-bots').hidden = !!botId;
+    if (!botId) { stopStream(); $('offline').hidden = true; if ($('settings').open) $('settings').close(); return; }
+    setState(await api('GET', B('/state')));
+  }   // it was removed
   if ($('settings').open && settings && settingsBot !== botId) $('settings').close();
   startStream();
   if (statsBox.open) loadStats();   // open since the last visit: its "toggle" came before there was a state
