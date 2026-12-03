@@ -794,7 +794,12 @@ public sealed class AudioStream : IDisposable
 		FileStream? tee = null;
 		try
 		{
-			if (teePath != null) tee = File.Create(teePath);
+			if (teePath != null)
+			{
+				try { tee = File.Create(teePath); }
+				catch { tee = null; }
+			}
+			var teeOk = tee != null;
 			var src = yt.StandardOutput.BaseStream;
 			var dst = ff.StandardInput.BaseStream;
 			var ffAlive = true;
@@ -802,23 +807,48 @@ public sealed class AudioStream : IDisposable
 			int n;
 			while ((n = await src.ReadAsync(buffer)) > 0)
 			{
-				if (tee != null) await tee.WriteAsync(buffer.AsMemory(0, n));
-				if (!ffAlive) continue;
+				if (tee != null)
+				{
+					try { await tee.WriteAsync(buffer.AsMemory(0, n)); }
+					catch
+					{
+						teeOk = false;
+						try { await tee.DisposeAsync(); } catch { }
+						tee = null;
+					}
+				}
+				if (!ffAlive)
+				{
+					if (tee is null)
+					{
+						if (teeing) YouTube.Kill(yt);
+						break;
+					}
+					continue;
+				}
 				try { await dst.WriteAsync(buffer.AsMemory(0, n)); }
 				catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
 				{
 					ffAlive = false;
-					if (tee is null) break;
+					if (tee is null)
+					{
+						if (teeing) YouTube.Kill(yt);
+						break;
+					}
 				}
 			}
 			await yt.WaitForExitAsync();
-			complete = yt.ExitCode == 0;
+			complete = teeOk && yt.ExitCode == 0;
 		}
 		catch { }
 		finally
 		{
 			try { ff.StandardInput.Close(); } catch { }
-			if (tee != null) await tee.DisposeAsync();
+			if (tee != null)
+			{
+				try { await tee.DisposeAsync(); }
+				catch { complete = false; }
+			}
 			if (teeing)
 			{
 				yt.Dispose();
