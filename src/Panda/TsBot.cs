@@ -180,7 +180,18 @@ public sealed partial class TsBot : BackgroundService
 				}
 				else
 				{
-					await scheduler.InvokeAsync(() => client!.Disconnect());
+					using var wait = new CancellationTokenSource();
+					var disconnect = scheduler.InvokeAsync(() => client!.Disconnect());
+					if (await Task.WhenAny(disconnect, Task.Delay(TimeSpan.FromSeconds(3), wait.Token)) == disconnect)
+					{
+						wait.Cancel();
+						await disconnect;
+					}
+					else
+					{
+						await scheduler.Invoke(() => client!.Dispose());
+						_ = disconnect.ContinueWith(static t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted);
+					}
 					if (done == reconnect.Task) continue;
 					break;
 				}

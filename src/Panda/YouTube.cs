@@ -141,10 +141,10 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 			// opening the whole list would be slow and costly.
 			var url = input.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? input : "https://" + input;
 			var json = await RunJsonAsync(["--flat-playlist", "--playlist-items", "1", url], ct);
-			var first = json.TryGetProperty("entries", out var entries)
+			var first = json.TryGetProperty("entries", out var entries) && entries.ValueKind == JsonValueKind.Array
 				? entries.EnumerateArray().FirstOrDefault()
 				: json;
-			if (first.ValueKind != JsonValueKind.Object || !first.TryGetProperty("id", out var fid) || fid.GetString() is not { Length: 11 } firstId)
+			if (first.ValueKind != JsonValueKind.Object || !first.TryGetProperty("id", out var fid) || fid.ValueKind != JsonValueKind.String || fid.GetString() is not { Length: 11 } firstId)
 				throw new YouTubeException(PlaylistRegex().IsMatch(input) ? "playlist-empty" : "not-found");
 			track = FromJson(first, requestedBy);
 			if (track.Title.Length == 0)
@@ -230,9 +230,9 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 			return [];
 		var json = await RunJsonAsync(["--flat-playlist", $"{prefix}{Asked(count)}:{query}"], ct, youtube: false);
 		var list = new List<Track>();
-		if (json.TryGetProperty("entries", out var entries))
+		if (json.TryGetProperty("entries", out var entries) && entries.ValueKind == JsonValueKind.Array)
 			foreach (var e in entries.EnumerateArray())
-				if (FromSiteJson(e, requestedBy, null) is { } t) list.Add(t);
+				if (e.ValueKind == JsonValueKind.Object && FromSiteJson(e, requestedBy, null) is { } t) list.Add(t);
 		return Filtered(list, count);
 	}
 
@@ -247,9 +247,9 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 			: ["--skip-download", "--playlist-end", Math.Clamp(max, 1, 100).ToString(), url];
 		var json = await RunJsonAsync(args, ct, youtube);
 		var songs = new List<Track>();
-		if (json.TryGetProperty("entries", out var entries))
+		if (json.TryGetProperty("entries", out var entries) && entries.ValueKind == JsonValueKind.Array)
 			foreach (var e in entries.EnumerateArray())
-				if (!IsLiveJson(e) && !Unavailable(e) && (youtube ? (e.TryGetProperty("id", out var id) && id.GetString() is { Length: 11 } ? FromJson(e, "") : null) : FromSiteJson(e, "", null)) is { Title.Length: > 0 } t)
+				if (e.ValueKind == JsonValueKind.Object && !IsLiveJson(e) && !Unavailable(e) && (youtube ? (e.TryGetProperty("id", out var id) && id.ValueKind == JsonValueKind.String && id.GetString() is { Length: 11 } ? FromJson(e, "") : null) : FromSiteJson(e, "", null)) is { Title.Length: > 0 } t)
 					songs.Add(t);
 		var title = json.TryGetProperty("title", out var tt) && tt.ValueKind == JsonValueKind.String ? tt.GetString() : null;
 		return (title, songs);
@@ -257,13 +257,15 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 
 	// A list's private or deleted video: "[Private video]", or an availability other than public/unlisted.
 	static bool Unavailable(JsonElement e) =>
-		(e.TryGetProperty("title", out var t) && t.GetString() is "[Private video]" or "[Deleted video]")
+		(e.TryGetProperty("title", out var t) && t.ValueKind == JsonValueKind.String && t.GetString() is "[Private video]" or "[Deleted video]")
 		|| (e.TryGetProperty("availability", out var a) && a.ValueKind == JsonValueKind.String && a.GetString() is not ("public" or "unlisted"));
 
 	public async Task<Track> ResolveSiteAsync(string url, string requestedBy, CancellationToken ct = default)
 	{
 		var json = await RunJsonAsync(["--no-playlist", "--playlist-items", "1", "--skip-download", url], ct, youtube: false);
-		var first = json.TryGetProperty("entries", out var entries) ? entries.EnumerateArray().FirstOrDefault() : json;
+		var first = json.TryGetProperty("entries", out var entries) && entries.ValueKind == JsonValueKind.Array
+			? entries.EnumerateArray().FirstOrDefault()
+			: json;
 		if (first.ValueKind != JsonValueKind.Object || FromSiteJson(first, requestedBy, url) is not { } track)
 			throw new YouTubeException("not-found");
 		// A list only named its songs: ask for the song itself (length, picture).
@@ -285,9 +287,9 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 	static List<Track> VideoEntries(JsonElement json, string requestedBy)
 	{
 		var list = new List<Track>();
-		if (json.TryGetProperty("entries", out var entries))
+		if (json.TryGetProperty("entries", out var entries) && entries.ValueKind == JsonValueKind.Array)
 			foreach (var e in entries.EnumerateArray())
-				if (e.TryGetProperty("id", out var idEl) && idEl.GetString() is { Length: 11 })
+				if (e.ValueKind == JsonValueKind.Object && e.TryGetProperty("id", out var idEl) && idEl.ValueKind == JsonValueKind.String && idEl.GetString() is { Length: 11 })
 					list.Add(FromJson(e, requestedBy));
 		return list;
 	}
@@ -311,7 +313,9 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 		var channel = new[] { Str("artist"), Str("uploader"), Str("channel"), Str("creator") }.FirstOrDefault(s => s.Length > 0) ?? "";
 		var art = Str("thumbnail");
 		if (!Media.IsWebLink(art) && j.TryGetProperty("thumbnails", out var thumbs) && thumbs.ValueKind == JsonValueKind.Array)
-			art = thumbs.EnumerateArray().Select(t => t.TryGetProperty("url", out var u) ? u.GetString() : null).LastOrDefault(Media.IsWebLink) ?? "";
+			art = thumbs.EnumerateArray()
+				.Select(t => t.ValueKind == JsonValueKind.Object && t.TryGetProperty("url", out var u) && u.ValueKind == JsonValueKind.String ? u.GetString() : null)
+				.LastOrDefault(Media.IsWebLink) ?? "";
 		var key = (site.Length > 0 ? site.ToLowerInvariant() : "link") + ":" + (id.Length > 0 ? id : Hash(link));
 		return new Track(key.Length > 100 ? key[..100] : key, Str("title"), channel, duration, requestedBy)
 		{
@@ -375,9 +379,9 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 		var json = await RunJsonAsync(["--flat-playlist", "--playlist-end", Math.Clamp(max, 1, 100).ToString(),
 			$"https://www.youtube.com/watch?v={videoId}&list=RD{videoId}"], ct);
 		var list = new List<Track>();
-		if (json.TryGetProperty("entries", out var entries))
+		if (json.TryGetProperty("entries", out var entries) && entries.ValueKind == JsonValueKind.Array)
 			foreach (var e in entries.EnumerateArray())
-				if (e.TryGetProperty("id", out var idEl) && idEl.GetString() is { Length: 11 })
+				if (e.ValueKind == JsonValueKind.Object && e.TryGetProperty("id", out var idEl) && idEl.ValueKind == JsonValueKind.String && idEl.GetString() is { Length: 11 })
 					list.Add(FromJson(e, ""));
 		return list;
 	}
@@ -794,7 +798,12 @@ public sealed class AudioStream : IDisposable
 		FileStream? tee = null;
 		try
 		{
-			if (teePath != null) tee = File.Create(teePath);
+			if (teePath != null)
+			{
+				try { tee = File.Create(teePath); }
+				catch { tee = null; }
+			}
+			var teeOk = tee != null;
 			var src = yt.StandardOutput.BaseStream;
 			var dst = ff.StandardInput.BaseStream;
 			var ffAlive = true;
@@ -802,23 +811,48 @@ public sealed class AudioStream : IDisposable
 			int n;
 			while ((n = await src.ReadAsync(buffer)) > 0)
 			{
-				if (tee != null) await tee.WriteAsync(buffer.AsMemory(0, n));
-				if (!ffAlive) continue;
+				if (tee != null)
+				{
+					try { await tee.WriteAsync(buffer.AsMemory(0, n)); }
+					catch
+					{
+						teeOk = false;
+						try { await tee.DisposeAsync(); } catch { }
+						tee = null;
+					}
+				}
+				if (!ffAlive)
+				{
+					if (tee is null)
+					{
+						if (teeing) YouTube.Kill(yt);
+						break;
+					}
+					continue;
+				}
 				try { await dst.WriteAsync(buffer.AsMemory(0, n)); }
 				catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
 				{
 					ffAlive = false;
-					if (tee is null) break;
+					if (tee is null)
+					{
+						if (teeing) YouTube.Kill(yt);
+						break;
+					}
 				}
 			}
 			await yt.WaitForExitAsync();
-			complete = yt.ExitCode == 0;
+			complete = teeOk && yt.ExitCode == 0;
 		}
 		catch { }
 		finally
 		{
 			try { ff.StandardInput.Close(); } catch { }
-			if (tee != null) await tee.DisposeAsync();
+			if (tee != null)
+			{
+				try { await tee.DisposeAsync(); }
+				catch { complete = false; }
+			}
 			if (teeing)
 			{
 				yt.Dispose();

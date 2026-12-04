@@ -417,17 +417,21 @@ namespace TSLib.Full
 				ReceivePing(ref packet);
 				break;
 			case PacketType.Pong:
-				LogRaw.Trace("[I] Pong {0}", BinaryPrimitives.ReadUInt16BigEndian(packet.Data));
+				if (LogRaw.IsTraceEnabled && packet.Data.Length >= 2)
+					LogRaw.Trace("[I] Pong {0}", BinaryPrimitives.ReadUInt16BigEndian(packet.Data));
 				passPacketToEvent = ReceivePong(ref packet);
 				break;
 			case PacketType.Ack:
-				LogRaw.Debug("[I] Acking: {0}", BinaryPrimitives.ReadUInt16BigEndian(packet.Data));
+				if (LogRaw.IsDebugEnabled && packet.Data.Length >= 2)
+					LogRaw.Debug("[I] Acking: {0}", BinaryPrimitives.ReadUInt16BigEndian(packet.Data));
 				passPacketToEvent = ReceiveAck(ref packet);
 				break;
 			case PacketType.AckLow: break;
 			case PacketType.Init1:
-				if (!LogRaw.IsTraceEnabled) LogRaw.Debug("[I] InitID: {0}", packet.Data[0]);
-				if (!LogRaw.IsDebugEnabled) LogRaw.Trace("[I] {0}", packet);
+				if (LogRaw.IsDebugEnabled && !LogRaw.IsTraceEnabled && packet.Data.Length >= 1)
+					LogRaw.Debug("[I] InitID: {0}", packet.Data[0]);
+				if (LogRaw.IsTraceEnabled)
+					LogRaw.Trace("[I] {0}", packet);
 				passPacketToEvent = ReceiveInitAck(ref packet);
 				break;
 			default: throw Tools.UnhandledDefault(packet.PacketType);
