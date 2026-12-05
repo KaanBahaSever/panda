@@ -6,7 +6,7 @@ const tr = {
   "nav.contribute": "Katkı Ver",
   "nav.faq": "SSS",
 
-  "hero.badge": "v1.7.0 · .NET 10 · TeamSpeak 6 & 3",
+  "hero.badge": "v1.7.1 · .NET 10 · TeamSpeak 6 & 3",
   "hero.tagline": "<b>TeamSpeak 6</b> için hafif, açık kaynaklı müzik botu — modern web paneli ve zahmetsiz kurulumla.",
   "chip.ts6": "Doğrudan TeamSpeak 6",
   "chip.ram": "~130 MB RAM",
