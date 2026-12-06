@@ -914,8 +914,8 @@ public sealed partial class TsBot : BackgroundService
 	// "on"/"off" in the bot's languages; null for anything else.
 	static bool? Switch(string arg) => arg.ToLowerInvariant() switch
 	{
-		"on" or "aç" or "ac" or "açık" or "acik" or "oui" or "activer" or "an" or "1" => true,
-		"off" or "kapat" or "kapalı" or "kapali" or "non" or "désactiver" or "desactiver" or "aus" or "0" => false,
+		"on" or "aç" or "ac" or "açık" or "acik" or "oui" or "activer" or "an" or "ligar" or "ligado" or "ativar" or "sim" or "1" => true,
+		"off" or "kapat" or "kapalı" or "kapali" or "non" or "désactiver" or "desactiver" or "aus" or "desligar" or "desligado" or "desativar" or "nao" or "não" or "0" => false,
 		_ => null,
 	};
 
@@ -1266,9 +1266,9 @@ public sealed partial class TsBot : BackgroundService
 		{
 			var mode = arg.ToLowerInvariant() switch
 			{
-				"off" or "kapalı" or "kapali" or "non" or "désactivé" or "desactive" or "aus" or "0" => LoopMode.Off,
-				"one" or "song" or "şarkı" or "sarki" or "un" or "morceau" or "eins" or "1" => LoopMode.One,
-				"all" or "queue" or "hepsi" or "tümü" or "tout" or "file" or "alle" => LoopMode.All,
+				"off" or "kapalı" or "kapali" or "non" or "désactivé" or "desactive" or "aus" or "desligado" or "desligar" or "nao" or "não" or "0" => LoopMode.Off,
+				"one" or "song" or "şarkı" or "sarki" or "un" or "morceau" or "eins" or "uma" or "um" or "musica" or "música" or "1" => LoopMode.One,
+				"all" or "queue" or "hepsi" or "tümü" or "tout" or "file" or "alle" or "todas" or "tudo" or "fila" => LoopMode.All,
 				_ => player.Loop switch { LoopMode.Off => LoopMode.All, LoopMode.All => LoopMode.One, _ => LoopMode.Off },
 			};
 			player.SetLoop(mode);
@@ -1375,7 +1375,7 @@ public sealed partial class TsBot : BackgroundService
 			var words = arg.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 			switch (words.FirstOrDefault()?.ToLowerInvariant())
 			{
-			case null or "add" or "ekle" or "ajouter" or "hinzufügen":
+			case null or "add" or "ekle" or "ajouter" or "hinzufügen" or "adicionar":
 			{
 				if (player.Current is not { } now) return Strings.Get(Lang, "nothing-playing");
 				if (now.IsLive) return Strings.Get(Lang, "myfav-live", Prefix);
@@ -1384,23 +1384,23 @@ public sealed partial class TsBot : BackgroundService
 				if (left > 0) return Strings.Get(Lang, "playlist-full", Escape(list.Name), Playlists.MaxSongs);
 				return Confirm(Strings.Get(Lang, "myfav-added", Link(now), list.Songs.Count));
 			}
-			case "play" or "çal" or "cal" or "jouer" or "spielen" or "shuffle" or "karıştır" or "karistir" or "mélanger" or "melanger" or "mischen":
+			case "play" or "çal" or "cal" or "jouer" or "spielen" or "tocar" or "shuffle" or "karıştır" or "karistir" or "mélanger" or "melanger" or "mischen" or "misturar" or "embaralhar" or "aleatorio" or "aleatório":
 			{
 				if (own is not { Songs.Count: > 0 }) return Strings.Get(Lang, "myfav-empty", Prefix);
 				var songs = own.Songs.Select(s => s.ToTrack(who) with { RequesterId = me });
-				if (words[0].ToLowerInvariant() is not ("play" or "çal" or "cal" or "jouer" or "spielen")) songs = songs.OrderBy(_ => Random.Shared.Next());
+				if (words[0].ToLowerInvariant() is not ("play" or "çal" or "cal" or "jouer" or "spielen" or "tocar")) songs = songs.OrderBy(_ => Random.Shared.Next());
 				var added = player.EnqueueMany(songs.ToList(), exempt, out var limited);
 				if (added == 0) return limited ? Strings.Get(Lang, "user-limit", Bot.MaxSongsPerUser) : Strings.Get(Lang, "queue-full");
 				return Confirm(Strings.Get(Lang, "playlist-added", added, Escape(own.Name)));
 			}
-			case "list" or "liste" or "listele":
+			case "list" or "liste" or "listele" or "lista" or "listar":
 			{
 				if (own is not { Songs.Count: > 0 }) return Strings.Get(Lang, "myfav-empty", Prefix);
 				var sb = new StringBuilder(Strings.Get(Lang, "myfav-list", own.Songs.Count, Prefix));
 				for (int i = 0; i < own.Songs.Count && i < 20; i++) sb.Append($"\n[b]{i + 1}.[/b] {Escape(own.Songs[i].Title)}");
 				return sb.ToString();
 			}
-			case "remove" or "sil" or "retirer" or "entfernen":
+			case "remove" or "sil" or "retirer" or "entfernen" or "remover" or "apagar":
 			{
 				if (own is null || words.Length < 2 || !int.TryParse(words[1], out var n) || n < 1 || n > own.Songs.Count)
 					return Strings.Get(Lang, "myfav-bad", Escape(words.ElementAtOrDefault(1) ?? ""));
@@ -1603,50 +1603,50 @@ public sealed partial class TsBot : BackgroundService
 	}
 }
 
-/// <summary>Command names and their aliases (English + Turkish, with and without Turkish letters).</summary>
+/// <summary>Command names and their aliases (English, Turkish, French, German, and Brazilian Portuguese).</summary>
 public static class Commands
 {
 	static readonly Dictionary<string, string> Aliases = new()
 	{
-		["play"] = "play", ["p"] = "play", ["çal"] = "play", ["cal"] = "play", ["oynat"] = "play", ["jouer"] = "play", ["joue"] = "play", ["spielen"] = "play", ["spiel"] = "play",
-		["playnow"] = "playnow", ["şimdiçal"] = "playnow", ["simdical"] = "playnow", ["jouermaintenant"] = "playnow", ["jetztspielen"] = "playnow",
-		["skip"] = "skip", ["voteskip"] = "skip", ["vs"] = "skip", ["oyla"] = "skip", ["voter"] = "skip", ["abstimmen"] = "skip", ["next"] = "skip", ["s"] = "skip", ["geç"] = "skip", ["gec"] = "skip", ["atla"] = "skip", ["passer"] = "skip", ["suivant"] = "skip", ["überspringen"] = "skip", ["ueberspringen"] = "skip", ["nächster"] = "skip", ["naechster"] = "skip",
-		["stop"] = "stop", ["dur"] = "stop", ["arrêt"] = "stop", ["arret"] = "stop", ["arrêter"] = "stop", ["arreter"] = "stop", ["stopp"] = "stop",
-		["pause"] = "pause", ["duraklat"] = "pause",
-		["resume"] = "resume", ["unpause"] = "resume", ["devam"] = "resume", ["reprendre"] = "resume", ["fortsetzen"] = "resume",
-		["queue"] = "queue", ["q"] = "queue", ["list"] = "queue", ["sıra"] = "queue", ["sira"] = "queue", ["liste"] = "queue", ["file"] = "queue", ["warteschlange"] = "queue",
-		["np"] = "np", ["now"] = "np", ["nowplaying"] = "np", ["şimdi"] = "np", ["simdi"] = "np", ["çalan"] = "np", ["encours"] = "np", ["läuft"] = "np", ["laeuft"] = "np",
+		["play"] = "play", ["p"] = "play", ["çal"] = "play", ["cal"] = "play", ["oynat"] = "play", ["jouer"] = "play", ["joue"] = "play", ["spielen"] = "play", ["spiel"] = "play", ["tocar"] = "play",
+		["playnow"] = "playnow", ["şimdiçal"] = "playnow", ["simdical"] = "playnow", ["jouermaintenant"] = "playnow", ["jetztspielen"] = "playnow", ["tocaragora"] = "playnow",
+		["skip"] = "skip", ["voteskip"] = "skip", ["vs"] = "skip", ["oyla"] = "skip", ["voter"] = "skip", ["abstimmen"] = "skip", ["next"] = "skip", ["s"] = "skip", ["geç"] = "skip", ["gec"] = "skip", ["atla"] = "skip", ["passer"] = "skip", ["suivant"] = "skip", ["überspringen"] = "skip", ["ueberspringen"] = "skip", ["nächster"] = "skip", ["naechster"] = "skip", ["pular"] = "skip", ["próximo"] = "skip", ["proximo"] = "skip", ["votar"] = "skip",
+		["stop"] = "stop", ["dur"] = "stop", ["arrêt"] = "stop", ["arret"] = "stop", ["arrêter"] = "stop", ["arreter"] = "stop", ["stopp"] = "stop", ["parar"] = "stop",
+		["pause"] = "pause", ["duraklat"] = "pause", ["pausar"] = "pause",
+		["resume"] = "resume", ["unpause"] = "resume", ["devam"] = "resume", ["reprendre"] = "resume", ["fortsetzen"] = "resume", ["continuar"] = "resume", ["retomar"] = "resume",
+		["queue"] = "queue", ["q"] = "queue", ["list"] = "queue", ["sıra"] = "queue", ["sira"] = "queue", ["liste"] = "queue", ["file"] = "queue", ["warteschlange"] = "queue", ["fila"] = "queue",
+		["np"] = "np", ["now"] = "np", ["nowplaying"] = "np", ["şimdi"] = "np", ["simdi"] = "np", ["çalan"] = "np", ["encours"] = "np", ["läuft"] = "np", ["laeuft"] = "np", ["tocando"] = "np", ["agora"] = "np",
 		["vol"] = "vol", ["volume"] = "vol", ["v"] = "vol", ["ses"] = "vol", ["lautstärke"] = "vol", ["lautstaerke"] = "vol",
-		["remove"] = "remove", ["rm"] = "remove", ["sil"] = "remove", ["retirer"] = "remove", ["supprimer"] = "remove", ["entfernen"] = "remove",
-		["clear"] = "clear", ["temizle"] = "clear", ["vider"] = "clear", ["leeren"] = "clear",
-		["shuffle"] = "shuffle", ["karıştır"] = "shuffle", ["karistir"] = "shuffle", ["mélanger"] = "shuffle", ["melanger"] = "shuffle", ["mischen"] = "shuffle",
-		["loop"] = "loop", ["repeat"] = "loop", ["tekrar"] = "loop", ["boucle"] = "loop", ["répéter"] = "loop", ["repeter"] = "loop", ["wiederholen"] = "loop",
-		["join"] = "join", ["come"] = "join", ["gel"] = "join", ["viens"] = "join", ["rejoindre"] = "join", ["komm"] = "join",
-		["autoplay"] = "autoplay", ["auto"] = "autoplay", ["otomatik"] = "autoplay", ["otodevam"] = "autoplay", ["lectureauto"] = "autoplay", ["automatisch"] = "autoplay",
-		["fm"] = "fm", ["station"] = "fm", ["istasyon"] = "fm", ["sender"] = "fm",
-		["eq"] = "eq", ["equalizer"] = "eq", ["equaliser"] = "eq", ["ekolayzer"] = "eq", ["ekolayzır"] = "eq", ["égaliseur"] = "eq", ["egaliseur"] = "eq",
-		["fx"] = "fx", ["effect"] = "fx", ["effects"] = "fx", ["efekt"] = "fx", ["efektler"] = "fx", ["effet"] = "fx", ["effets"] = "fx", ["effekt"] = "fx", ["effekte"] = "fx",
-		["speed"] = "speed", ["hız"] = "speed", ["hiz"] = "speed", ["vitesse"] = "speed", ["tempo"] = "speed", ["geschwindigkeit"] = "speed",
+		["remove"] = "remove", ["rm"] = "remove", ["sil"] = "remove", ["retirer"] = "remove", ["supprimer"] = "remove", ["entfernen"] = "remove", ["remover"] = "remove", ["apagar"] = "remove",
+		["clear"] = "clear", ["temizle"] = "clear", ["vider"] = "clear", ["leeren"] = "clear", ["limpar"] = "clear",
+		["shuffle"] = "shuffle", ["karıştır"] = "shuffle", ["karistir"] = "shuffle", ["mélanger"] = "shuffle", ["melanger"] = "shuffle", ["mischen"] = "shuffle", ["misturar"] = "shuffle", ["embaralhar"] = "shuffle",
+		["loop"] = "loop", ["repeat"] = "loop", ["tekrar"] = "loop", ["boucle"] = "loop", ["répéter"] = "loop", ["repeter"] = "loop", ["wiederholen"] = "loop", ["repetir"] = "loop",
+		["join"] = "join", ["come"] = "join", ["gel"] = "join", ["viens"] = "join", ["rejoindre"] = "join", ["komm"] = "join", ["entrar"] = "join", ["vem"] = "join", ["vir"] = "join",
+		["autoplay"] = "autoplay", ["auto"] = "autoplay", ["otomatik"] = "autoplay", ["otodevam"] = "autoplay", ["lectureauto"] = "autoplay", ["automatisch"] = "autoplay", ["automático"] = "autoplay", ["automatico"] = "autoplay",
+		["fm"] = "fm", ["station"] = "fm", ["istasyon"] = "fm", ["sender"] = "fm", ["estação"] = "fm", ["estacao"] = "fm",
+		["eq"] = "eq", ["equalizer"] = "eq", ["equaliser"] = "eq", ["ekolayzer"] = "eq", ["ekolayzır"] = "eq", ["égaliseur"] = "eq", ["egaliseur"] = "eq", ["equalizador"] = "eq",
+		["fx"] = "fx", ["effect"] = "fx", ["effects"] = "fx", ["efekt"] = "fx", ["efektler"] = "fx", ["effet"] = "fx", ["effets"] = "fx", ["effekt"] = "fx", ["effekte"] = "fx", ["efeito"] = "fx", ["efeitos"] = "fx",
+		["speed"] = "speed", ["hız"] = "speed", ["hiz"] = "speed", ["vitesse"] = "speed", ["tempo"] = "speed", ["geschwindigkeit"] = "speed", ["velocidade"] = "speed",
 		// Up to 0.5 the name of autoplay; now it leads to autoplay or !fm (see HandleMessageAsync).
-		["radio"] = "radio", ["radyo"] = "radio",
-		["follow"] = "follow", ["followme"] = "follow", ["takip"] = "follow", ["takipet"] = "follow", ["suivre"] = "follow", ["folgen"] = "follow", ["folgmir"] = "follow",
+		["radio"] = "radio", ["radyo"] = "radio", ["rádio"] = "radio",
+		["follow"] = "follow", ["followme"] = "follow", ["takip"] = "follow", ["takipet"] = "follow", ["suivre"] = "follow", ["folgen"] = "follow", ["folgmir"] = "follow", ["seguir"] = "follow", ["siga"] = "follow",
 		["playlist"] = "playlist", ["pl"] = "playlist", ["çalmalistesi"] = "playlist", ["calmalistesi"] = "playlist",
-		["playlists"] = "playlists", ["lists"] = "playlists", ["listeler"] = "playlists",
-		["fav"] = "fav", ["favorite"] = "fav", ["favori"] = "fav",
-		["panel"] = "panel", ["panneau"] = "panel",
-		["name"] = "name", ["nick"] = "name", ["rename"] = "name", ["isim"] = "name", ["adını"] = "name", ["nom"] = "name", ["renommer"] = "name", ["umbenennen"] = "name",
-		["description"] = "description", ["desc"] = "description", ["açıklama"] = "description", ["aciklama"] = "description", ["beschreibung"] = "description",
-		["create"] = "create", ["newbot"] = "create", ["oluştur"] = "create", ["olustur"] = "create", ["yenibot"] = "create", ["créer"] = "create", ["creer"] = "create", ["erstellen"] = "create",
-		["sleep"] = "sleep", ["uyku"] = "sleep", ["dormir"] = "sleep", ["schlafen"] = "sleep",
-		["myfav"] = "myfav", ["myfavs"] = "myfav", ["mfav"] = "myfav", ["favorim"] = "myfav", ["favorilerim"] = "myfav", ["mesfavoris"] = "myfav", ["mesfavs"] = "myfav", ["meinefavs"] = "myfav", ["meinefavoriten"] = "myfav",
-		["search"] = "search", ["find"] = "search", ["ara"] = "search", ["bul"] = "search", ["chercher"] = "search", ["recherche"] = "search", ["suchen"] = "search",
-		["pick"] = "pick", ["seç"] = "pick", ["sec"] = "pick", ["choisir"] = "pick", ["wählen"] = "pick", ["waehlen"] = "pick",
-		["seek"] = "seek", ["jump"] = "seek", ["sar"] = "seek", ["aller"] = "seek", ["spulen"] = "seek",
+		["playlists"] = "playlists", ["lists"] = "playlists", ["listeler"] = "playlists", ["listas"] = "playlists",
+		["fav"] = "fav", ["favorite"] = "fav", ["favori"] = "fav", ["favorito"] = "fav",
+		["panel"] = "panel", ["panneau"] = "panel", ["painel"] = "panel",
+		["name"] = "name", ["nick"] = "name", ["rename"] = "name", ["isim"] = "name", ["adını"] = "name", ["nom"] = "name", ["renommer"] = "name", ["umbenennen"] = "name", ["nome"] = "name", ["renomear"] = "name",
+		["description"] = "description", ["desc"] = "description", ["açıklama"] = "description", ["aciklama"] = "description", ["beschreibung"] = "description", ["descrição"] = "description", ["descricao"] = "description",
+		["create"] = "create", ["newbot"] = "create", ["oluştur"] = "create", ["olustur"] = "create", ["yenibot"] = "create", ["créer"] = "create", ["creer"] = "create", ["erstellen"] = "create", ["criar"] = "create", ["novobot"] = "create",
+		["sleep"] = "sleep", ["uyku"] = "sleep", ["dormir"] = "sleep", ["schlafen"] = "sleep", ["soneca"] = "sleep",
+		["myfav"] = "myfav", ["myfavs"] = "myfav", ["mfav"] = "myfav", ["favorim"] = "myfav", ["favorilerim"] = "myfav", ["mesfavoris"] = "myfav", ["mesfavs"] = "myfav", ["meinefavs"] = "myfav", ["meinefavoriten"] = "myfav", ["meusfavs"] = "myfav", ["meusfavoritos"] = "myfav", ["meufav"] = "myfav",
+		["search"] = "search", ["find"] = "search", ["ara"] = "search", ["bul"] = "search", ["chercher"] = "search", ["recherche"] = "search", ["suchen"] = "search", ["buscar"] = "search", ["procurar"] = "search", ["pesquisar"] = "search",
+		["pick"] = "pick", ["seç"] = "pick", ["sec"] = "pick", ["choisir"] = "pick", ["wählen"] = "pick", ["waehlen"] = "pick", ["escolher"] = "pick",
+		["seek"] = "seek", ["jump"] = "seek", ["sar"] = "seek", ["aller"] = "seek", ["spulen"] = "seek", ["avançar"] = "seek", ["avancar"] = "seek", ["ir"] = "seek",
 		["back"] = "back", ["prev"] = "back", ["previous"] = "back", ["önceki"] = "back", ["onceki"] = "back", ["geri"] = "back",
-		["précédent"] = "back", ["precedent"] = "back", ["zurück"] = "back", ["zurueck"] = "back",
-		["skipto"] = "skipto", ["jumpto"] = "skipto", ["git"] = "skipto", ["allerà"] = "skipto", ["allera"] = "skipto", ["springen"] = "skipto",
-		["move"] = "move", ["mv"] = "move", ["taşı"] = "move", ["tasi"] = "move", ["déplacer"] = "move", ["deplacer"] = "move", ["verschieben"] = "move",
-		["help"] = "help", ["h"] = "help", ["yardım"] = "help", ["yardim"] = "help", ["komutlar"] = "help", ["aide"] = "help", ["hilfe"] = "help",
+		["précédent"] = "back", ["precedent"] = "back", ["zurück"] = "back", ["zurueck"] = "back", ["anterior"] = "back", ["voltar"] = "back",
+		["skipto"] = "skipto", ["jumpto"] = "skipto", ["git"] = "skipto", ["allerà"] = "skipto", ["allera"] = "skipto", ["springen"] = "skipto", ["irpara"] = "skipto", ["pularpara"] = "skipto",
+		["move"] = "move", ["mv"] = "move", ["taşı"] = "move", ["tasi"] = "move", ["déplacer"] = "move", ["deplacer"] = "move", ["verschieben"] = "move", ["mover"] = "move",
+		["help"] = "help", ["h"] = "help", ["yardım"] = "help", ["yardim"] = "help", ["komutlar"] = "help", ["aide"] = "help", ["hilfe"] = "help", ["ajuda"] = "help", ["comandos"] = "help",
 	};
 
 	public static string? Find(string name) => Aliases.GetValueOrDefault(name);

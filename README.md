@@ -32,7 +32,7 @@
 - **Play from anywhere** — YouTube, YouTube Music, SoundCloud, Bandcamp, Spotify/Apple/Deezer/Tidal links, direct audio files, and thousands of internet radio stations (`!fm`).
 - **Instant Song Library** — caches requested songs locally (5 GB default) so favorites play immediately; prefetches upcoming tracks so there is zero gap between songs.
 - **Equalizer, Effects & Loudness** — 10-band EQ, Nightcore, Slowed, 8D, pitch-preserving speed, crossfade, SponsorBlock, and automatic `-14 LUFS` loudness leveling.
-- **Modern Web Panel & Mobile PWA** — drag-and-drop queue, playlists, statistics, live logs, one-click updates, light/dark themes, and EN / TR / FR / DE languages.
+- **Modern Web Panel & Mobile PWA** — drag-and-drop queue, playlists, statistics, live logs, one-click updates, light/dark themes, and EN / TR / FR / DE / PT-BR languages.
 - **Roles, Permissions & REST API** — panel users (`Admin`, `DJ`, `Bot Owner`), per-command TeamSpeak permissions, built-in HTTPS/Cloudflare support, and cookie-free API keys (`pk_...`).
 
 ---
@@ -81,7 +81,7 @@ Download the latest archive from [**GitHub Releases**](https://github.com/KaanBa
 
 ### Essential Chat Commands
 
-Commands work in the bot's channel or via private message — in **English, Turkish, French, and German**:
+Commands work in the bot's channel or via private message — in **English, Turkish, French, German, and Brazilian Portuguese**:
 
 | Command | Turkish | What it does |
 |---|---|---|
@@ -95,7 +95,7 @@ Commands work in the bot's channel or via private message — in **English, Turk
 | `!join` / `!follow` | `!gel` / `!takip` | Join your channel / follow you |
 | `!autoplay` / `!fav` | `!otomatik` / `!fav` | Toggle YouTube Mix autoplay / save favorite |
 
-> See all 35+ commands (EN / TR / FR / DE), configuration, HTTPS/Cloudflare setup, YouTube cookies, and API docs in [**docs/GUIDE.md**](docs/GUIDE.md).
+> See all 35+ commands (EN / TR / FR / DE / PT-BR), configuration, HTTPS/Cloudflare setup, YouTube cookies, and API docs in [**docs/GUIDE.md**](docs/GUIDE.md).
 
 ---
 
@@ -120,7 +120,7 @@ Commands work in the bot's channel or via private message — in **English, Turk
 
 ```bash
 dotnet build src/Panda                  # build locally (.NET 10 SDK)
-node tests/i18n-check.mjs               # verify EN / TR / FR / DE translations
+node tests/i18n-check.mjs               # verify EN / TR / FR / DE / PT-BR translations
 ```
 
 ---

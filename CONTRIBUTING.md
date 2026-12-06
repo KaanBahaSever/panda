@@ -6,7 +6,7 @@ Thanks for your interest in contributing to **Panda**! Bug reports, feature idea
 
 - **Report a bug or request a feature:** Open an issue on [GitHub Issues](https://github.com/KaanBahaSever/panda/issues) with your OS/install method, Panda version, and relevant logs (`System → Logs` or `journalctl -u panda`).
 - **Improve the Web Panel UI/UX:** The panel lives in `src/Panda/wwwroot/` as clean, zero-build vanilla HTML, CSS, and JavaScript.
-- **Add or refine translations:** Panel and chat translations currently cover **English (`en`)**, **Turkish (`tr`)**, **French (`fr`)**, and **German (`de`)**.
+- **Add or refine translations:** Panel and chat translations currently cover **English (`en`)**, **Turkish (`tr`)**, **French (`fr`)**, **German (`de`)**, and **Brazilian Portuguese (`pt-BR`)**.
 - **Fix bugs or add backend features:** Backend code is C# on **.NET 10 LTS** (`src/Panda/`).
 
 ---
@@ -62,7 +62,7 @@ bash scripts/build-release.sh linux-x64
 # 1. Verify C# builds cleanly
 dotnet build src/Panda
 
-# 2. Verify all panel & chat translations match across EN / TR / FR / DE
+# 2. Verify all panel & chat translations match across EN / TR / FR / DE / PT-BR
 node tests/i18n-check.mjs
 ```
 

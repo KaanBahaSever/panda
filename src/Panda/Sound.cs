@@ -74,25 +74,25 @@ public sealed record Sound(string Equalizer, double[] Bands, string Effect, doub
 	public static string? EffectName(string word) => word.ToLowerInvariant() switch
 	{
 		"nightcore" or "nc" => "nightcore",
-		"slowed" or "slow" or "yavaş" or "yavas" or "ralenti" or "langsam" => "slowed",
+		"slowed" or "slow" or "yavaş" or "yavas" or "ralenti" or "langsam" or "lento" or "desacelerado" => "slowed",
 		"8d" => "8d",
-		"off" or "kapat" or "kapalı" or "kapali" or "non" or "aus" or "none" => "off",
+		"off" or "kapat" or "kapalı" or "kapali" or "non" or "aus" or "none" or "desligar" or "desligado" or "nao" or "não" => "off",
 		_ => null,
 	};
 
 	/// <summary>Equalizer names in the chat languages.</summary>
 	public static string? EqualizerName(string word) => word.ToLowerInvariant() switch
 	{
-		"off" or "flat" or "kapat" or "kapalı" or "kapali" or "non" or "aus" or "none" => "off",
-		"bass" or "bas" or "basses" => "bass",
-		"treble" or "tiz" or "aigus" or "aigu" or "höhen" or "hoehen" => "treble",
-		"vocal" or "vokal" or "voix" or "gesang" => "vocal",
+		"off" or "flat" or "kapat" or "kapalı" or "kapali" or "non" or "aus" or "none" or "desligar" or "desligado" or "nao" or "não" => "off",
+		"bass" or "bas" or "basses" or "graves" or "grave" => "bass",
+		"treble" or "tiz" or "aigus" or "aigu" or "höhen" or "hoehen" or "agudos" or "agudo" => "treble",
+		"vocal" or "vokal" or "voix" or "gesang" or "voz" => "vocal",
 		"pop" => "pop",
 		"rock" => "rock",
-		"classical" or "klasik" or "classique" or "klassik" => "classical",
-		"electronic" or "elektronik" or "electro" or "électro" or "elektro" => "electronic",
+		"classical" or "klasik" or "classique" or "klassik" or "classico" or "clássico" or "classica" or "clássica" => "classical",
+		"electronic" or "elektronik" or "electro" or "électro" or "elektro" or "eletronica" or "eletrônica" or "eletronico" or "eletrônico" => "electronic",
 		"jazz" or "caz" => "jazz",
-		"custom" or "özel" or "ozel" or "perso" or "eigene" => "custom",
+		"custom" or "özel" or "ozel" or "perso" or "eigene" or "personalizado" or "proprio" or "próprio" => "custom",
 		_ => null,
 	};
 }

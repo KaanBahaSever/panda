@@ -68,7 +68,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .icon-btn.sm { min-width: 34px; height: 34px; padding: 0 7px; }
 .icon-btn.sm .ic { width: 18px; height: 18px; }
 .icon-btn.busy > .ic { display: none; }
-.js-lang-label { font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+.js-lang-label { font-size: 12px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
 .spin {
   width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent;
   animation: spin .7s linear infinite; flex: none;

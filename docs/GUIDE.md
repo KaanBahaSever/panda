@@ -7,7 +7,7 @@ Complete reference for chat commands, music sources, sound effects, permissions,
 ---
 
 ## Table of Contents
-1. [Chat Commands (EN / TR / FR / DE)](#chat-commands)
+1. [Chat Commands (EN / TR / FR / DE / PT-BR)](#chat-commands)
 2. [Music Sources & Internet Radio](#music-sources--internet-radio)
 3. [Song Library](#song-library)
 4. [Sound: Equalizer, Effects & Loudness](#sound-equalizer-effects--loudness)
@@ -25,42 +25,42 @@ Complete reference for chat commands, music sources, sound effects, permissions,
 
 Send commands in the bot's channel or in a private message to the bot from any channel (`!join` brings the bot to your channel).
 
-| Command | Turkish | French | German | Description |
-|---|---|---|---|---|
-| `!play <name or link>` / `!p` | `!çal` | `!jouer` | `!spielen` | Play now or add to the queue |
-| `!playnow <name or link>` | `!şimdiçal` | `!jouermaintenant` | `!jetztspielen` | Skip queue and play immediately |
-| `!skip` / `!next` | `!geç` | `!passer` / `!suivant` | `!überspringen` | Skip to next song |
-| `!stop` | `!dur` | `!arrêt` | `!stopp` | Stop playback and clear queue |
-| `!pause` / `!resume` | `!duraklat` / `!devam` | `!pause` / `!reprendre` | `!pause` / `!fortsetzen` | Pause or resume |
-| `!queue` / `!q` | `!sıra` | `!file` | `!warteschlange` | Show the queue |
-| `!np` | `!şimdi` | `!encours` | `!läuft` | Show what is playing |
-| `!vol <0-100>` | `!ses` | `!volume` | `!lautstärke` | Set volume |
-| `!loop <off\|one\|all>` | `!tekrar <kapalı\|şarkı\|hepsi>` | `!boucle <non\|un\|tout>` | `!wiederholen <aus\|eins\|alle>` | Repeat one song or queue |
-| `!shuffle` | `!karıştır` | `!mélanger` | `!mischen` | Shuffle the queue |
-| `!remove <#>` / `!clear` | `!sil` / `!temizle` | `!retirer` / `!vider` | `!entfernen` / `!leeren` | Remove a track or clear queue |
-| `!join` | `!gel` | `!viens` | `!komm` | Move bot to your channel |
-| `!follow` | `!takip` | `!suivre` | `!folgen` | Follow you across channels (run again to stop) |
-| `!autoplay <on\|off>` | `!otomatik <aç\|kapat>` | `!auto <oui\|non>` | `!autoplay <an\|aus>` | Keep playing similar tracks after queue ends |
-| `!fm <name or #>` | `!fm` / `!istasyon` | `!fm` / `!station` | `!fm` / `!sender` | Play an internet radio station (or list favorites) |
-| `!eq <name\|off>` | `!eq <bas\|vokal…\|kapat>` | `!eq <basses\|voix…\|non>` | `!eq <bass\|gesang…\|aus>` | Equalizer preset (`bass`, `treble`, `vocal`, `pop`, `rock`, `classical`, `electronic`, `jazz`) |
-| `!fx <nightcore\|slowed\|8d\|off>` | `!efekt <nightcore\|yavaş\|8d\|kapat>` | `!effet <nightcore\|ralenti\|8d\|non>` | `!effekt <nightcore\|langsam\|8d\|aus>` | Toggle audio effects |
-| `!speed <0.5–2>` | `!hız` | `!vitesse` | `!tempo` | Change playback speed without shifting pitch |
-| `!myfav [play\|shuffle\|list\|remove <#>]` | `!favorim` | `!mesfavoris` | `!meinefavs` | Manage your personal favorites list |
-| `!sleep <min\|HH:mm\|off>` | `!uyku` | `!dormir` | `!schlafen` | Stop playback after a timer |
-| `!create bot` | `!oluştur` | `!créer` | `!erstellen` | Spawn a new bot in your channel (admins) |
-| `!panel` | `!panel` | `!panneau` | `!panel` | Get a private one-time panel link (when bot owners are enabled) |
-| `!name <name>` | `!isim` | `!nom` | `!name` | Rename the bot (admins & bot owner) |
-| `!description <text\|off>` | `!açıklama` | `!description` | `!beschreibung` | Set bot TeamSpeak description |
-| `!playlist <name>` / `!pl` | `!liste <ad>` | `!playlist` | `!playlist` | Queue a saved playlist |
-| `!playlists` | `!listeler` | `!playlists` | `!playlists` | List saved playlists |
-| `!fav` | `!fav` | `!fav` | `!fav` | Save current track/station to Favorites |
-| `!search <name>` | `!ara` | `!chercher` | `!suchen` | Show search results (`!1`, `!2`… picks one) |
-| `!seek <1:30 \| +10 \| -10>` | `!sar` | `!aller` | `!spulen` | Jump to a timestamp or offset |
-| `!back` | `!önceki` | `!précédent` | `!zurück` | Replay the previous song |
-| `!skipto <#>` | `!git` | `!allerà` | `!springen` | Jump to a position in the queue |
-| `!move <#> <#>` | `!taşı` | `!déplacer` | `!verschieben` | Move a song in the queue |
-| `!voteskip` | `!oyla` | `!voter` | `!abstimmen` | Vote to skip someone else's song |
-| `!help` | `!yardım` | `!aide` | `!hilfe` | Show command help |
+| Command | Turkish | French | German | Portuguese (BR) | Description |
+|---|---|---|---|---|---|
+| `!play <name or link>` / `!p` | `!çal` | `!jouer` | `!spielen` | `!tocar` | Play now or add to the queue |
+| `!playnow <name or link>` | `!şimdiçal` | `!jouermaintenant` | `!jetztspielen` | `!tocaragora` | Skip queue and play immediately |
+| `!skip` / `!next` | `!geç` | `!passer` / `!suivant` | `!überspringen` | `!pular` / `!próximo` | Skip to next song |
+| `!stop` | `!dur` | `!arrêt` | `!stopp` | `!parar` | Stop playback and clear queue |
+| `!pause` / `!resume` | `!duraklat` / `!devam` | `!pause` / `!reprendre` | `!pause` / `!fortsetzen` | `!pausar` / `!continuar` | Pause or resume |
+| `!queue` / `!q` | `!sıra` | `!file` | `!warteschlange` | `!fila` | Show the queue |
+| `!np` | `!şimdi` | `!encours` | `!läuft` | `!tocando` / `!agora` | Show what is playing |
+| `!vol <0-100>` | `!ses` | `!volume` | `!lautstärke` | `!volume` | Set volume |
+| `!loop <off\|one\|all>` | `!tekrar <kapalı\|şarkı\|hepsi>` | `!boucle <non\|un\|tout>` | `!wiederholen <aus\|eins\|alle>` | `!repetir <desligado\|uma\|todas>` | Repeat one song or queue |
+| `!shuffle` | `!karıştır` | `!mélanger` | `!mischen` | `!embaralhar` / `!misturar` | Shuffle the queue |
+| `!remove <#>` / `!clear` | `!sil` / `!temizle` | `!retirer` / `!vider` | `!entfernen` / `!leeren` | `!remover` / `!limpar` | Remove a track or clear queue |
+| `!join` | `!gel` | `!viens` | `!komm` | `!entrar` / `!vem` | Move bot to your channel |
+| `!follow` | `!takip` | `!suivre` | `!folgen` | `!seguir` | Follow you across channels (run again to stop) |
+| `!autoplay <on\|off>` | `!otomatik <aç\|kapat>` | `!auto <oui\|non>` | `!autoplay <an\|aus>` | `!automático <ligar\|desligar>` | Keep playing similar tracks after queue ends |
+| `!fm <name or #>` | `!fm` / `!istasyon` | `!fm` / `!station` | `!fm` / `!sender` | `!fm` / `!estação` | Play an internet radio station (or list favorites) |
+| `!eq <name\|off>` | `!eq <bas\|vokal…\|kapat>` | `!eq <basses\|voix…\|non>` | `!eq <bass\|gesang…\|aus>` | `!eq <graves\|voz…\|desligar>` | Equalizer preset (`bass`, `treble`, `vocal`, `pop`, `rock`, `classical`, `electronic`, `jazz`) |
+| `!fx <nightcore\|slowed\|8d\|off>` | `!efekt <nightcore\|yavaş\|8d\|kapat>` | `!effet <nightcore\|ralenti\|8d\|non>` | `!effekt <nightcore\|langsam\|8d\|aus>` | `!efeito <nightcore\|lento\|8d\|desligar>` | Toggle audio effects |
+| `!speed <0.5–2>` | `!hız` | `!vitesse` | `!tempo` | `!velocidade` | Change playback speed without shifting pitch |
+| `!myfav [play\|shuffle\|list\|remove <#>]` | `!favorim` | `!mesfavoris` | `!meinefavs` | `!meusfavs` | Manage your personal favorites list |
+| `!sleep <min\|HH:mm\|off>` | `!uyku` | `!dormir` | `!schlafen` | `!soneca` / `!dormir` | Stop playback after a timer |
+| `!create bot` | `!oluştur` | `!créer` | `!erstellen` | `!criar` | Spawn a new bot in your channel (admins) |
+| `!panel` | `!panel` | `!panneau` | `!panel` | `!painel` | Get a private one-time panel link (when bot owners are enabled) |
+| `!name <name>` | `!isim` | `!nom` | `!name` | `!nome` | Rename the bot (admins & bot owner) |
+| `!description <text\|off>` | `!açıklama` | `!description` | `!beschreibung` | `!descrição` | Set bot TeamSpeak description |
+| `!playlist <name>` / `!pl` | `!liste <ad>` | `!playlist` | `!playlist` | `!playlist` | Queue a saved playlist |
+| `!playlists` | `!listeler` | `!playlists` | `!playlists` | `!listas` | List saved playlists |
+| `!fav` | `!fav` | `!fav` | `!fav` | `!favorito` / `!fav` | Save current track/station to Favorites |
+| `!search <name>` | `!ara` | `!chercher` | `!suchen` | `!buscar` / `!pesquisar` | Show search results (`!1`, `!2`… picks one) |
+| `!seek <1:30 \| +10 \| -10>` | `!sar` | `!aller` | `!spulen` | `!avançar` / `!ir` | Jump to a timestamp or offset |
+| `!back` | `!önceki` | `!précédent` | `!zurück` | `!anterior` / `!voltar` | Replay the previous song |
+| `!skipto <#>` | `!git` | `!allerà` | `!springen` | `!irpara` / `!pularpara` | Jump to a position in the queue |
+| `!move <#> <#>` | `!taşı` | `!déplacer` | `!verschieben` | `!mover` | Move a song in the queue |
+| `!voteskip` | `!oyla` | `!voter` | `!abstimmen` | `!votar` | Vote to skip someone else's song |
+| `!help` | `!yardım` | `!aide` | `!hilfe` | `!ajuda` | Show command help |
 
 > Tip: Prefix a search with `sc:` for SoundCloud or `ytm:` for YouTube Music (e.g. `!play sc:lofi`, `!search ytm:blinding lights`).
 

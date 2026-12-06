@@ -77,6 +77,7 @@ public sealed class PandaConfig
 			b.Bot.Afk.Clean();
 			b.Bot.SongChannelIdle ??= "🎵 Panda";
 			b.Bot.Description ??= "";
+			if (string.Equals(b.Bot.Language, "pt-br", StringComparison.OrdinalIgnoreCase)) b.Bot.Language = "pt";
 		}
 		foreach (var b in cfg.Bots)
 			b.Bot.Schedule = (b.Bot.Schedule ?? []).Where(e => e is { IsValid: true }).ToList();

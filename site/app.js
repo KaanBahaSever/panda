@@ -38,8 +38,8 @@ const tr = {
   "f3.d": "İstenen şarkılar diske kaydedilir (varsayılan 5 GB); favoriler anında başlar ve sıradaki parçalar önceden indirilir.",
   "f4.t": "Ekolayzer, Efektler ve Eşit Ses",
   "f4.d": "10 bant EQ hazır ayarları, Nightcore, Slowed, 8D ses, perde korumalı hız, crossfade, SponsorBlock ve otomatik -14 LUFS ses dengeleme.",
-  "f5.t": "Modern Panel ve 4 Dil",
-  "f5.d": "Açık ve koyu tema, aranabilir ayarlar, istatistikler, canlı loglar, tek tık güncelleme, mobil PWA ve Türkçe, İngilizce, Fransızca, Almanca arayüz.",
+  "f5.t": "Modern Panel ve 5 Dil",
+  "f5.d": "Açık ve koyu tema, aranabilir ayarlar, istatistikler, canlı loglar, tek tık güncelleme, mobil PWA ve Türkçe, İngilizce, Fransızca, Almanca, Brezilya Portekizcesi arayüz.",
   "f6.t": "Roller, Güvenlik ve REST API",
   "f6.d": "Yönetici, DJ ve Bot Sahibi rolleri, komut bazlı TS yetkileri, yerleşik HTTPS/Cloudflare desteği ve entegrasyonlar için API anahtarları.",
 
@@ -71,7 +71,7 @@ const tr = {
   "step4.d": "DJ hesapları ekle, 10 bant EQ ayarla, zamanlayıcı kur veya <b>Ayarlar → API anahtarları</b> kısmından entegrasyon anahtarı üret.",
 
   "cmd.title": "Temel sohbet komutları",
-  "cmd.lead": "Botun kanalında veya özel mesajla çalışır — Türkçe, İngilizce, Fransızca ve Almanca destekler.",
+  "cmd.lead": "Botun kanalında veya özel mesajla çalışır — Türkçe, İngilizce, Fransızca, Almanca ve Brezilya Portekizcesi destekler.",
   "cmd.all": "Tüm 35+ komut →",
   "cmd.play": "Şarkı adı veya linkini çal ya da sıraya ekle",
   "cmd.skip": "Sonraki şarkıya geç",
@@ -91,7 +91,7 @@ const tr = {
   "c1.d": "Bir sorun mu fark ettin ya da yeni bir fikrin mi var? İşletim sistemin, Panda sürümün ve <b>Sistem → Kayıtlar</b> çıktısıyla GitHub'da issue aç.",
   "c1.a": "GitHub Issues'a git →",
   "c2.t": "Kod, Arayüz ve Çeviriler",
-  "c2.d": "Backend <b>.NET 10</b> C#; web paneli ise sıfır bağımlılıklı, derleme gerektirmeyen HTML/CSS/JS ve 4 yerleşik dille yazıldı.",
+  "c2.d": "Backend <b>.NET 10</b> C#; web paneli ise sıfır bağımlılıklı, derleme gerektirmeyen HTML/CSS/JS ve 5 yerleşik dille yazıldı.",
   "c2.a": "CONTRIBUTING.md dosyasını oku →",
   "c3.t": "Entegrasyon Geliştir (API)",
   "c3.d": "Çerezsiz API anahtarları (<code>Authorization: Bearer pk_...</code>) ve canlı SSE akışıyla paneller, admin botları veya script'ler bağla.",

@@ -32,7 +32,7 @@
 - **Her yerden müzik ve radyo** — YouTube, YouTube Music, SoundCloud, Bandcamp, Spotify/Apple/Deezer/Tidal linkleri, ses dosyaları ve binlerce internet radyosu (`!fm`).
 - **Anında Şarkı Kütüphanesi** — istenen şarkıları diske kaydeder (varsayılan 5 GB), favoriler beklemeden başlar; sıradaki şarkılar önceden indirilir.
 - **Ekolayzer, Efektler ve Eşit Ses** — 10 bant EQ, Nightcore, Slowed, 8D, hız ayarı, crossfade, SponsorBlock ve otomatik `-14 LUFS` ses dengeleme.
-- **Modern Web Paneli ve Mobil PWA** — sürükle-bırak sıra, çalma listeleri, dinleme istatistikleri, canlı loglar, tek tık güncelleme, açık/koyu tema ve TR / EN / FR / DE dil desteği.
+- **Modern Web Paneli ve Mobil PWA** — sürükle-bırak sıra, çalma listeleri, dinleme istatistikleri, canlı loglar, tek tık güncelleme, açık/koyu tema ve TR / EN / FR / DE / PT-BR dil desteği.
 - **Yetkiler, Güvenlik ve REST API** — panel kullanıcıları (`Yönetici`, `DJ`, `Bot Sahibi`), komut bazlı TeamSpeak yetkileri, yerleşik HTTPS/Cloudflare desteği ve API anahtarları (`pk_...`).
 
 ---
@@ -81,7 +81,7 @@ docker compose logs panda   # ilk açılışta admin şifresini gösterir
 
 ### Temel Sohbet Komutları
 
-Botun kanalında veya özel mesajla çalışır — **Türkçe, İngilizce, Fransızca ve Almanca** destekler:
+Botun kanalında veya özel mesajla çalışır — **Türkçe, İngilizce, Fransızca, Almanca ve Brezilya Portekizcesi** destekler:
 
 | Türkçe | İngilizce | Ne yapar? |
 |---|---|---|
@@ -120,7 +120,7 @@ Botun kanalında veya özel mesajla çalışır — **Türkçe, İngilizce, Fran
 
 ```bash
 dotnet build src/Panda                  # yerel derleme (.NET 10 SDK)
-node tests/i18n-check.mjs               # EN / TR / FR / DE çeviri kontrolü
+node tests/i18n-check.mjs               # EN / TR / FR / DE / PT-BR çeviri kontrolü
 ```
 
 ---

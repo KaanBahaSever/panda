@@ -331,7 +331,7 @@ const I18N = {
     pcMissing: x => `Manquant : donnez ${x} au groupe de serveur du bot.`, pcTalk: (h, n) => `Puissance de parole ${h}, le canal demande ${n}.`, confirmKeyRevoke: x => `Révoquer la clé « ${x} » ? Les programmes qui l'utilisent cesseront de fonctionner.`, keyUsed: x => `Dernière utilisation : ${x}`
   },
   de: {
-    loginHint: 'Dein gemütlicher TeamSpeak-DJ', password: 'Passwort', login: 'Anmelden', language: 'Sprache: Deutsch (zu English wechseln)',
+    loginHint: 'Dein gemütlicher TeamSpeak-DJ', password: 'Passwort', login: 'Anmelden', language: 'Sprache: Deutsch (zu Português (BR) wechseln)',
     theme: 'Dunkelmodus an/aus', settings: 'Einstellungen', logout: 'Abmelden', offline: 'Verbindung zu Panda verloren — verbinde neu…',
     nowPlaying: 'Läuft gerade', live: 'LIVE', napping: 'Panda macht ein Nickerchen 💤 — füg einen Song hinzu!', seek: 'Position',
     shuffle: 'Warteschlange mischen', stop: 'Stopp', play: 'Abspielen', pause: 'Pause', skip: 'Überspringen', mute: 'Stummschalten', unmute: 'Ton an', volume: 'Lautstärke',
@@ -439,6 +439,115 @@ const I18N = {
     sPerm: "Rechte im Chat", sEveryone: "Alle auf dem Server können den Bot benutzen", sEveryoneHint: "Wenn aus, können nur die Leute unten, DJs und Admins ihn benutzen.", sMembers: "Wer den Bot benutzen darf", sAdmins: "Admins (alles)", sDjs: "DJs", sBlocked: "Gesperrt", sPeopleHint: "Wähl Leute oder Servergruppen vom Server oder füg eine Unique-ID ein. Admins und DJs im Chat sind nicht die Nutzer des Panels.", addPerson: "Hinzufügen", pickTitle: "Vom Server hinzufügen", pickSearch: "Leute und Gruppen suchen", pickGroups: "Servergruppen", pickPeople: "Gerade online", pickUid: "Oder eine Unique-ID einfügen", pickOffline: "Der Bot ist nicht verbunden; eine Unique-ID kannst du trotzdem einfügen.", pickNoGroups: "Der Bot sieht die Servergruppen nicht (b_virtualserver_servergroup_list).", noOne: "Noch niemand", sOthers: "Wer Songs anderer überspringen, entfernen oder verschieben darf", lvlEveryone: "Alle", lvlDj: "DJs und Admins", lvlAdmin: "Nur Admins", sVoteSkip: "Die anderen können fürs Überspringen abstimmen", sVoteSkipHint: "Wer Songs anderer nicht überspringen darf, stimmt mit !überspringen ab; der Song wird übersprungen, wenn die Hälfte der Leute im Channel des Bots abgestimmt hat. Wer ihn gewünscht hat, kann ihn immer überspringen, und das Panel überspringt sofort.", sOnlyChannel: "Nur Leute im Channel des Bots können Befehle geben", sOnlyChannelHint: "Admins können das von überall; Fragen wie !läuft werden immer beantwortet.", sCmdLevels: "Wer welchen Befehl benutzen darf", sRecommended: "Empfohlene Einstellung verwenden", sRecommendedHint: "Songs hinzufügen und abstimmen für alle; Pause, Lautstärke, Warteschlange und der Rest für DJs. Zum Behalten speichern.", sChecks: "Rechte des Bots auf dem Server", sChecksHint: "Was der Bot mit den Rechten seiner Servergruppe kann. „Noch nicht versucht“ füllt sich, während der Bot benutzt wird.", pcOk: "Funktioniert", pcUnknown: "Noch nicht versucht", pcOffline: "Der Bot ist nicht verbunden.", refresh: "Aktualisieren", sKeys: "API-Schlüssel", sKeysHint: "Für Programme, die Panda ohne Anmeldung benutzen (ein Skript, ein Verwaltungspanel). Sie senden den Schlüssel als „Authorization: Bearer <Schlüssel>“ und bekommen die Rechte der Rolle.", keyName: "Name", addKey: "Schlüssel erstellen", keyShown: "Kopier den Schlüssel jetzt; er wird nicht noch einmal gezeigt.", copy: "Kopieren", copied: "Kopiert", keyMade: "Schlüssel erstellt", keyRevoked: "Schlüssel widerrufen", keyNever: "Noch nie benutzt", revoke: "Widerrufen", "err.bad-key-name": "Schlüsselnamen haben 1–40 Zeichen, ohne eckige Klammern.", "err.too-many-keys": "Es gibt schon 50 Schlüssel.", "err.key-exists": "Es gibt schon einen Schlüssel mit diesem Namen.", "pc.talk": "Im Channel zu hören sein", "pc.chat": "Im Chat schreiben", "pc.description": "Den Song in der Beschreibung zeigen", "pc.move": "Den Channel wechseln (!komm, !folgen)", "pc.groups": "Die Servergruppen sehen", "cmd.play": "Song hinzufügen", "cmd.search": "Suchen und wählen", "cmd.playnow": "Sofort abspielen", "cmd.skip": "Überspringen (eigener Song oder abstimmen)", "cmd.remove": "Aus der Warteschlange entfernen", "cmd.move": "In der Warteschlange verschieben", "cmd.skipto": "Zu einem Song springen", "cmd.back": "Vorheriger Song", "cmd.seek": "Spulen", "cmd.pause": "Pausieren und fortsetzen", "cmd.stop": "Stoppen und leeren", "cmd.clear": "Warteschlange leeren", "cmd.shuffle": "Mischen", "cmd.loop": "Wiederholen", "cmd.vol": "Lautstärke", "cmd.playlist": "Gespeicherte Playlist abspielen", "cmd.fav": "In Favoriten speichern", "cmd.join": "Komm in meinen Channel", "cmd.follow": "Folge mir",
     pcMissing: x => `Fehlt: gib der Servergruppe des Bots ${x}.`, pcTalk: (h, n) => `Talk Power ${h}, der Channel braucht ${n}.`, confirmKeyRevoke: x => `Den Schlüssel „${x}“ widerrufen? Programme, die ihn benutzen, funktionieren dann nicht mehr.`, keyUsed: x => `Zuletzt benutzt: ${x}`
   },
+  pt: {
+    loginHint: 'Seu DJ aconchegante do TeamSpeak', password: 'Senha', login: 'Entrar', language: 'Idioma: Português (BR) (mudar para English)',
+    theme: 'Alternar modo escuro', settings: 'Configurações', logout: 'Sair', offline: 'Conexão com o Panda perdida — reconectando…',
+    nowPlaying: 'Tocando agora', live: 'AO VIVO', napping: 'O Panda está tirando um cochilo 💤 — adicione uma música!', seek: 'Avançar/voltar',
+    shuffle: 'Embaralhar fila', stop: 'Parar', play: 'Tocar', pause: 'Pausar', skip: 'Pular', mute: 'Silenciar', unmute: 'Ativar som', volume: 'Volume',
+    loopOff: 'Repetir: desativado', loopAll: 'Repetir: fila inteira', loopOne: 'Repetir: esta música',
+    sTarget: 'Nível de volume', tNatural: 'Natural (-18 LUFS)', tStandard: 'Padrão (-14 LUFS, como o YouTube)', tLoud: 'Alto (-11 LUFS)', sTargetHint: 'Natural preserva toda a dinâmica da música; alto se destaca em canais movimentados, mas comprime um pouco os picos. O volume do bot atua sobre isso.', gainTip: 'Nivelamento de volume desta música',
+    plImport: 'Importar playlist', plImportUrl: 'Link de uma playlist do YouTube, Spotify ou Deezer:', plImportName: 'Nome da lista salva (vazio: usar o nome original):', plImported: (x, n) => `${n} músicas salvas em "${x}"`, plImportComing: (x, n) => `"${x}": ${n} músicas estão sendo buscadas e adicionadas uma a uma`,
+    sSchedule: 'Agendamento', sScheduleHint: t => `Os horários são os do servidor (agora ${t}). Salve para manter as alterações.`, schTime: 'Horário', schDo: 'Ação', schWhat: 'Qual', schPlaylist: 'Tocar uma playlist', schStation: 'Tocar uma rádio', schStop: 'Parar', schShuffle: 'Aleatório', schAdd: 'Adicionar', schAdded: 'Adicionado — salve para manter', schEveryDay: 'todos os dias', schNone: 'Nada agendado.', schOn: 'Ativo', 'cmd.myfav': 'Lista pessoal', 'cmd.sleep': 'Temporizador',
+    sLeave: 'Sair quando ninguém estiver ouvindo por (min)', sLeaveHint: 'Se ficar sozinho no canal sem tocar nada por esse tempo, o bot se remove automaticamente (a identidade e o histórico também são apagados). 0 = nunca; o último bot nunca sai. Útil para bots criados com !criar.', 'cmd.create': 'Criar um novo bot (!criar)',
+    sAvatar: 'Foto no TeamSpeak', avatarPick: 'Escolher imagem', avatarReset: 'Usar a do Panda', sAvatarHint: 'PNG, JPG ou GIF; é reduzida antes do envio e salva na hora. O bot precisa de i_client_max_avatar_filesize no servidor.', avatarSaved: 'A nova foto já está no TeamSpeak.', avatarOffline: 'Salva; o bot não está conectado, será enviada quando conectar.', avatarFailed: 'Salva, mas o servidor recusou: ', avatarBack: 'O bot voltou a usar a foto do Panda.', 'err.bad-image': 'Isso não é uma imagem PNG, JPG ou GIF.', 'pc.avatar': 'Alterar sua foto',
+    sNickSong: 'Mostrar música no nome do bot', sNickFormat: 'Nome do bot enquanto toca', sNickSongHint: '{name} é o nome do bot (obrigatório), {song} é a música, ex.: Panda: Música. O TeamSpeak permite 30 caracteres (músicas maiores são cortadas). Quem vê o bot pode receber uma linha no chat a cada troca de nome.',
+    sTools: 'Ferramentas do servidor', sToolsHint: 'Recursos além de música. Todos ficam desativados até você ligar; ative cada um em apenas um bot por servidor.', sAfk: 'Mover pessoas ausentes para um canal AFK', sAfkChannel: 'Canal AFK', sAfkMinutes: 'Após (min)', sAfkWhen: 'Quem conta como ausente:', sAfkAway: 'Marcado como ausente no TeamSpeak', sAfkMuted: 'Som (alto-falantes) desativado', sAfkIdle: 'Sem falar ou digitar por esse tempo', sAfkBack: 'Trazer de volta ao canal quando retornar', sAfkExempt: 'Nunca mover (grupos do servidor):', sAfkHint: 'O canal: caminho ou /id. 0 minutos = imediatamente (inativo: após um minuto). Pessoas no canal do bot enquanto ele toca nunca contam como inativas. Outros bots de música costumam ficar com som desativado: marque o grupo deles. O bot precisa de i_client_move_power no servidor (tanto quanto as pessoas movidas exigem).', 'pc.afk': 'Mover pessoas (AFK)',
+    sSongChannel: 'Canal com o nome da música', sSongFormat: 'Nome enquanto toca', sSongIdle: 'Quando nada toca', sSongChannelHint: 'Um canal (caminho ou /id) cujo nome exibe a música atual; {song} é a música. O TeamSpeak permite 40 caracteres. O bot precisa de b_channel_modify_name lá. Vazio = desativado.', 'pc.channelname': 'Renomear o canal da música',
+    sPublic: 'Página pública "tocando agora"', sPublicHint: 'Qualquer pessoa com o link vê o que os bots estão tocando e o que vem a seguir (sem nomes de quem pediu, sem controles). Compartilhada por todos os bots:',
+    sBackup: 'Backup', sBackupHint: 'As configurações (bots, usuários, chaves), a identidade TeamSpeak e o histórico de cada bot, playlists, rádios favoritas e cookies; não inclui as músicas salvas. Guarde em local seguro: contém senhas e identidades. Restaurar substitui tudo e reinicia o Panda (no Windows, inicie novamente).', backupDl: 'Baixar backup', backupRestore: 'Restaurar backup', backupConfirm: 'Substituir configurações, identidades e listas por este backup e reiniciar o Panda?', backupDone: 'Restaurado — o Panda está reiniciando…', 'err.bad-backup': 'Isso não é um backup do Panda.',
+    backupStart: 'O Panda não voltou sozinho — inicie novamente (no Windows: abra o panda.exe).', 'err.backup-write': 'Não foi possível gravar o backup na pasta de dados do Panda.',
+    soundTitle: 'Som', sEq: 'Equalizador', sEqPreset: 'Predefinição', sEqHint: 'Mover qualquer faixa cria sua própria configuração. Tudo é ouvido na hora e salvo para este bot.', 'eqn.off': 'Desativado', 'eqn.bass': 'Graves', 'eqn.treble': 'Agudos', 'eqn.vocal': 'Vocal', 'eqn.pop': 'Pop', 'eqn.rock': 'Rock', 'eqn.classical': 'Clássica', 'eqn.electronic': 'Eletrônica', 'eqn.jazz': 'Jazz', 'eqn.custom': 'Personalizado',
+    sFx: 'Efeitos', 'fx.off': 'Nenhum', 'fx.nightcore': 'Nightcore', 'fx.slowed': 'Lento', fx8d: '8D: o som gira ao redor da sua cabeça', sSpeed: 'Velocidade', sFxHint: 'Nightcore toca mais rápido e agudo, lento mais devagar e grave; a velocidade muda o ritmo sem alterar o tom. A música continua de onde estava.', sCrossfade: 'Crossfade', sCrossfadeHint: 'O fim de uma música toca junto com o início da próxima. Só funciona para músicas salvas na biblioteca (que começam na hora). 0 = desativado.', secs: n => n ? `${n} s` : 'desativado',
+    'err.bad-sound': 'Essa configuração de som está fora do intervalo.', 'err.bad-equalizer': 'Configuração de equalizador desconhecida.', 'err.bad-effect': 'Efeito desconhecido.', 'cmd.eq': 'Equalizador', 'cmd.fx': 'Efeitos (nightcore, lento, 8D)', 'cmd.speed': 'Velocidade',
+    autoplayOn: 'Reprodução automática: ativada — músicas parecidas tocam quando a fila acabar', autoplayOff: 'Reprodução automática: desativada', autoplayToast: '✨ Reprodução automática ativada: músicas parecidas tocam quando a fila acabar',
+    radio: 'Rádio', radioTitle: 'Rádio da internet', radioFavs: 'Rádios favoritas', radioFavsEmpty: 'Nenhuma rádio favorita ainda. Encontre uma abaixo e marque com estrela.', radioFind: 'Encontrar uma rádio', radioName: 'Nome', radioCountry: 'País', radioTag: 'Gênero', radioAny: 'Qualquer', radioSearch: 'Buscar', radioHint: 'As estações vêm do Radio Browser (radio-browser.info), uma lista aberta e gratuita. O Panda toca o stream direto da rádio e não salva nada.', radioNone: 'Nenhuma rádio encontrada 🐾', radioFav: 'Adicionar às rádios favoritas', radioUnfav: 'Remover das rádios favoritas', radioFaved: 'Adicionada às rádios favoritas', radioUnfaved: 'Removida das rádios favoritas',
+    onAir: x => `No ar: ${x}`,
+    fromSearch: 'Resultados da busca', listAdding: (n, x) => `Mais ${n} músicas de "${x}" estão a caminho`, listQueued: (n, x) => `Mais ${n} músicas de "${x}" entraram na fila`,
+    sSources: 'Fontes', sSearchIn: 'Buscar em', sFallback: 'Se não encontrar nada lá, tentar as outras', sSearchWarn: 'Músicas do SoundCloud não são salvas na biblioteca, e a reprodução automática só segue músicas do YouTube.', sPrefixes: 'No chat, “sc:” busca no SoundCloud e “ytm:” no YouTube Music, independente da opção escolhida aqui (!tocar sc:lofi).', srcSites: 'Outros sites (Bandcamp, Mixcloud, Vimeo, Twitch…) e arquivos de áudio', srcServices: 'Links do Spotify, Apple Music, Deezer e Tidal (buscados no YouTube)', srcPages: 'Qualquer outro link: buscar o título da página no YouTube', srcRadio: 'Rádio da internet (links de stream, !fm, lista de rádios)', srcRadioNames: 'Nomes das músicas via radio.net para rádios que não os enviam (Nostalgie, RTL2…)', srcLocal: 'Links da rede local (uma rádio ou NAS em casa)', sSourcesHint: 'O YouTube está sempre ativo. Músicas de outros sites tocam direto de lá; apenas músicas do YouTube são salvas na biblioteca. Links da rede local são recusados por padrão para que ninguém faça o Panda abrir a página de um roteador.',
+    sSearchCount: 'Resultados de !buscar', ytHideLive: 'Ocultar transmissões ao vivo das buscas', ytHideShort: 'Ocultar vídeos com menos de 1 minuto das buscas', sQuality: 'Qualidade do áudio', qBest: 'Melhor', qSaver: 'Economizar dados (cerca de 70 kbps; músicas salvas ocupam menos espaço)', ytSponsorBlock: 'Pular partes que não são música (SponsorBlock)', sSponsorHint: 'Trechos marcados pela comunidade no SponsorBlock (sponsor.ajay.app). O Panda envia apenas os primeiros caracteres de um código do ID do vídeo, nunca qual vídeo está tocando.', 'sb.music_offtopic': 'Fala em videoclipes', 'sb.sponsor': 'Patrocinadores', 'sb.selfpromo': 'Autopromoção', 'sb.intro': 'Intros', 'sb.outro': 'Encerramentos',
+    sAttempts: 'Tentativas quando o YouTube recusa uma música', sClients: 'Clientes do YouTube a partir da terceira tentativa', sRetryHint: 'O YouTube às vezes recusa uma música (403); tentar novamente costuma resolver. Os clientes são os nomes player_client do yt-dlp; vazio = escolha automática do yt-dlp.', sAutoplay: 'Reprodução automática', sNoRepeat: 'Não repetir nenhuma das últimas … músicas', ytSameArtist: 'O mesmo artista pode tocar novamente', sAutoplayHint: 'A reprodução automática (✨ abaixo do player) continua tocando músicas parecidas com a última quando a fila acaba, usando o Mix do YouTube.',
+    'err.source-off': 'Essa fonte está desativada em Configurações → Fontes.', 'err.link-private': 'Links da rede local estão desativados (Configurações → Fontes).', 'err.link-unreachable': 'Não foi possível abrir esse link.', 'err.link-unplayable': 'Nada reproduzível foi encontrado nesse link.', 'err.radio-list-down': 'A lista de rádios (Radio Browser) não está respondendo agora.', 'err.fm-full': 'Já existem 200 rádios favoritas.', 'cmd.autoplay': 'Reprodução automática', 'cmd.fm': 'Rádio da internet',
+    playlists: 'Playlists', plEmpty: 'Nenhuma playlist salva ainda.', plSaveQueue: 'Salvar fila como playlist', plAdd: 'Adicionar à playlist', plNew: 'Nova playlist…',
+    plName: 'Nome da playlist:', plPlay: 'Adicionar à fila', plShuffle: 'Adicionar embaralhada', plRename: 'Renomear', plDelete: 'Excluir playlist',
+    confirmPlDelete: x => `Excluir a playlist "${x}"?`, plQueued: (n, x) => `${n} músicas de "${x}" adicionadas`, plSaved: x => `Salva em "${x}"`,
+    plFull: (x, n) => `"${x}" está cheia (500 músicas): ${n === 1 ? '1 música não coube' : `${n} músicas não couberam`}.`,
+    plRenamed: 'Playlist renomeada', plDeleted: 'Playlist excluída', 'err.bad-playlist-name': 'Nomes de playlist devem ter de 1 a 40 caracteres, com pelo menos uma letra ou número e sem barras.',
+    'err.playlist-exists': 'Já existe uma playlist com esse nome.',
+    addSong: 'Adicionar música', addPh: 'Nome da música ou link', add: 'Adicionar', playNow: 'Tocar agora', added: 'Adicionada', results: 'Resultados',
+    noResults: 'Nenhum resultado 🐾', close: 'Fechar', queue: 'Fila', clear: 'Limpar', queueEmpty: 'A fila está vazia. Busque algo acima!',
+    history: 'Tocadas recentemente', historyEmpty: 'Nada foi tocado ainda.', today: 'Hoje', yesterday: 'Ontem', addAgain: 'Adicionar novamente', remove: 'Remover', moveUp: 'Mover para cima', moveDown: 'Mover para baixo',
+    requestedBy: 'pedido por', songs: n => n === 1 ? '1 música' : `${n} músicas`,
+    connected: 'Conectado', connecting: 'Conectando…', disconnected: 'Desconectado',
+    raisingId: n => `Aumentando o nível de segurança da identidade para ${n}…`, listeners: n => n === 1 ? '1 ouvinte' : `${n} ouvintes`,
+    sConn: 'Conexão', sConnHint: 'Alterar estes campos faz o bot reconectar.', sAddress: 'Endereço do servidor', sServerPw: 'Senha do servidor',
+    sChannel: 'Canal', sChannelHint: 'Caminho como "Música/Sala" ou ID como "/5". Vazio = canal padrão.', sChannelPw: 'Senha do canal',
+    sNick: 'Apelido', removePw: 'Remover senha', unchanged: 'inalterada', sBot: 'Bot', sLang: 'Idioma do chat', sPrefix: 'Prefixo dos comandos',
+    sAnnounce: 'Anunciar cada música no chat', sConfirm: 'Confirmar comandos no chat',
+    sChatHint: 'Os anúncios enviam cada música quando ela começa. As confirmações são respostas curtas a comandos como !tocar e !pular. Perguntas (!tocando, !fila, !ajuda) e erros são sempre respondidos.', sDesc: 'Mostrar música na descrição do bot', sMaxQueue: 'Tamanho máx. da fila', sMaxDur: 'Duração máx. da música (min)',
+    sMaxDurHint: '0 = ilimitado.', sPerUser: 'Músicas por pessoa', sPerUserHint: 'Quantas músicas cada pessoa pode deixar aguardando na fila. 0 = sem limite. DJs e admins não têm limite.', 'err.user-limit': 'Você já tem o máximo de músicas permitidas na fila. Adicione mais quando uma terminar.',
+    save: 'Salvar', reconnect: 'Reconectar bot',
+    sCookies: 'Cookies do YouTube', sCookiesHelp: 'Se o YouTube pedir "confirme que você não é um robô": abra uma janela anônima, faça login no YouTube, exporte os cookies com uma extensão "cookies.txt", cole aqui e feche a janela.',
+    chooseFile: 'Escolher arquivo', saveCookies: 'Salvar cookies', removeCookies: 'Remover cookies', cookiesOn: 'Cookies salvos ✓', cookiesOff: 'Sem cookies',
+    pwRuleLen: n => `Pelo menos ${n} caracteres`, sCmds: 'Comandos', sCmdsHint: 'Todos os comandos de chat deste bot e quem pode usá-los. Admins sempre podem usar todos.', sCmdsFilter: 'Buscar comando', findPh: 'Pesquisar configurações', findNone: q => `Nada encontrado para “${q}”.`, httpWarn: 'Esta conexão não é criptografada (HTTP) — sua senha é enviada em texto simples. Configure HTTPS ou um proxy reverso.', sPanelPw: 'Senha do painel', pwCurrent: 'Senha atual', pwNew: 'Nova senha', pwChange: 'Alterar senha',
+    cancel: 'Cancelar', ok: 'OK', saved: 'Configurações salvas', reconnecting: 'Salvo — o bot está reconectando…', reconnectSent: 'Reconectando o bot…',
+    cookiesSaved: 'Cookies salvos 🍪', cookiesRemoved: 'Cookies removidos', cookiesEmpty: 'Cole ou escolha um arquivo cookies.txt primeiro', pwChanged: 'Senha alterada',
+    confirmStop: 'Parar a reprodução e limpar a fila?', confirmClear: 'Limpar toda a fila?', confirmCookies: 'Remover os cookies do YouTube salvos?',
+    nothing: 'Nada para fazer agora', invalid: 'Verifique os campos destacados', netError: 'Erro de rede — o Panda está rodando?',
+    'err.not-found': 'Nenhuma música encontrada para essa busca.', 'err.empty': 'Digite o nome de uma música ou cole um link.',
+    'err.playlist-empty': 'Essa playlist está vazia.', 'err.not-youtube': 'Apenas links do YouTube funcionam.',
+    'err.too-long': 'Essa música é longa demais.', 'err.bot-check': 'O YouTube pediu verificação — adicione cookies em Configurações.',
+    'err.unavailable': 'Esse vídeo não está disponível.', 'err.age': 'Esse vídeo tem restrição de idade — adicione cookies em Configurações.',
+    'err.queue-full': 'A fila está cheia.', 'err.wrong-password': 'Senha incorreta.', 'err.too-many-attempts': 'Muitas tentativas — aguarde alguns minutos.',
+    'err.password-too-short': 'A nova senha precisa ter pelo menos 12 caracteres.', 'err.password-too-long': 'Essa senha é longa demais (máximo 256 caracteres).', 'err.password-too-common': 'Essa senha é muito comum — escolha outra.', 'err.cookies-invalid': 'Isso não parece um arquivo cookies.txt do YouTube.',
+    'err.too-large': 'Esse arquivo é grande demais.', 'err.missing': 'Ferramenta ausente no servidor: ',
+    'err.timeout': 'Sem resposta a tempo — tente novamente.', 'err.no-bot': 'Esse bot não existe mais.',
+    library: 'Biblioteca', savedBadge: 'salva', fromLibrary: 'Da sua biblioteca', libFilter: 'Filtrar músicas salvas',
+    usage: (a, b) => `${a} de ${b}`, libOff: 'O salvamento está desativado — ative em Configurações.', libEmpty: 'Nenhuma música salva ainda. As músicas são salvas conforme são pedidas.',
+    libNoMatch: 'Nenhuma música salva corresponde.', libCapped: 'Mostrando as 500 músicas mais tocadas — use o filtro para encontrar outras.', showMore: 'Mostrar mais',
+    plays: n => n === 1 ? '1 reprodução' : `${n} reproduções`, requests: n => n === 1 ? '1 música' : `${n} músicas`, delete: 'Excluir', deleted: 'Excluída', confirmLibDelete: x => `Excluir "${x}" da biblioteca?`,
+    sLib: 'Biblioteca', sLibOn: 'Salvar cada música pedida', sLibOnHint: 'Quando desativado, apenas as próximas duas músicas são baixadas com antecedência.',
+    sLibMax: 'Limite de espaço (GB)', sLibMaxHint: 'Quando encher, as músicas menos tocadas são apagadas primeiro. 0 = sem limite.', sLibMaxBad: 'Use 0 (sem limite) ou pelo menos 0,1 GB.',
+    sNorm: 'Tocar músicas no mesmo volume', sNormHint: 'Todas as músicas são ajustadas para o mesmo volume (-14 LUFS, como YouTube e Spotify): músicas salvas desde o primeiro segundo, novas e rádios em poucos segundos enquanto tocam. Um limitador evita distorção.',
+    bots: 'Bots', addBot: 'Adicionar bot', botAdded: 'Bot adicionado — agora defina o canal dele', idle: 'Livre',
+    sPrefixHint: 'Bots no mesmo canal precisam de prefixos diferentes, senão todos respondem.', sShared: 'Compartilhado por todos os bots.',
+    gSearch: 'Busca', gLinks: 'Links e serviços', gRadio: 'Rádio', gLocal: 'Rede local', gPlayback: 'Reprodução', gRetry: 'Quando o YouTube recusa uma música', gThisBot: 'Este bot', gAllBots: 'Todos os bots', gPanel: 'Painel', setSections: 'Seções das configurações', sNameDesc: 'Nome e descrição', sChatQueue: 'Chat e fila', sAccess: 'Acesso', unsaved: 'Alterações não salvas', sRemoveBot: 'Remover este bot', sRemoveBotHint: 'Desconecta o bot e apaga sua identidade TeamSpeak e histórico.', removeBot: 'Remover bot',
+    confirmBotRemove: x => `Remover "${x}"? A identidade e o histórico dele serão apagados.`, botRemoved: 'Bot removido',
+    roleOwner: 'Dono do bot', sBotOwners: 'Quem cria um bot com !criar pode gerenciá-lo no painel', sBotOwnersHint: 'A pessoa digita !painel no TeamSpeak e recebe um link privado para criar sua conta (precisa do endereço do painel: panel.publicUrl), ou um admin cria abaixo usando o ID único do TeamSpeak. Ela vê apenas seus próprios bots: pode tocar e controlar músicas, mudar o volume e editar o nome e a descrição do bot (também com !nome e !descrição no chat). Nada mais. Vale para todos os bots.', sOwner: 'Dono (ID único do TeamSpeak)', ownerHintNone: 'Ninguém: criado no painel, ou o dono foi removido.', ownerHintName: n => 'Criado por ' + n + ' com !criar. Deixe vazio para remover a posse.', sDescription: 'Descrição', sDescriptionHint: 'Mostrada no TeamSpeak abaixo do nome do bot. Com "Mostrar música na descrição do bot" ativo, a música aparece no lugar enquanto toca. No chat: !descrição <texto>.', userUid: 'ID único do TeamSpeak', userUidHint: 'Os bots que tiverem este dono (Configurações do bot, Dono) pertencem a esta conta. Ela pode tocar, controlar, mudar o volume e alterar nome e descrição.', 'err.bad-uid': 'Informe o ID único do TeamSpeak da pessoa.', 'err.uid-taken': 'Esse ID do TeamSpeak já possui uma conta.', 'err.not-owner': 'Essa conta não é de um dono de bot.', ownerTitle: 'Sua conta do painel', ownerIntro: 'Escolha um nome e uma senha. Você verá apenas seus próprios bots: pode tocar e controlar músicas, ajustar o volume e mudar o nome e a descrição do bot.', ownerHas: n => 'Você já tem uma conta (' + n + '): escolha uma nova senha.', passwordAgain: 'Repetir senha', ownerGo: 'Salvar e entrar', ownerMismatch: 'As duas senhas não são iguais.', noBots: 'Você não tem nenhum bot agora. Crie um no TeamSpeak com !criar.', 'err.link-expired': 'Este link expirou ou já foi usado. Digite !painel no TeamSpeak para receber um novo.', 'err.name-taken': 'Esse nome já está em uso; escolha outro.', 'err.owners-off': 'O painel não está aberto para donos de bot no momento.',
+    userName: 'Usuário', role: 'Função', roleAdmin: 'Admin', roleDj: 'Só pode adicionar músicas', sUsers2: 'Usuários do painel',
+    sUsersHint2: 'Admins podem fazer tudo. Usuários "Só pode adicionar músicas" podem acompanhar e adicionar músicas, nada mais.',
+    addUser: 'Adicionar usuário', userAdded: 'Usuário adicionado', userRemoved: 'Usuário removido', roleChanged: 'Função alterada', you: '(você)',
+    confirmUserRemove: x => `Remover o usuário "${x}"?`, resetPw: 'Definir nova senha', resetPwFor: x => `Nova senha para "${x}" (mín. 12):`, pwReset: 'Senha definida',
+    forbidden: 'Você não tem permissão para fazer isso.', 'err.bad-name': 'Nomes de usuário devem ter 2–32 letras, números, ".", "_" ou "-".',
+    'err.user-exists': 'Esse nome de usuário já está em uso.', 'err.bad-role': 'Função desconhecida.', 'err.last-admin': 'É preciso ter pelo menos um admin.',
+    'err.self': 'Você não pode remover a si mesmo.',
+    system: 'Sistema', health: 'Status', logs: 'Logs', logLevel: 'Nível', lvlAll: 'Todos', lvlWarn: 'Avisos e erros', lvlError: 'Somente erros',
+    logSearch: 'Pesquisar nos logs', logFollow: 'Acompanhar', download: 'Baixar', logNote: 'As últimas 2000 linhas desde que o Panda iniciou.', logEmpty: 'Nenhuma linha de log corresponde.',
+    hPanda: 'Panda', hVersion: 'Versão', hUptime: 'Ativo há', hRuntime: 'Runtime', hOs: 'Sistema', hTs: 'TeamSpeak', hCpu: 'CPU', hRam: 'Memória',
+    hDisk: 'Disco', hThis: 'Panda', hMachine: 'Servidor inteiro', hFree: 'livre', hLib: 'Biblioteca',
+    hUsed: (a, b) => `${a} de ${b} usados`, hLibUsed: a => `${a} em disco`, hLibOff: 'Salvamento desativado', hLimit: 'Limite', hNoLimit: 'nenhum', missingTool: 'não encontrado',
+    updates: 'Atualizações', updCheck: 'Verificar', updChecked: x => `Última verificação: ${x}`, updNotes: 'Novidades',
+    updUnreachable: 'Não foi possível acessar o GitHub; tente mais tarde.', updRelease: 'Página da versão',
+    updInstalled: 'Instalada', updNewest: 'Mais recente', updOk: 'Atualizado', updNew: 'Nova versão',
+    updPandaWhat: 'O próprio bot. Suas músicas, histórico, playlists e configurações são mantidos; a fila continua após reiniciar.',
+    updYtWhat: 'A ferramenta que busca músicas no YouTube. O YouTube muda com frequência; o servidor também atualiza diariamente.',
+    updAuto: 'Instalar atualizações automaticamente', updAutoHint: 'Quando sair uma nova versão, o Panda instala em um momento sem música tocando e retoma de onde parou.', updAutoOn: 'O Panda agora instala atualizações automaticamente.', updAutoOff: 'As atualizações só serão instaladas quando você clicar.',
+    updNow: 'Atualizar Panda', updStarted: 'Atualizando… o Panda reinicia em um ou dois minutos.', updDone: x => `Panda atualizado para v${x}. Recarregando…`,
+    updSlow: 'O Panda ainda não voltou; verifique os logs no servidor.',
+    updFailed: 'A atualização falhou (o GitHub pode ter oscilado). O Panda continua rodando normalmente; tente em um minuto.',
+    'updHow.docker': 'Docker: na pasta do Panda execute "git pull && docker compose up -d --build".',
+    'updHow.systemd-old': 'Execute o instalador no servidor mais uma vez (comando no README); depois disso você poderá atualizar por aqui.',
+    'updHow.manual': 'Baixe a nova versão no GitHub e substitua o executável (o Panda faz sozinho se tiver permissão de escrita na pasta).',
+    ytUpdate: 'Atualizar yt-dlp', ytBusy: 'Atualizando… isso pode levar um minuto.', ytDone: (a, b) => `Atualizado: ${a || '?'} → ${b || '?'}`,
+    ytCurrent: x => `Já está na versão mais recente (${x || '?'}).`, ytPending: 'O servidor ainda está atualizando; clique em Verificar em um minuto.',
+    'err.ytdlp-update-failed': 'Não foi possível atualizar o yt-dlp; verifique os logs.',
+    'err.cannot-update': 'Esta instalação não pode se atualizar sozinha.',
+    cores: n => n === 1 ? '1 núcleo' : `${n} núcleos`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`,
+    stats: 'Estatísticas', statsRange: 'Período', last7: 'Últimos 7 dias', last30: 'Últimos 30 dias', last365: 'Último ano', allTime: 'Todo o período',
+    thisBot: 'Este bot', allBots: 'Todos os bots', statsEmpty: 'Nada foi tocado neste período.', sPlays: 'reproduções', sListened: 'ouvidos',
+    sSongs: 'músicas diferentes', sPeople: 'pessoas', topSongs: 'Mais tocadas', topPeople: 'Quem mais pediu', activity: 'Atividade', byHour: 'Por hora do dia',
+    sPerm: 'Permissões do chat', sEveryone: 'Todos no servidor podem usar o bot', sEveryoneHint: 'Quando desativado, apenas as pessoas abaixo, DJs e admins podem usar.', sMembers: 'Quem pode usar o bot', sAdmins: 'Admins (podem fazer tudo)', sDjs: 'DJs', sBlocked: 'Bloqueados', sPeopleHint: 'Escolha pessoas ou grupos do servidor, ou cole um ID único. Admins e DJs do chat não são usuários do painel.', addPerson: 'Adicionar', pickTitle: 'Adicionar do servidor', pickSearch: 'Buscar pessoas e grupos', pickGroups: 'Grupos do servidor', pickPeople: 'Online agora', pickUid: 'Ou cole um ID único', pickOffline: 'O bot não está conectado; você ainda pode colar um ID único.', pickNoGroups: 'O bot não consegue ver os grupos do servidor (b_virtualserver_servergroup_list).', noOne: 'Ninguém ainda', sOthers: 'Quem pode pular, remover ou mover músicas de outras pessoas', lvlEveryone: 'Todos', lvlDj: 'DJs e admins', lvlAdmin: 'Somente admins', sVoteSkip: 'Os outros podem votar para pular', sVoteSkipHint: 'Quem não pode pular músicas de outros vota com !pular; a música é pulada quando metade do canal do bot votar. Quem pediu a música sempre pode pular, e o painel pula imediatamente.', sOnlyChannel: 'Apenas pessoas no canal do bot podem enviar comandos', sOnlyChannelHint: 'Admins podem de qualquer lugar; perguntas como !tocando são sempre respondidas.', sCmdLevels: 'Quem pode usar cada comando', sRecommended: 'Usar configuração recomendada', sRecommendedHint: 'Adicionar músicas e votar para todos; pausar, volume, fila e o resto para DJs. Salve para manter.', sChecks: 'Permissões do bot no servidor', sChecksHint: 'O que o bot consegue fazer com as permissões do grupo dele. "Ainda não testado" se preenche conforme o uso.', pcOk: 'Funciona', pcUnknown: 'Ainda não testado', pcOffline: 'O bot não está conectado.', refresh: 'Atualizar', sKeys: 'Chaves de API', sKeysHint: 'Para programas que usam o Panda sem login (scripts, painéis de administração). Eles enviam a chave em "Authorization: Bearer <chave>" e recebem os direitos da função.', keyName: 'Nome', addKey: 'Criar chave', keyShown: 'Copie a chave agora; ela não será exibida novamente.', copy: 'Copiar', copied: 'Copiado', keyMade: 'Chave criada', keyRevoked: 'Chave revogada', keyNever: 'Nunca usada', revoke: 'Revogar', 'err.bad-key-name': 'Nomes de chave devem ter 1–40 caracteres, sem colchetes.', 'err.too-many-keys': 'Já existem 50 chaves.', 'err.key-exists': 'Já existe uma chave com esse nome.', 'pc.talk': 'Ser ouvido no canal', 'pc.chat': 'Escrever no chat', 'pc.description': 'Mostrar a música na descrição', 'pc.move': 'Mudar de canal (!entrar, !seguir)', 'pc.groups': 'Ver os grupos do servidor', 'cmd.play': 'Adicionar música', 'cmd.search': 'Buscar e escolher', 'cmd.playnow': 'Tocar agora', 'cmd.skip': 'Pular (própria música ou votar)', 'cmd.remove': 'Remover da fila', 'cmd.move': 'Mover na fila', 'cmd.skipto': 'Ir para uma música', 'cmd.back': 'Música anterior', 'cmd.seek': 'Avançar ou voltar na música', 'cmd.pause': 'Pausar e continuar', 'cmd.stop': 'Parar e limpar', 'cmd.clear': 'Limpar a fila', 'cmd.shuffle': 'Embaralhar', 'cmd.loop': 'Repetir', 'cmd.vol': 'Volume', 'cmd.playlist': 'Tocar playlist salva', 'cmd.fav': 'Salvar nas Favoritas', 'cmd.join': 'Entrar no meu canal', 'cmd.follow': 'Me seguir',
+    pcMissing: x => `Faltando: conceda ${x} ao grupo de servidor do bot.`, pcTalk: (h, n) => `Poder de fala ${h}, o canal exige ${n}.`, confirmKeyRevoke: x => `Revogar a chave "${x}"? Programas que a utilizam deixarão de funcionar.`, keyUsed: x => `Último uso: ${x}`
+  },
 };
 
 /* ---------------- helpers ---------------- */
@@ -448,6 +557,7 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch { retu
 const LANGS = Object.keys(I18N);
 const savedLang = store.get('panda.lang');
 let lang = LANGS.includes(savedLang) ? savedLang : LANGS.find(l => (navigator.language || '').toLowerCase().startsWith(l)) || 'en';
+const locale = () => lang === 'pt' ? 'pt-BR' : lang;
 const t = (k, ...a) => { const v = I18N[lang][k] ?? I18N.en[k] ?? k; return typeof v === 'function' ? v(...a) : v; };
 
 /** Only http(s) URLs are allowed into href/src. */
@@ -586,12 +696,12 @@ function applyTheme() {
 darkMq.addEventListener?.('change', applyTheme);
 
 function applyLang() {
-  document.documentElement.lang = lang;
+  document.documentElement.lang = locale();
   updatePwRules();
   document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
   document.querySelectorAll('[data-i18n-aria]').forEach(e => setLabel(e, t(e.dataset.i18nAria)));
-  document.querySelectorAll('.js-lang-label').forEach(e => { e.textContent = lang.toUpperCase(); });
+  document.querySelectorAll('.js-lang-label').forEach(e => { e.textContent = lang === 'pt' ? 'PT-BR' : lang.toUpperCase(); });
   if (me.name) applyRole();
   lastQueueSig = lastHistorySig = '';
   if (S) { render(); if (libBox.open) loadLib(); if (statsBox.open) loadStats(); }
@@ -995,7 +1105,7 @@ const libBox = $('lib-box');
 function fmtBytes(n) {
   const u = ['B', 'KB', 'MB', 'GB', 'TB']; let i = 0;
   while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
-  return `${n.toLocaleString(lang, { maximumFractionDigits: n < 10 && i > 1 ? 1 : 0 })} ${u[i]}`;
+  return `${n.toLocaleString(locale(), { maximumFractionDigits: n < 10 && i > 1 ? 1 : 0 })} ${u[i]}`;
 }
 /** Count, usage bar and hints come straight from state.library; the list reloads when it changed. */
 function renderLib() {
@@ -1128,13 +1238,13 @@ async function resync() { const s = await api('GET', B('/state')).catch(() => nu
 function playedAt(iso) {
   const d = new Date(iso);
   if (isNaN(d)) return '';
-  const time = d.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
+  const time = d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
   const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
   const days = Math.round((day(new Date()) - day(d)) / 86400000);
   if (days === 0) return `${t('today')} ${time}`;
   if (days === 1) return `${t('yesterday')} ${time}`;
   const sameYear = d.getFullYear() === new Date().getFullYear();
-  return `${d.toLocaleDateString(lang, { day: 'numeric', month: 'short', year: sameYear ? undefined : 'numeric' })} ${time}`;
+  return `${d.toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: sameYear ? undefined : 'numeric' })} ${time}`;
 }
 
 function renderHistory() {
@@ -1149,7 +1259,7 @@ function renderHistory() {
   $('history').replaceChildren(...h.map(tr => {
     const b = el('button', { class: 'icon-btn sm', type: 'button', title: t('addAgain'), 'aria-label': `${t('addAgain')}: ${tr.title}` }, icon('plus'));
     b.addEventListener('click', () => busy(b, () => act(() => api('POST', B('/play'), { query: tr.url }), r => `${t('added')}: ${r.title}`)));
-    const when = el('span', { class: 'when', title: new Date(tr.playedAt).toLocaleString(lang) }, icon('clock', 'ic sm'), document.createTextNode(playedAt(tr.playedAt)));
+    const when = el('span', { class: 'when', title: new Date(tr.playedAt).toLocaleString(locale()) }, icon('clock', 'ic sm'), document.createTextNode(playedAt(tr.playedAt)));
     return el('li', { class: 'track' }, thumb(tr), trackText(tr, { extra: [when] }), el('div', { class: 'acts' }, starButton(tr), b));
   }));
 }
@@ -1580,7 +1690,7 @@ if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.reg
 let sched = [];          // the entries being edited; saved with the other settings
 let schStations = [];    // favorite stations to choose from
 const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];   // Monday first
-const dayName = d => new Date(2024, 0, 7 + d).toLocaleDateString(lang, { weekday: 'short' });   // 2024-01-07 was a Sunday
+const dayName = d => new Date(2024, 0, 7 + d).toLocaleDateString(locale(), { weekday: 'short' });   // 2024-01-07 was a Sunday
 
 let schedFor = null;      // the settings the edited schedule came from
 function fillSchedule(s) {
@@ -2201,7 +2311,7 @@ $('stats-bot').addEventListener('change', loadStats);
 
 function renderStats(r) {
   if (!r.plays) return $('stats').replaceChildren(el('p', { class: 'empty muted', text: t('statsEmpty') }));
-  const num = n => n.toLocaleString(lang);
+  const num = n => n.toLocaleString(locale());
   const tile = (v, k) => el('div', { class: 'tile' }, el('b', { text: v }), el('span', { text: k }));
   /** Bar chart: items → bars as tall as their plays, a tooltip each and a few labels under it. */
   const chart = (title, items, tip, labels) => {
@@ -2211,8 +2321,8 @@ function renderStats(r) {
         ...items.map(x => el('i', { class: x.plays ? '' : 'zero', style: { height: `${Math.max(2, x.plays / max * 100)}%` }, title: `${tip(x)}: ${t('plays', x.plays)}` }))),
       el('div', { class: 'bar-labels' }, ...labels.map(l => el('span', { text: l }))));
   };
-  const dayLabel = k => new Date(k + 'T12:00').toLocaleDateString(lang, { day: 'numeric', month: 'short' });
-  const monthLabel = k => new Date(k + '-15T12:00').toLocaleDateString(lang, { month: 'short', year: '2-digit' });
+  const dayLabel = k => new Date(k + 'T12:00').toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
+  const monthLabel = k => new Date(k + '-15T12:00').toLocaleDateString(locale(), { month: 'short', year: '2-digit' });
   const label = r.bucket === 'day' ? dayLabel : monthLabel;
   const tl = r.timeline;
   const pick = [...new Set([0, Math.floor((tl.length - 1) / 2), tl.length - 1])].filter(i => i >= 0 && i < tl.length);
@@ -2239,7 +2349,7 @@ function renderStats(r) {
 /* ---------------- system: health + logs (admins) ---------------- */
 let healthTimer = 0, logEs = null, logLines = [], logLast = 0;
 const LEVELS = { debug: 0, info: 1, warn: 2, error: 3 };
-const pct = n => n == null ? '—' : new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 1 }).format(n / 100);
+const pct = n => n == null ? '—' : new Intl.NumberFormat(locale(), { style: 'percent', maximumFractionDigits: 1 }).format(n / 100);
 
 $('open-system').addEventListener('click', () => { $('system').showModal(); showSysTab(store.get('panda.sysTab') || 'health'); });
 $('system').addEventListener('click', e => {
@@ -2410,7 +2520,7 @@ function renderHealth(h) {
     set(e, was[k] ?? 0); moves.push(() => set(e, e.dataset.to));
     return e;
   };
-  const whole = new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 0 });
+  const whole = new Intl.NumberFormat(locale(), { style: 'percent', maximumFractionDigits: 0 });
   const kv = (k, v, bad) => el('div', { class: 'kv' }, el('span', { class: 'k', text: k }), el('span', { class: 'v' + (bad ? ' bad' : ''), text: v }));
   const meter = (k, p) => el('div', { class: 'meter' + level(p) }, grow(el('span'), k, p, (e, v) => { e.style.width = v + '%'; }));
   /** p = null: nothing to measure against; text is shown instead of a percentage. */
@@ -2481,7 +2591,7 @@ function logVisible(e) {
 function logRow(e) {
   const d = new Date(e.time);
   const row = el('div', { class: 'll ' + e.level },
-    el('time', { datetime: e.time, title: d.toLocaleString(lang), text: d.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit', second: '2-digit' }) }),
+    el('time', { datetime: e.time, title: d.toLocaleString(locale()), text: d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit', second: '2-digit' }) }),
     // Upper case in code: CSS would make "info" "İNFO" on a Turkish page.
     el('span', { class: 'lv', text: e.level.toUpperCase() }), el('span', { class: 'src', text: e.source }), el('span', { class: 'msg', text: e.message }));
   row.dataset.seq = e.seq;
