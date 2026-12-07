@@ -1974,6 +1974,7 @@ function unmark() {
   for (const m of body.querySelectorAll('mark.hl')) { const p = m.parentNode; m.replaceWith(...m.childNodes); p.normalize(); }
   for (const e of body.querySelectorAll('.hit')) e.classList.remove('hit');
   for (const e of body.querySelectorAll('.find-off')) e.classList.remove('find-off');
+  $('set-reconnect').classList.remove('hit');
   for (const e of body.querySelectorAll('.find-where')) e.remove();
   for (const b of $('set-nav').querySelectorAll('[data-pane]')) { b.removeAttribute('data-count'); b.classList.remove('nohit'); }
 }
@@ -2000,13 +2001,14 @@ function findText(u) {
   return s.toLowerCase();
 }
 /** Only what matches stays in a card, so every letter makes the list shorter: a row with its hint, and a hint with
-   the row it explains. A heading that matches keeps the whole card. Buttons and lists without a label of their own
+   the row it explains. A heading that matches keeps the whole card, and so does the hint right under it, which is
+   about the whole card rather than one row. Buttons and lists without a label of their own
    stay, so what is shown can still be used; in the command list only the matching commands stay. */
 function trimCard(g, head) {
-  if (head?.classList.contains('hit')) return;
-  const kids = [...g.children].filter(c => c !== head && !c.matches('.find-where'));
+  const kids = [...g.children].filter(c => c !== head && !c.matches('.find-where') && !c.hidden);
   const labelled = c => c.matches(FIND_UNITS) || !!c.querySelector(FIND_UNITS);
   const matched = c => c.matches('.hit') || !!c.querySelector('.hit, mark.hl');
+  if (head?.classList.contains('hit') || (kids[0]?.matches('p.hint') && matched(kids[0]))) return;
   const keep = new Set();
   kids.forEach((c, i) => {
     if (!labelled(c) || !matched(c)) return;
@@ -2057,6 +2059,9 @@ function findSettings() {
   }
   $('set-actions').classList.remove('pane-off');
   $('set-reconnect').classList.remove('pane-off');
+  // The bar's own button is no card, but a search for it should still show where it is.
+  const rc = $('set-reconnect');
+  if (rc.offsetParent !== null && findText(rc).includes(q)) { rc.classList.add('hit'); total++; }
   none.hidden = total > 0;
   none.textContent = total ? '' : t('findNone', $('set-find').value.trim());
   $('set-body').scrollTop = 0;
