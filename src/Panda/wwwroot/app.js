@@ -1973,6 +1973,7 @@ function unmark() {
   const body = $('set-body');
   for (const m of body.querySelectorAll('mark.hl')) { const p = m.parentNode; m.replaceWith(...m.childNodes); p.normalize(); }
   for (const e of body.querySelectorAll('.hit')) e.classList.remove('hit');
+  for (const e of body.querySelectorAll('.find-off')) e.classList.remove('find-off');
   for (const e of body.querySelectorAll('.find-where')) e.remove();
   for (const b of $('set-nav').querySelectorAll('[data-pane]')) { b.removeAttribute('data-count'); b.classList.remove('nohit'); }
 }
@@ -1988,6 +1989,33 @@ function markText(node, q) {
     frag.append(n.data.slice(i));
     n.replaceWith(frag);
   }
+}
+/** What a search can match: the text that is written there, plus data-find; not the choices of a menu
+   (every command offers "DJs and admins", so "dj" would find them all). */
+function findText(u) {
+  let s = u.dataset.find || '';
+  const walk = document.createTreeWalker(u, NodeFilter.SHOW_TEXT,
+    { acceptNode: n => n.parentElement.closest('select, option, textarea') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  for (let n; (n = walk.nextNode());) s += ' ' + n.data;
+  return s.toLowerCase();
+}
+/** Only what matches stays in a card, so every letter makes the list shorter: a row with its hint, and a hint with
+   the row it explains. A heading that matches keeps the whole card. Buttons and lists without a label of their own
+   stay, so what is shown can still be used; in the command list only the matching commands stay. */
+function trimCard(g, head) {
+  if (head?.classList.contains('hit')) return;
+  const kids = [...g.children].filter(c => c !== head && !c.matches('.find-where'));
+  const labelled = c => c.matches(FIND_UNITS) || !!c.querySelector(FIND_UNITS);
+  const matched = c => c.matches('.hit') || !!c.querySelector('.hit, mark.hl');
+  const keep = new Set();
+  kids.forEach((c, i) => {
+    if (!labelled(c) || !matched(c)) return;
+    keep.add(c);
+    if (c.matches('p.hint')) { const prev = kids[i - 1]; if (prev && !prev.matches('p.hint')) keep.add(prev); }
+    else for (let j = i + 1; kids[j]?.matches('p.hint'); j++) keep.add(kids[j]);
+  });
+  for (const c of kids) if (labelled(c) && !keep.has(c)) c.classList.add('find-off');
+  for (const c of keep) if (c.matches('.cmd-grid')) for (const r of c.children) if (!matched(r)) r.classList.add('find-off');
 }
 function findSettings() {
   const q = $('set-find').value.trim().toLowerCase();
@@ -2007,7 +2035,7 @@ function findSettings() {
     let n = 0;
     if (item && navShown(item))
       for (const u of g.querySelectorAll(FIND_UNITS)) {
-        if (u.closest('[hidden]') || !u.textContent.toLowerCase().includes(q)) continue;
+        if (u.closest('[hidden]') || !findText(u).includes(q)) continue;
         // A hint explains the row above it: that row is outlined too.
         const prev = u.matches('p.hint') ? u.previousElementSibling : null;
         (prev?.matches('.switch, .check, .field') ? prev : u).classList.add('hit');
@@ -2021,6 +2049,7 @@ function findSettings() {
       // Where it is; a click goes there (on a phone the menu is out of sight while searching).
       const where = el('button', { class: 'find-where', type: 'button', 'data-go': pane }, icon(item.querySelector('use').getAttribute('href').slice(3), 'ic sm'), el('span', { text: item.textContent.trim() }));
       if (head) head.after(where); else g.prepend(where);
+      trimCard(g, head);
     }
   }
   for (const b of $('set-nav').querySelectorAll('[data-pane]')) {
