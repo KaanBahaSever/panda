@@ -1973,6 +1973,8 @@ function unmark() {
   const body = $('set-body');
   for (const m of body.querySelectorAll('mark.hl')) { const p = m.parentNode; m.replaceWith(...m.childNodes); p.normalize(); }
   for (const e of body.querySelectorAll('.hit')) e.classList.remove('hit');
+  for (const e of body.querySelectorAll('.find-off')) e.classList.remove('find-off');
+  $('set-reconnect').classList.remove('hit');
   for (const e of body.querySelectorAll('.find-where')) e.remove();
   for (const b of $('set-nav').querySelectorAll('[data-pane]')) { b.removeAttribute('data-count'); b.classList.remove('nohit'); }
 }
@@ -1989,6 +1991,35 @@ function markText(node, q) {
     n.replaceWith(frag);
   }
 }
+/** What a search can match: the text that is written there, plus data-find; not the choices of a menu
+   (every command offers "DJs and admins", so "dj" would find them all). */
+function findText(u) {
+  let s = u.dataset.find || '';
+  const walk = document.createTreeWalker(u, NodeFilter.SHOW_TEXT,
+    { acceptNode: n => n.parentElement.closest('select, option, textarea') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  for (let n; (n = walk.nextNode());) s += ' ' + n.data;
+  return s.toLowerCase();
+}
+/** Only what matches stays in a card, so every letter makes the list shorter: a row with its hint, and a hint with
+   the row it explains. A heading that matches keeps the whole card. So does the hint right under it, which is about
+   the whole card rather than one row, when nothing else in the card matches; otherwise it stays with the rows that do. Buttons and lists without a label of their own
+   stay, so what is shown can still be used; in the command list only the matching commands stay. */
+function trimCard(g, head) {
+  const kids = [...g.children].filter(c => c !== head && !c.matches('.find-where') && !c.hidden);
+  const labelled = c => c.matches(FIND_UNITS) || !!c.querySelector(FIND_UNITS);
+  const matched = c => c.matches('.hit') || !!c.querySelector('.hit, mark.hl');
+  const intro = kids[0]?.matches('p.hint') && matched(kids[0]);
+  if (head?.classList.contains('hit') || (intro && !kids.slice(1).some(c => labelled(c) && matched(c)))) return;
+  const keep = new Set();
+  kids.forEach((c, i) => {
+    if (!labelled(c) || !matched(c)) return;
+    keep.add(c);
+    if (c.matches('p.hint')) { const prev = kids[i - 1]; if (prev && !prev.matches('p.hint')) keep.add(prev); }
+    else for (let j = i + 1; kids[j]?.matches('p.hint'); j++) keep.add(kids[j]);
+  });
+  for (const c of kids) if (labelled(c) && !keep.has(c)) c.classList.add('find-off');
+  for (const c of keep) if (c.matches('.cmd-grid')) for (const r of c.children) if (!matched(r)) r.classList.add('find-off');
+}
 function findSettings() {
   const q = $('set-find').value.trim().toLowerCase();
   unmark();
@@ -2000,6 +2031,9 @@ function findSettings() {
   }
   $('settings').classList.add('searching');
   for (const b of $('set-nav').querySelectorAll('[data-pane]')) b.removeAttribute('aria-current');
+  // Every word on its own, in any order: "name show" finds "Show the song in the bot's name".
+  const words = q.split(/\s+/).filter(Boolean);
+  const hasAll = text => words.every(w => text.includes(w));
   const counts = {};
   let total = 0;
   for (const g of $('set-body').querySelectorAll('[data-pane]')) {
@@ -2007,11 +2041,18 @@ function findSettings() {
     let n = 0;
     if (item && navShown(item))
       for (const u of g.querySelectorAll(FIND_UNITS)) {
-        if (u.closest('[hidden]') || !u.textContent.toLowerCase().includes(q)) continue;
+        if (u.closest('[hidden]')) continue;
+        // A row and the hints under it count as one, when neither has every word alone:
+        // "loud bot" finds "How loud" with "…the bot's volume…" under it.
+        const hints = [];
+        if (!u.matches('p.hint, legend, h3.legend'))
+          for (let h = u.nextElementSibling; h?.matches('p.hint') && !h.hidden; h = h.nextElementSibling) hints.push(h);
+        const own = hasAll(findText(u));
+        if (!own && (hints.some(h => hasAll(findText(h))) || !hasAll([u, ...hints].map(findText).join(' ')))) continue;
         // A hint explains the row above it: that row is outlined too.
         const prev = u.matches('p.hint') ? u.previousElementSibling : null;
         (prev?.matches('.switch, .check, .field') ? prev : u).classList.add('hit');
-        markText(u, q);
+        for (const w of words) for (const x of own ? [u] : [u, ...hints]) markText(x, w);
         n++;
       }
     g.classList.toggle('pane-off', n === 0);
@@ -2021,6 +2062,7 @@ function findSettings() {
       // Where it is; a click goes there (on a phone the menu is out of sight while searching).
       const where = el('button', { class: 'find-where', type: 'button', 'data-go': pane }, icon(item.querySelector('use').getAttribute('href').slice(3), 'ic sm'), el('span', { text: item.textContent.trim() }));
       if (head) head.after(where); else g.prepend(where);
+      trimCard(g, head);
     }
   }
   for (const b of $('set-nav').querySelectorAll('[data-pane]')) {
@@ -2028,9 +2070,14 @@ function findSettings() {
   }
   $('set-actions').classList.remove('pane-off');
   $('set-reconnect').classList.remove('pane-off');
+  // The bar's own button is no card, but a search for it should still show where it is.
+  const rc = $('set-reconnect');
+  if (rc.offsetParent !== null && hasAll(findText(rc))) { rc.classList.add('hit'); total++; }
   none.hidden = total > 0;
   none.textContent = total ? '' : t('findNone', $('set-find').value.trim());
   $('set-body').scrollTop = 0;
+  // The first section with hits in view in the list on the left, even when it was scrolled down before.
+  $('set-nav').querySelector('[data-count]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 $('set-find').addEventListener('input', findSettings);
 $('set-find').addEventListener('keydown', e => {
