@@ -592,7 +592,7 @@ dialog::backdrop { background: rgba(22,22,30,.45); backdrop-filter: blur(2px); }
 .settings .group { gap: 14px; padding: 20px; }
 .settings .switch { flex-direction: row-reverse; justify-content: space-between; gap: 16px; min-height: 40px; font-size: 15px; }
 .settings .switch > span:last-child { flex: 1; min-width: 0; }
-.settings .field.inline { grid-template-columns: minmax(0, 1fr) minmax(140px, 240px); align-items: center; gap: 16px; font-size: 15px; font-weight: 600; color: var(--text); }
+.settings .field.inline { grid-template-columns: minmax(0, 1fr) minmax(140px, 320px); align-items: center; gap: 16px; font-size: 15px; font-weight: 600; color: var(--text); }
 .settings .check { flex-direction: row-reverse; justify-content: space-between; gap: 16px; min-height: 40px; margin: 0; font-size: 15px; font-weight: 600; color: var(--text); }
 .settings .check > span { flex: 1; min-width: 0; }
 .settings .check input {
@@ -603,6 +603,13 @@ dialog::backdrop { background: rgba(22,22,30,.45); backdrop-filter: blur(2px); }
 .settings .check input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .settings :where(.switch, .check, .field.inline, .hint) + :where(.switch, .check, .field.inline) { padding-top: 14px; border-top: 1px solid var(--border); }
 .settings :where(.switch, .check, .field.inline) + .hint { margin-top: -8px; padding-right: 64px; }
+/* A narrow settings pane (a window of about 760-1100px, next to the menu): the label goes above the field,
+   instead of being squeezed into several lines next to it. */
+.set-body { container: set-body / inline-size; }
+@container set-body (max-width: 720px) {
+  .settings .field.inline { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .settings :where(.switch, .check, .field.inline) + .hint { padding-right: 0; }
+}
 
 /* lists to pick several from (days, SponsorBlock's parts, AFK groups): chips that turn green */
 .settings .sb-cats, .settings .afk-groups { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; }
