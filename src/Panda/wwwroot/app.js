@@ -105,7 +105,7 @@ const I18N = {
     ytCurrent: x => `Already the newest version (${x || '?'}).`, ytPending: 'The server is still updating it; press Check in a minute.',
     'err.ytdlp-update-failed': 'yt-dlp could not be updated; see the logs.',
     'err.cannot-update': 'This install can\'t update itself.',
-    cores: (n, s = n) => n === 1 ? '1 core' : `${s} cores`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`, unsavedBody: n => n === 1 ? 'One change isn’t saved yet.' : `${n} changes aren’t saved yet.`, saveClose: 'Save and close', discardClose: 'Discard and close', keepEditing: 'Keep editing',
+    threads: (n, s = n) => n === 1 ? '1 thread' : `${s} threads`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`, unsavedBody: n => n === 1 ? 'One change isn’t saved yet.' : `${n} changes aren’t saved yet.`, saveClose: 'Save and close', discardClose: 'Discard and close', keepEditing: 'Keep editing',
     discard: 'Discard', discarded: n => n === 1 ? 'One change discarded' : `${n} changes discarded`, closeSearch: 'Close search',
     reconnectNow: 'Reconnect now', reconnectHint: 'Disconnects the bot for a moment and connects it again with the saved details. Helps when it hangs or can’t be heard.',
     sysOk: 'All good', sysOkSub: v => `Panda v${v} is up to date`, sysUpd: 'Update available', sysUpdSub: (n, c) => `v${n} is out, v${c} is installed`,
@@ -221,7 +221,7 @@ const I18N = {
     ytCurrent: x => `Zaten en son sürüm (${x || '?'}).`, ytPending: 'Sunucu hâlâ güncelliyor; bir dakika sonra Denetle\'ye bas.',
     'err.ytdlp-update-failed': 'yt-dlp güncellenemedi; kayıtlara bak.',
     'err.cannot-update': 'Bu kurulum kendini güncelleyemiyor.',
-    cores: (n, s = n) => `${s} çekirdek`, uptime: (d, h, m) => d ? `${d} gün ${h} sa` : h ? `${h} sa ${m} dk` : `${m} dk`, unsavedBody: n => n === 1 ? 'Bir değişiklik henüz kaydedilmedi.' : `${n} değişiklik henüz kaydedilmedi.`, saveClose: 'Kaydet ve kapat', discardClose: 'Kaydetmeden kapat', keepEditing: 'Düzenlemeye devam et',
+    threads: (n, s = n) => `${s} iş parçacığı`, uptime: (d, h, m) => d ? `${d} gün ${h} sa` : h ? `${h} sa ${m} dk` : `${m} dk`, unsavedBody: n => n === 1 ? 'Bir değişiklik henüz kaydedilmedi.' : `${n} değişiklik henüz kaydedilmedi.`, saveClose: 'Kaydet ve kapat', discardClose: 'Kaydetmeden kapat', keepEditing: 'Düzenlemeye devam et',
     discard: 'Geri al', discarded: n => n === 1 ? 'Bir değişiklik geri alındı' : `${n} değişiklik geri alındı`, closeSearch: 'Aramayı kapat',
     reconnectNow: 'Şimdi yeniden bağla', reconnectHint: 'Botun bağlantısını kısa süre keser ve kayıtlı bilgilerle yeniden bağlar. Bot takılırsa ya da duyulmazsa işe yarar.',
     sysOk: 'Her şey yolunda', sysOkSub: v => `Panda v${v} güncel`, sysUpd: 'Güncelleme var', sysUpdSub: (n, c) => `v${n} çıktı, v${c} kurulu`,
@@ -337,7 +337,7 @@ const I18N = {
     ytCurrent: x => `Déjà la dernière version (${x || '?'}).`, ytPending: 'Le serveur est encore en train de le mettre à jour ; appuyez sur Vérifier dans une minute.',
     'err.ytdlp-update-failed': 'Impossible de mettre à jour yt-dlp ; consultez les journaux.',
     'err.cannot-update': 'Cette installation ne peut pas se mettre à jour elle-même.',
-    cores: (n, s = n) => n <= 1 ? `${s} cœur` : `${s} cœurs`, uptime: (d, h, m) => d ? `${d} j ${h} h` : h ? `${h} h ${m} min` : `${m} min`, unsavedBody: n => n === 1 ? 'Une modification n’est pas encore enregistrée.' : `${n} modifications ne sont pas encore enregistrées.`, saveClose: 'Enregistrer et fermer', discardClose: 'Fermer sans enregistrer', keepEditing: 'Continuer à modifier',
+    threads: (n, s = n) => n <= 1 ? `${s} thread` : `${s} threads`, uptime: (d, h, m) => d ? `${d} j ${h} h` : h ? `${h} h ${m} min` : `${m} min`, unsavedBody: n => n === 1 ? 'Une modification n’est pas encore enregistrée.' : `${n} modifications ne sont pas encore enregistrées.`, saveClose: 'Enregistrer et fermer', discardClose: 'Fermer sans enregistrer', keepEditing: 'Continuer à modifier',
     discard: 'Ignorer', discarded: n => n === 1 ? 'Une modification annulée' : `${n} modifications annulées`, closeSearch: 'Fermer la recherche',
     reconnectNow: 'Reconnecter maintenant', reconnectHint: 'Déconnecte le bot un instant puis le reconnecte avec les réglages enregistrés. Utile s’il est bloqué ou inaudible.',
     sysOk: 'Tout va bien', sysOkSub: v => `Panda v${v} est à jour`, sysUpd: 'Mise à jour disponible', sysUpdSub: (n, c) => `v${n} est sortie, v${c} est installée`,
@@ -453,7 +453,7 @@ const I18N = {
     ytCurrent: x => `Schon die neueste Version (${x || '?'}).`, ytPending: 'Der Server aktualisiert es noch; drück in einer Minute auf Prüfen.',
     'err.ytdlp-update-failed': 'yt-dlp konnte nicht aktualisiert werden; schau ins Protokoll.',
     'err.cannot-update': 'Diese Installation kann sich nicht selbst aktualisieren.',
-    cores: (n, s = n) => n === 1 ? '1 Kern' : `${s} Kerne`, uptime: (d, h, m) => d ? `${d} T. ${h} Std.` : h ? `${h} Std. ${m} Min.` : `${m} Min.`, unsavedBody: n => n === 1 ? 'Eine Änderung ist noch nicht gespeichert.' : `${n} Änderungen sind noch nicht gespeichert.`, saveClose: 'Speichern und schließen', discardClose: 'Verwerfen und schließen', keepEditing: 'Weiter bearbeiten',
+    threads: (n, s = n) => n === 1 ? '1 Thread' : `${s} Threads`, uptime: (d, h, m) => d ? `${d} T. ${h} Std.` : h ? `${h} Std. ${m} Min.` : `${m} Min.`, unsavedBody: n => n === 1 ? 'Eine Änderung ist noch nicht gespeichert.' : `${n} Änderungen sind noch nicht gespeichert.`, saveClose: 'Speichern und schließen', discardClose: 'Verwerfen und schließen', keepEditing: 'Weiter bearbeiten',
     discard: 'Verwerfen', discarded: n => n === 1 ? 'Eine Änderung verworfen' : `${n} Änderungen verworfen`, closeSearch: 'Suche schließen',
     reconnectNow: 'Jetzt neu verbinden', reconnectHint: 'Trennt den Bot kurz und verbindet ihn mit den gespeicherten Daten neu. Hilft, wenn er hängt oder nicht zu hören ist.',
     sysOk: 'Alles in Ordnung', sysOkSub: v => `Panda v${v} ist aktuell`, sysUpd: 'Update verfügbar', sysUpdSub: (n, c) => `v${n} ist da, v${c} ist installiert`,
@@ -569,7 +569,7 @@ const I18N = {
     ytCurrent: x => `Já está na versão mais recente (${x || '?'}).`, ytPending: 'O servidor ainda está atualizando; clique em Verificar em um minuto.',
     'err.ytdlp-update-failed': 'Não foi possível atualizar o yt-dlp; verifique os logs.',
     'err.cannot-update': 'Esta instalação não pode se atualizar sozinha.',
-    cores: (n, s = n) => n === 1 ? '1 núcleo' : `${s} núcleos`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`, unsavedBody: n => n === 1 ? 'Uma alteração ainda não foi salva.' : `${n} alterações ainda não foram salvas.`, saveClose: 'Salvar e fechar', discardClose: 'Descartar e fechar', keepEditing: 'Continuar editando',
+    threads: (n, s = n) => n === 1 ? '1 thread' : `${s} threads`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`, unsavedBody: n => n === 1 ? 'Uma alteração ainda não foi salva.' : `${n} alterações ainda não foram salvas.`, saveClose: 'Salvar e fechar', discardClose: 'Descartar e fechar', keepEditing: 'Continuar editando',
     discard: 'Descartar', discarded: n => n === 1 ? 'Uma alteração descartada' : `${n} alterações descartadas`, closeSearch: 'Fechar busca',
     reconnectNow: 'Reconectar agora', reconnectHint: 'Desconecta o bot por um instante e conecta de novo com os dados salvos. Ajuda quando ele trava ou não dá para ouvir.',
     sysOk: 'Tudo certo', sysOkSub: v => `Panda v${v} está atualizado`, sysUpd: 'Atualização disponível', sysUpdSub: (n, c) => `v${n} saiu, v${c} está instalada`,
@@ -2856,14 +2856,14 @@ function renderHealth(h) {
     el('div', { class: 'gauge-main' }, el('strong', { text: big }), el('span', { class: 'muted', text: cap })),
     el('div', { class: 'gauge-foot' }, ...foot));
   const up = h.uptimeSeconds, m = h.machine, c = h.container, d = h.disk, L = h.library;
-  const fmtCore = n => t('cores', n, n.toLocaleString(locale(), { maximumFractionDigits: 2 }));
+  const fmtThreads = n => t('threads', n, n.toLocaleString(locale(), { maximumFractionDigits: 2 }));
   // When running in a container with cgroup limits, show the plan's CPU/RAM as the gauge and keep the host on its own line.
   const hasCpuPlan = c?.cpuCores != null;
   const cpuRingPct = hasCpuPlan ? (c.cpuPercent ?? h.process.cpuPercent) : m.cpuPercent;
-  const cpuMain = fmtCore(hasCpuPlan ? c.cpuCores : m.cores);
+  const cpuMain = fmtThreads(hasCpuPlan ? c.cpuCores : m.cores);
   const cpuCap = hasCpuPlan ? t('hPlan') : t('hMachine');
   const cpuHostRow = hasCpuPlan
-    ? kv(t('hHost'), m.cpuPercent != null ? `${pct(m.cpuPercent)} · ${fmtCore(m.cores)}` : fmtCore(m.cores))
+    ? kv(t('hHost'), m.cpuPercent != null ? `${pct(m.cpuPercent)} · ${fmtThreads(m.cores)}` : fmtThreads(m.cores))
     : null;
 
   const hasMemPlan = c?.memoryLimitBytes != null;
