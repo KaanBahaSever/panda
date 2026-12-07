@@ -711,6 +711,7 @@ dialog::backdrop { background: rgba(22,22,30,.45); backdrop-filter: blur(2px); }
 /* parts of the settings only a phone shows (its search row, Discard, Reconnect as a card) */
 .set-find-open, .set-find-close, .set-discard, .settings .set-phone-only { display: none; }
 .settings.dirty .set-discard { display: inline-flex; }   /* Discard next to Save, as long as there is something to discard */
+#set-reconnect { margin-right: auto; }   /* acts on the bot right away, not on the form: on its own at the left, away from Discard and Save */
 
 /* ---------- narrow & phone overrides (kept at end so desktop rules never override them) ---------- */
 @media (max-width: 760px) {
