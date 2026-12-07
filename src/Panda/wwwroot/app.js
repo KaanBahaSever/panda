@@ -227,7 +227,7 @@ const I18N = {
     sysOk: 'Her şey yolunda', sysOkSub: v => `Panda v${v} güncel`, sysUpd: 'Güncelleme var', sysUpdSub: (n, c) => `v${n} çıktı, v${c} kurulu`,
     sysTsDown: "TeamSpeak'e ulaşılamıyor", sysTsDownSub: n => `${n} şu an bağlı değil`, sysBusy: 'Ana makine çok yoğun', sysBusyOwn: 'Bu bilgisayar çok yoğun',
     sysBusySub: p => `${p} CPU. Kesintiler olabilir; Panda'nın kendisi az kaynak kullanır.`, hPandaCpu: 'Panda CPU', hPandaRam: 'Panda belleği',
-    cpuSrcPlan: n => `Planının sınırı, ana makinenin ${n} iş parçacığına dağılmış`, cpuSrcAll: n => `Sınır yok: ana makinenin ${n} iş parçacığının hepsi`, cpuSrcOwn: n => `Bu bilgisayarın ${n} iş parçacığı var`,
+    cpuSrcPlan: n => `Planının sınırı, ana makinenin ${n} iş parçacığına dağılmış`, cpuSrcAll: n => `Sınır yok: ana makinenin tüm ${n} iş parçacığı`, cpuSrcOwn: n => `Bu bilgisayarın ${n} iş parçacığı var`,
     ramSrcPlan: 'Planının sınırı', ramSrcAll: b => `Sınır yok; ana makinede ${b} var`, ramSrcOwn: b => `Bu bilgisayarda ${b} var`, sysDetails: 'Ayrıntılar ve kayıtlar', sysReconnect: 'Şimdi yeniden bağla',
     stats: 'İstatistikler', statsRange: 'Aralık', last7: 'Son 7 gün', last30: 'Son 30 gün', last365: 'Son 1 yıl', allTime: 'Tüm zamanlar',
     thisBot: 'Bu bot', allBots: 'Tüm botlar', statsEmpty: 'Bu aralıkta bir şey çalınmadı.', sPlays: 'çalma', sListened: 'dinlendi',
