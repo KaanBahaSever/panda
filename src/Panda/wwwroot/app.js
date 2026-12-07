@@ -4,7 +4,7 @@
 /* ---------------- i18n ---------------- */
 const I18N = {
   en: {
-    loginHint: 'Your cozy TeamSpeak DJ', password: 'Password', login: 'Log in', langName: 'English', panelLang: 'Panel language', panelLangHint: (s, c) => `Only for this panel. The TeamSpeak chat language is set per bot under ${s} › ${c}.`,
+    loginHint: 'Your cozy TeamSpeak DJ', password: 'Password', login: 'Log in', langName: 'English', panelLang: 'Panel language', panelLangHint: (s, c) => `Only for this panel. Chat language per bot: ${s} › ${c}.`,
     theme: 'Toggle dark mode', settings: 'Settings', logout: 'Log out', offline: 'Lost connection to Panda — reconnecting…',
     nowPlaying: 'Now playing', live: 'LIVE', napping: 'Panda is napping 💤 — add a song!', seek: 'Seek',
     shuffle: 'Shuffle queue', stop: 'Stop', play: 'Play', pause: 'Pause', skip: 'Skip', mute: 'Mute', unmute: 'Unmute', volume: 'Volume',
@@ -113,7 +113,7 @@ const I18N = {
     pcMissing: x => `Missing: give the bot's server group ${x}.`, pcTalk: (h, n) => `Talk power ${h}, the channel needs ${n}.`, confirmKeyRevoke: x => `Revoke the key "${x}"? Programs using it stop working.`, keyUsed: x => `Last used ${x}`
   },
   tr: {
-    loginHint: 'Sevimli TeamSpeak DJ\'in', password: 'Şifre', login: 'Giriş yap', langName: 'Türkçe', panelLang: 'Panel dili', panelLangHint: (s, c) => `Yalnızca bu panel için. TeamSpeak sohbet dili her bot için ${s} › ${c} altında seçilir.`,
+    loginHint: 'Sevimli TeamSpeak DJ\'in', password: 'Şifre', login: 'Giriş yap', langName: 'Türkçe', panelLang: 'Panel dili', panelLangHint: (s, c) => `Yalnızca bu panel için. Sohbet dili her bot için: ${s} › ${c}.`,
     theme: 'Karanlık modu aç/kapat', settings: 'Ayarlar', logout: 'Çıkış yap', offline: 'Panda ile bağlantı koptu — yeniden bağlanılıyor…',
     nowPlaying: 'Şimdi çalıyor', live: 'CANLI', napping: 'Panda uyukluyor 💤 — bir şarkı ekle!', seek: 'Sar',
     shuffle: 'Sırayı karıştır', stop: 'Durdur', play: 'Oynat', pause: 'Duraklat', skip: 'Geç', mute: 'Sessize al', unmute: 'Sesi aç', volume: 'Ses',
@@ -222,7 +222,7 @@ const I18N = {
     pcMissing: x => `Eksik: botun sunucu grubuna ${x} iznini verin.`, pcTalk: (h, n) => `Konuşma gücü ${h}, kanal ${n} istiyor.`, confirmKeyRevoke: x => `"${x}" anahtarı iptal edilsin mi? Onu kullanan programlar çalışmayı bırakır.`, keyUsed: x => `Son kullanım: ${x}`
   },
   fr: {
-    loginHint: 'Votre DJ TeamSpeak douillet', password: 'Mot de passe', login: 'Se connecter', langName: 'Français', panelLang: 'Langue du panneau', panelLangHint: (s, c) => `Seulement pour ce panneau. La langue du chat TeamSpeak se règle par bot dans ${s} › ${c}.`,
+    loginHint: 'Votre DJ TeamSpeak douillet', password: 'Mot de passe', login: 'Se connecter', langName: 'Français', panelLang: 'Langue du panneau', panelLangHint: (s, c) => `Seulement pour ce panneau. Langue du chat par bot : ${s} › ${c}.`,
     theme: 'Activer/désactiver le mode sombre', settings: 'Paramètres', logout: 'Se déconnecter', offline: 'Connexion à Panda perdue — reconnexion…',
     nowPlaying: 'En cours de lecture', live: 'EN DIRECT', napping: 'Panda fait la sieste 💤 — ajoutez un morceau !', seek: 'Position',
     shuffle: 'Mélanger la file', stop: 'Arrêter', play: 'Lecture', pause: 'Pause', skip: 'Passer', mute: 'Couper le son', unmute: 'Rétablir le son', volume: 'Volume',
@@ -331,7 +331,7 @@ const I18N = {
     pcMissing: x => `Manquant : donnez ${x} au groupe de serveur du bot.`, pcTalk: (h, n) => `Puissance de parole ${h}, le canal demande ${n}.`, confirmKeyRevoke: x => `Révoquer la clé « ${x} » ? Les programmes qui l'utilisent cesseront de fonctionner.`, keyUsed: x => `Dernière utilisation : ${x}`
   },
   de: {
-    loginHint: 'Dein gemütlicher TeamSpeak-DJ', password: 'Passwort', login: 'Anmelden', langName: 'Deutsch', panelLang: 'Sprache des Panels', panelLangHint: (s, c) => `Nur für dieses Panel. Die Sprache im TeamSpeak-Chat stellst du pro Bot unter ${s} › ${c} ein.`,
+    loginHint: 'Dein gemütlicher TeamSpeak-DJ', password: 'Passwort', login: 'Anmelden', langName: 'Deutsch', panelLang: 'Sprache des Panels', panelLangHint: (s, c) => `Nur für dieses Panel. Chat-Sprache pro Bot: ${s} › ${c}.`,
     theme: 'Dunkelmodus an/aus', settings: 'Einstellungen', logout: 'Abmelden', offline: 'Verbindung zu Panda verloren — verbinde neu…',
     nowPlaying: 'Läuft gerade', live: 'LIVE', napping: 'Panda macht ein Nickerchen 💤 — füg einen Song hinzu!', seek: 'Position',
     shuffle: 'Warteschlange mischen', stop: 'Stopp', play: 'Abspielen', pause: 'Pause', skip: 'Überspringen', mute: 'Stummschalten', unmute: 'Ton an', volume: 'Lautstärke',
@@ -440,7 +440,7 @@ const I18N = {
     pcMissing: x => `Fehlt: gib der Servergruppe des Bots ${x}.`, pcTalk: (h, n) => `Talk Power ${h}, der Channel braucht ${n}.`, confirmKeyRevoke: x => `Den Schlüssel „${x}“ widerrufen? Programme, die ihn benutzen, funktionieren dann nicht mehr.`, keyUsed: x => `Zuletzt benutzt: ${x}`
   },
   pt: {
-    loginHint: 'Seu DJ aconchegante do TeamSpeak', password: 'Senha', login: 'Entrar', langName: 'Português (BR)', panelLang: 'Idioma do painel', panelLangHint: (s, c) => `Só para este painel. O idioma do chat do TeamSpeak é definido por bot em ${s} › ${c}.`,
+    loginHint: 'Seu DJ aconchegante do TeamSpeak', password: 'Senha', login: 'Entrar', langName: 'Português (BR)', panelLang: 'Idioma do painel', panelLangHint: (s, c) => `Só para este painel. Idioma do chat por bot: ${s} › ${c}.`,
     theme: 'Alternar modo escuro', settings: 'Configurações', logout: 'Sair', offline: 'Conexão com o Panda perdida — reconectando…',
     nowPlaying: 'Tocando agora', live: 'AO VIVO', napping: 'O Panda está tirando um cochilo 💤 — adicione uma música!', seek: 'Avançar/voltar',
     shuffle: 'Embaralhar fila', stop: 'Parar', play: 'Tocar', pause: 'Pausar', skip: 'Pular', mute: 'Silenciar', unmute: 'Ativar som', volume: 'Volume',
@@ -733,10 +733,14 @@ function openPop(menu, anchor, align = 'end') {
 function placePop() {
   if (!openMenu) return;
   const { menu, anchor, align } = openMenu;
-  if (phoneMq.matches) { menu.style.left = menu.style.top = ''; return; }
+  if (phoneMq.matches) { menu.style.left = menu.style.top = menu.style.maxHeight = menu.style.overflowY = ''; return; }
   const r = anchor.getBoundingClientRect(), w = menu.offsetWidth;
   menu.style.left = Math.max(8, Math.min(align === 'start' ? r.left : r.right - w, innerWidth - w - 8)) + 'px';
-  menu.style.top = r.bottom + 6 + 'px';
+  const top = r.bottom + 8;
+  menu.style.top = top + 'px';
+  // A low window: the menu gets shorter and scrolls instead of running off the bottom.
+  menu.style.maxHeight = Math.max(160, innerHeight - top - 8) + 'px';
+  menu.style.overflowY = 'auto';
 }
 function closePop(focusBack = false) {
   if (!openMenu) return;
@@ -762,6 +766,13 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Tab') { closePop(); return; }
   const items = [...openMenu.menu.querySelectorAll('.menu-item')].filter(x => !x.hidden && !x.disabled && x.offsetParent !== null);
   const i = items.indexOf(document.activeElement);
+  // A letter jumps to the next entry that starts with it ("p" twice: Português, then Panda 2 …).
+  if (e.key.length === 1 && e.key.trim() && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const k = e.key.toLocaleLowerCase();
+    const hit = [...items.slice(i + 1), ...items.slice(0, i + 1)].find(x => x.textContent.trim().toLocaleLowerCase().startsWith(k));
+    if (hit) { e.preventDefault(); hit.focus(); }
+    return;
+  }
   const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key];
   if (to === undefined || !items.length) return;
   e.preventDefault();
