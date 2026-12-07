@@ -120,13 +120,14 @@
       <span class="wordmark">Panda</span>
     </div>
     <div class="bot-pick">
-      <button id="status" class="status" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="bot-menu">
+      <button id="status" class="status" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="bot-menu">
         <span class="dot"></span><b id="status-name" hidden></b><span id="status-text" aria-live="polite"></span><svg class="ic sm chev" aria-hidden="true"><use href="#i-down"/></svg>
       </button>
-      <div id="bot-menu" class="menu" hidden>
-        <h3 class="eyebrow" data-i18n="bots">Bots</h3>
-        <ul id="bot-list"></ul>
-        <button id="bot-add" class="menu-item add admin-only" type="button"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="addBot">Add a bot</span></button>
+      <!-- Which bot the panel shows: under the pill, or a sheet from the bottom on a phone -->
+      <div id="bot-menu" class="menu pop" role="menu" aria-labelledby="bot-menu-title" popover="manual" hidden>
+        <h3 class="menu-head"><span id="bot-menu-title" data-i18n="bots">Bots</span><span id="bot-count" class="menu-count"></span></h3>
+        <ul id="bot-list" role="none"></ul>
+        <button id="bot-add" class="menu-item add admin-only" type="button" role="menuitem"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="addBot">Add a bot</span></button>
       </div>
     </div>
     <nav class="tools">

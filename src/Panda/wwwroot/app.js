@@ -918,7 +918,7 @@ async function boot() {
 }
 
 function selectBot(id) {
-  closeBotMenu();
+  if (openMenu?.menu === $('bot-menu')) closePop();
   if (id === botId) return;
   botId = id; store.set('panda.bot', id);
   if ($('settings').open) $('settings').close();
@@ -965,25 +965,30 @@ function renderBotMenu() {
   const s = lang + botId + JSON.stringify(S.bots);
   if (s === lastBotsSig) return;
   lastBotsSig = s;
+  // Each bot: its lamp (the connection), its name, the song or what it's doing; the one shown is ticked.
+  const focused = [...$('bot-list').querySelectorAll('.menu-item')].indexOf(document.activeElement);
+  $('bot-count').textContent = S.bots.length;
   $('bot-list').replaceChildren(...S.bots.map(b => {
-    const item = el('button', { class: 'menu-item', type: 'button', 'data-state': b.state, 'aria-current': String(b.id === botId) },
+    const item = el('button', { class: 'menu-item', type: 'button', role: 'menuitemradio', 'data-state': b.state, 'aria-checked': String(b.id === botId) },
       el('span', { class: 'dot' }),
       el('span', { class: 'tx' }, el('span', { class: 'nm', text: b.nickname }),
-        el('span', { class: 'song', text: b.song ? '♪ ' + b.song : b.state === 'connected' ? t('idle') : stateText(b.state) })));
-    item.addEventListener('click', () => selectBot(b.id));
-    return el('li', {}, item);
+        el('span', { class: 'song', text: b.song ? '♪ ' + b.song : b.state === 'connected' ? t('idle') : stateText(b.state) })),
+      icon('check', 'ic sm tick'));
+    item.addEventListener('click', () => { closePop(true); selectBot(b.id); });
+    return el('li', { role: 'none' }, item);
   }));
+  if (focused >= 0) $('bot-list').querySelectorAll('.menu-item')[focused]?.focus();   // a new song while the menu is open
 }
-function openBotMenu() { $('bot-menu').hidden = false; $('status').setAttribute('aria-expanded', 'true'); }
-function closeBotMenu() { $('bot-menu').hidden = true; $('status').setAttribute('aria-expanded', 'false'); }
-$('status').addEventListener('click', () => $('bot-menu').hidden ? openBotMenu() : closeBotMenu());
-document.addEventListener('click', e => { if (!e.target.closest('.bot-pick')) closeBotMenu(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('bot-menu').hidden) { closeBotMenu(); $('status').focus(); } });
+$('status').addEventListener('click', () => togglePop($('bot-menu'), $('status'), 'start'));
 $('bot-add').addEventListener('click', e => busy(e.currentTarget, async () => {
-  const b = await act(() => api('POST', '/api/bots', { like: botId }), t('botAdded'));
+  closePop(true);   // focus back on the pill; on success it moves on to the new bot's channel field
+  const b = await act(() => api('POST', '/api/bots', { like: botId }));
   if (!b) return;
   selectBot(b.id);
-  openSettings();
+  // Straight to where the new bot needs something, and the toast after the sheet, or the sheet covers it.
+  await openSettings('conn');
+  toast(t('botAdded'));
+  $('settings').querySelector('[name="channel"]')?.focus();
 }));
 
 let shownTrackId = null;
@@ -1372,11 +1377,11 @@ const SB = path => `/api/bots/${encodeURIComponent(settingsBot)}${path}`;
 const F = () => $('set-form').elements;
 
 /** Settings of the bot shown in the panel (plus the shared ones). Others only get their password. */
-async function openSettings() {
+async function openSettings(pane = store.get('panda.setPane')) {
   if (!$('settings').open) $('settings').showModal();
   $('set-find').value = ''; findSettings();
   $('settings').classList.remove('find-open');
-  showPane(store.get('panda.setPane'));
+  showPane(pane);
   updatePwRules();
   $('set-bot').textContent = canManage() ? botName() : '';
   const v = api('GET', '/api/version').then(v => { $('version').textContent = 'v' + v.version; }).catch(() => {});
@@ -1391,7 +1396,7 @@ async function openSettings() {
   }
   await v;
 }
-$('open-settings').addEventListener('click', openSettings);
+$('open-settings').addEventListener('click', () => openSettings());
 
 /* What a new password needs, under the field, ticked off while it's typed. PW_MIN is what the server checks
    (PanelApi: password-too-short). */
