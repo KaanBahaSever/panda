@@ -108,6 +108,11 @@ const I18N = {
     cores: (n, s = n) => n === 1 ? '1 core' : `${s} cores`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`, unsavedBody: n => n === 1 ? 'One change isn’t saved yet.' : `${n} changes aren’t saved yet.`, saveClose: 'Save and close', discardClose: 'Discard and close', keepEditing: 'Keep editing',
     discard: 'Discard', discarded: n => n === 1 ? 'One change discarded' : `${n} changes discarded`, closeSearch: 'Close search',
     reconnectNow: 'Reconnect now', reconnectHint: 'Disconnects the bot for a moment and connects it again with the saved details. Helps when it hangs or can’t be heard.',
+    sysOk: 'All good', sysOkSub: v => `Panda v${v} is up to date`, sysUpd: 'Update available', sysUpdSub: (n, c) => `v${n} is out, v${c} is installed`,
+    sysTsDown: 'TeamSpeak unreachable', sysTsDownSub: n => `${n} isn’t connected right now`, sysBusy: 'Host under heavy load', sysBusyOwn: 'This computer is under heavy load',
+    sysBusySub: p => `${p} CPU. Dropouts are possible; Panda itself needs little.`, hPandaCpu: 'Panda CPU', hPandaRam: 'Panda memory',
+    cpuSrcPlan: n => `Your plan’s limit, spread over the host’s ${n} threads`, cpuSrcAll: n => `No limit: all ${n} threads of the host`, cpuSrcOwn: n => `This computer has ${n} threads`,
+    ramSrcPlan: 'Your plan’s limit', ramSrcAll: b => `No limit set; the host has ${b}`, ramSrcOwn: b => `This computer has ${b}`, sysDetails: 'Details and logs', sysReconnect: 'Reconnect now',
     stats: 'Statistics', statsRange: 'Period', last7: 'Last 7 days', last30: 'Last 30 days', last365: 'Last year', allTime: 'All time',
     thisBot: 'This bot', allBots: 'All bots', statsEmpty: 'Nothing was played in this period.', sPlays: 'plays', sListened: 'listened',
     sSongs: 'different songs', sPeople: 'people', topSongs: 'Most played', topPeople: 'Who asked the most', activity: 'Activity', byHour: 'By hour of day',
@@ -219,6 +224,11 @@ const I18N = {
     cores: (n, s = n) => `${s} çekirdek`, uptime: (d, h, m) => d ? `${d} gün ${h} sa` : h ? `${h} sa ${m} dk` : `${m} dk`, unsavedBody: n => n === 1 ? 'Bir değişiklik henüz kaydedilmedi.' : `${n} değişiklik henüz kaydedilmedi.`, saveClose: 'Kaydet ve kapat', discardClose: 'Kaydetmeden kapat', keepEditing: 'Düzenlemeye devam et',
     discard: 'Geri al', discarded: n => n === 1 ? 'Bir değişiklik geri alındı' : `${n} değişiklik geri alındı`, closeSearch: 'Aramayı kapat',
     reconnectNow: 'Şimdi yeniden bağla', reconnectHint: 'Botun bağlantısını kısa süre keser ve kayıtlı bilgilerle yeniden bağlar. Bot takılırsa ya da duyulmazsa işe yarar.',
+    sysOk: 'Her şey yolunda', sysOkSub: v => `Panda v${v} güncel`, sysUpd: 'Güncelleme var', sysUpdSub: (n, c) => `v${n} çıktı, v${c} kurulu`,
+    sysTsDown: "TeamSpeak'e ulaşılamıyor", sysTsDownSub: n => `${n} şu an bağlı değil`, sysBusy: 'Ana makine çok yoğun', sysBusyOwn: 'Bu bilgisayar çok yoğun',
+    sysBusySub: p => `${p} CPU. Kesintiler olabilir; Panda'nın kendisi az kaynak kullanır.`, hPandaCpu: 'Panda CPU', hPandaRam: 'Panda belleği',
+    cpuSrcPlan: n => `Planının sınırı, ana makinenin ${n} iş parçacığına dağılmış`, cpuSrcAll: n => `Sınır yok: ana makinenin ${n} iş parçacığının hepsi`, cpuSrcOwn: n => `Bu bilgisayarın ${n} iş parçacığı var`,
+    ramSrcPlan: 'Planının sınırı', ramSrcAll: b => `Sınır yok; ana makinede ${b} var`, ramSrcOwn: b => `Bu bilgisayarda ${b} var`, sysDetails: 'Ayrıntılar ve kayıtlar', sysReconnect: 'Şimdi yeniden bağla',
     stats: 'İstatistikler', statsRange: 'Aralık', last7: 'Son 7 gün', last30: 'Son 30 gün', last365: 'Son 1 yıl', allTime: 'Tüm zamanlar',
     thisBot: 'Bu bot', allBots: 'Tüm botlar', statsEmpty: 'Bu aralıkta bir şey çalınmadı.', sPlays: 'çalma', sListened: 'dinlendi',
     sSongs: 'farklı şarkı', sPeople: 'kişi', topSongs: 'En çok çalınanlar', topPeople: 'En çok isteyenler', activity: 'Hareketlilik', byHour: 'Saatlere göre',
@@ -330,6 +340,11 @@ const I18N = {
     cores: (n, s = n) => n <= 1 ? `${s} cœur` : `${s} cœurs`, uptime: (d, h, m) => d ? `${d} j ${h} h` : h ? `${h} h ${m} min` : `${m} min`, unsavedBody: n => n === 1 ? 'Une modification n’est pas encore enregistrée.' : `${n} modifications ne sont pas encore enregistrées.`, saveClose: 'Enregistrer et fermer', discardClose: 'Fermer sans enregistrer', keepEditing: 'Continuer à modifier',
     discard: 'Ignorer', discarded: n => n === 1 ? 'Une modification annulée' : `${n} modifications annulées`, closeSearch: 'Fermer la recherche',
     reconnectNow: 'Reconnecter maintenant', reconnectHint: 'Déconnecte le bot un instant puis le reconnecte avec les réglages enregistrés. Utile s’il est bloqué ou inaudible.',
+    sysOk: 'Tout va bien', sysOkSub: v => `Panda v${v} est à jour`, sysUpd: 'Mise à jour disponible', sysUpdSub: (n, c) => `v${n} est sortie, v${c} est installée`,
+    sysTsDown: 'TeamSpeak injoignable', sysTsDownSub: n => `${n} n’est pas connecté pour l’instant`, sysBusy: 'Hôte très chargé', sysBusyOwn: 'Cet ordinateur est très chargé',
+    sysBusySub: p => `${p} de CPU. Des coupures sont possibles ; Panda lui-même consomme peu.`, hPandaCpu: 'CPU de Panda', hPandaRam: 'Mémoire de Panda',
+    cpuSrcPlan: n => `Limite de votre offre, répartie sur les ${n} threads de l’hôte`, cpuSrcAll: n => `Aucune limite : les ${n} threads de l’hôte`, cpuSrcOwn: n => `Cet ordinateur a ${n} threads`,
+    ramSrcPlan: 'Limite de votre offre', ramSrcAll: b => `Aucune limite ; l’hôte a ${b}`, ramSrcOwn: b => `Cet ordinateur a ${b}`, sysDetails: 'Détails et journaux', sysReconnect: 'Reconnecter maintenant',
     stats: 'Statistiques', statsRange: 'Période', last7: '7 derniers jours', last30: '30 derniers jours', last365: 'Dernière année', allTime: 'Depuis le début',
     thisBot: 'Ce bot', allBots: 'Tous les bots', statsEmpty: 'Rien n\'a été joué sur cette période.', sPlays: 'écoutes', sListened: 'd\'écoute',
     sSongs: 'morceaux différents', sPeople: 'personnes', topSongs: 'Les plus joués', topPeople: 'Ceux qui en demandent le plus', activity: 'Activité', byHour: 'Par heure de la journée',
@@ -441,6 +456,11 @@ const I18N = {
     cores: (n, s = n) => n === 1 ? '1 Kern' : `${s} Kerne`, uptime: (d, h, m) => d ? `${d} T. ${h} Std.` : h ? `${h} Std. ${m} Min.` : `${m} Min.`, unsavedBody: n => n === 1 ? 'Eine Änderung ist noch nicht gespeichert.' : `${n} Änderungen sind noch nicht gespeichert.`, saveClose: 'Speichern und schließen', discardClose: 'Verwerfen und schließen', keepEditing: 'Weiter bearbeiten',
     discard: 'Verwerfen', discarded: n => n === 1 ? 'Eine Änderung verworfen' : `${n} Änderungen verworfen`, closeSearch: 'Suche schließen',
     reconnectNow: 'Jetzt neu verbinden', reconnectHint: 'Trennt den Bot kurz und verbindet ihn mit den gespeicherten Daten neu. Hilft, wenn er hängt oder nicht zu hören ist.',
+    sysOk: 'Alles in Ordnung', sysOkSub: v => `Panda v${v} ist aktuell`, sysUpd: 'Update verfügbar', sysUpdSub: (n, c) => `v${n} ist da, v${c} ist installiert`,
+    sysTsDown: 'TeamSpeak nicht erreichbar', sysTsDownSub: n => `${n} ist gerade nicht verbunden`, sysBusy: 'Host stark ausgelastet', sysBusyOwn: 'Dieser Rechner ist stark ausgelastet',
+    sysBusySub: p => `${p} CPU. Aussetzer sind möglich; Panda selbst braucht wenig.`, hPandaCpu: 'Panda-CPU', hPandaRam: 'Panda-Speicher',
+    cpuSrcPlan: n => `Grenze deines Tarifs, verteilt auf die ${n} Threads des Hosts`, cpuSrcAll: n => `Keine Grenze: alle ${n} Threads des Hosts`, cpuSrcOwn: n => `Dieser Rechner hat ${n} Threads`,
+    ramSrcPlan: 'Grenze deines Tarifs', ramSrcAll: b => `Keine Grenze gesetzt; der Host hat ${b}`, ramSrcOwn: b => `Dieser Rechner hat ${b}`, sysDetails: 'Details und Protokoll', sysReconnect: 'Jetzt neu verbinden',
     stats: 'Statistiken', statsRange: 'Zeitraum', last7: 'Letzte 7 Tage', last30: 'Letzte 30 Tage', last365: 'Letztes Jahr', allTime: 'Gesamte Zeit',
     thisBot: 'Dieser Bot', allBots: 'Alle Bots', statsEmpty: 'In diesem Zeitraum wurde nichts gespielt.', sPlays: 'Wiedergaben', sListened: 'gehört',
     sSongs: 'verschiedene Songs', sPeople: 'Personen', topSongs: 'Meistgespielt', topPeople: 'Wer am meisten gewünscht hat', activity: 'Aktivität', byHour: 'Nach Tageszeit',
@@ -552,6 +572,11 @@ const I18N = {
     cores: (n, s = n) => n === 1 ? '1 núcleo' : `${s} núcleos`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`, unsavedBody: n => n === 1 ? 'Uma alteração ainda não foi salva.' : `${n} alterações ainda não foram salvas.`, saveClose: 'Salvar e fechar', discardClose: 'Descartar e fechar', keepEditing: 'Continuar editando',
     discard: 'Descartar', discarded: n => n === 1 ? 'Uma alteração descartada' : `${n} alterações descartadas`, closeSearch: 'Fechar busca',
     reconnectNow: 'Reconectar agora', reconnectHint: 'Desconecta o bot por um instante e conecta de novo com os dados salvos. Ajuda quando ele trava ou não dá para ouvir.',
+    sysOk: 'Tudo certo', sysOkSub: v => `Panda v${v} está atualizado`, sysUpd: 'Atualização disponível', sysUpdSub: (n, c) => `v${n} saiu, v${c} está instalada`,
+    sysTsDown: 'TeamSpeak inacessível', sysTsDownSub: n => `${n} não está conectado agora`, sysBusy: 'Host muito carregado', sysBusyOwn: 'Este computador está muito carregado',
+    sysBusySub: p => `${p} de CPU. Pode haver falhas; o Panda em si usa pouco.`, hPandaCpu: 'CPU do Panda', hPandaRam: 'Memória do Panda',
+    cpuSrcPlan: n => `Limite do seu plano, distribuído pelas ${n} threads do host`, cpuSrcAll: n => `Sem limite: todas as ${n} threads do host`, cpuSrcOwn: n => `Este computador tem ${n} threads`,
+    ramSrcPlan: 'Limite do seu plano', ramSrcAll: b => `Sem limite; o host tem ${b}`, ramSrcOwn: b => `Este computador tem ${b}`, sysDetails: 'Detalhes e logs', sysReconnect: 'Reconectar agora',
     stats: 'Estatísticas', statsRange: 'Período', last7: 'Últimos 7 dias', last30: 'Últimos 30 dias', last365: 'Último ano', allTime: 'Todo o período',
     thisBot: 'Este bot', allBots: 'Todos os bots', statsEmpty: 'Nada foi tocado neste período.', sPlays: 'reproduções', sListened: 'ouvidos',
     sSongs: 'músicas diferentes', sPeople: 'pessoas', topSongs: 'Mais tocadas', topPeople: 'Quem mais pediu', activity: 'Atividade', byHour: 'Por hora do dia',
@@ -720,6 +745,7 @@ function applyLang() {
   if (settings) fillSettings(settings);
   if (shownResults[0]) showResults(...shownResults);
   if ($('system').open) renderUpdate();
+  if (openMenu?.menu === $('sys-pop')) renderPop();
 }
 
 document.querySelectorAll('.js-theme').forEach(b => b.addEventListener('click', () => {
@@ -777,8 +803,14 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (!openMenu) return;
   if (e.key === 'Escape') { e.preventDefault(); closePop(true); return; }
-  // Tab leaves the menu: back to its button, so the next Tab goes on from there (the menu itself sits at the end of the page).
-  if (e.key === 'Tab') { e.preventDefault(); closePop(true); return; }
+  // Tab leaves a menu: back to its button, so the next Tab goes on from there (the menu itself sits at the end of the page).
+  // In the system popover Tab moves between its buttons and only past the first or last one goes back to the button.
+  if (e.key === 'Tab') {
+    const f = [...openMenu.menu.querySelectorAll('button, a[href]')].filter(x => !x.disabled && x.offsetParent !== null);
+    const edge = e.shiftKey ? f[0] : f[f.length - 1];
+    if (openMenu.menu.getAttribute('role') === 'menu' || !f.length || document.activeElement === edge || !openMenu.menu.contains(document.activeElement)) { e.preventDefault(); closePop(true); }
+    return;
+  }
   if (!openMenu.menu.contains(document.activeElement)) return;
   const items = [...openMenu.menu.querySelectorAll('.menu-item')].filter(x => !x.hidden && !x.disabled && x.offsetParent !== null);
   const i = items.indexOf(document.activeElement);
@@ -823,6 +855,7 @@ function showLogin() {
   $('app').hidden = true; $('login').hidden = false;
   if ($('settings').open) $('settings').close();
   if ($('system').open) $('system').close();
+  closePop();
   $('login-name').value ||= store.get('panda.user') || '';
   ($('login-name').value ? $('login-pw') : $('login-name')).focus();
 }
@@ -2539,11 +2572,106 @@ let healthTimer = 0, logEs = null, logLines = [], logLast = 0;
 const LEVELS = { debug: 0, info: 1, warn: 2, error: 3 };
 const pct = n => n == null ? '—' : new Intl.NumberFormat(locale(), { style: 'percent', maximumFractionDigits: 1 }).format(n / 100);
 
-$('open-system').addEventListener('click', () => { $('system').showModal(); showSysTab(store.get('panda.sysTab') || 'health'); });
-$('system').addEventListener('click', e => {
-  if (e.target === $('system') || e.target.closest('[data-close]')) $('system').close();
+/* The pulse in the top bar opens the system at a glance (a popover; a sheet on a phone). "Details and logs" opens the
+   full status and the logs in a panel on the right that leaves the page usable and undimmed (full screen on a phone);
+   it closes with its X, Esc or the pulse again, not with a click beside it. */
+let popTimer = 0, popNotes = false;
+$('open-system').addEventListener('click', () => {
+  if ($('system').open) { $('system').close(); return; }
+  togglePop($('sys-pop'), $('open-system'));
+  if (openMenu?.menu === $('sys-pop')) { popNotes = false; loadPop(); }
 });
-$('system').addEventListener('close', () => { clearTimeout(healthTimer); stopLogs(); });
+$('sys-details').addEventListener('click', () => {
+  closePop();
+  $('system').show();
+  $('open-system').setAttribute('aria-expanded', 'true');
+  showSysTab(store.get('panda.sysTab') || 'health');
+  $('system').querySelector('[data-close]').focus();
+});
+$('system').addEventListener('click', e => { if (e.target.closest('[data-close]')) $('system').close(); });
+$('system').addEventListener('close', () => {
+  clearTimeout(healthTimer); stopLogs();
+  $('open-system').setAttribute('aria-expanded', 'false');
+  if ($('system').contains(document.activeElement) || document.activeElement === document.body) $('open-system').focus();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !e.defaultPrevented && $('system').open && !openMenu && !document.querySelector('dialog[open]:modal')) $('system').close();
+});
+
+/** Every 3 s while the popover is open. */
+async function loadPop() {
+  clearTimeout(popTimer);
+  if (openMenu?.menu !== $('sys-pop')) return;
+  const h = await api('GET', '/api/system').catch(() => null);
+  if (openMenu?.menu !== $('sys-pop')) return;
+  if (h) renderPop(h);
+  if (!updateInfo) checkUpdate(false).then(() => { if (h && openMenu?.menu === $('sys-pop')) renderPop(h); });
+  popTimer = setTimeout(loadPop, 3000);
+}
+let lastPop = null;
+function renderPop(h = lastPop) {
+  if (!h) return;
+  lastPop = h;
+  const u = updateInfo, m = h.machine, c = h.container, p = h.process;
+  const whole = n => new Intl.NumberFormat(locale(), { style: 'percent', maximumFractionDigits: 0 }).format((n || 0) / 100);
+  // Panda's CPU with 100 % per thread, against what it may use: the plan's quota, else every thread there is.
+  const inContainer = !!c || /Docker|Container/.test(h.os || '');
+  const cpuMax = (c?.cpuCores ?? m.cores) * 100;
+  const cpuSrc = c?.cpuCores != null ? t('cpuSrcPlan', m.cores) : inContainer ? t('cpuSrcAll', m.cores) : t('cpuSrcOwn', m.cores);
+  const ramMax = c?.memoryLimitBytes ?? m.memoryTotalBytes;
+  const ramSrc = c?.memoryLimitBytes != null ? t('ramSrcPlan') : m.memoryTotalBytes ? t(inContainer ? 'ramSrcAll' : 'ramSrcOwn', fmtBytes(m.memoryTotalBytes)) : '';
+  const bot = h.bots.find(b => b.id === botId) || h.bots[0];
+  const tsDown = bot && bot.state === 'disconnected';
+  const busyHost = m.cpuPercent >= 90;
+  const newer = !!u?.newer;
+  const canUpdate = u && (u.install === 'systemd' || u.install === 'self');
+
+  const [kind, iconName, title, sub] = tsDown ? ['bad', 'alert', t('sysTsDown'), t('sysTsDownSub', bot.nickname)]
+    : newer ? ['warn', 'download', t('sysUpd'), t('sysUpdSub', u.latest, u.current)]
+    : busyHost ? ['warn', 'pulse', t(inContainer ? 'sysBusy' : 'sysBusyOwn'), t('sysBusySub', whole(m.cpuPercent))]
+    : ['ok', 'check', t('sysOk'), t('sysOkSub', h.version)];
+  const bar = (k, val, max, sub2) => el('div', { class: 'sp-res' },
+    el('div', { class: 'sp-line' }, el('span', { class: 'k', text: k }), el('span', { class: 'v', text: val })),
+    el('div', { class: 'meter' }, el('span', { style: { width: `${Math.min(100, Math.max(1.5, max))}%` } })),
+    sub2 ? el('span', { class: 'sp-sub', text: sub2 }) : null);
+  const row = (k, v, cls) => el('div', { class: 'sp-row' }, el('span', { class: 'k', text: k }), el('span', { class: 'v' + (cls ? ' ' + cls : ''), text: v }));
+  const btn = (key, cls, iconN, label, fn) => {
+    const b = el('button', { class: 'btn sm ' + cls, type: 'button', 'data-f': key }, iconN && icon(iconN), el('span', { text: label }));
+    b.addEventListener('click', () => busy(b, fn)); return b;
+  };
+
+  const acts = [];
+  if (tsDown) acts.push(el('div', { class: 'sp-acts' }, btn('reconnect', 'ghost', 'refresh', t('sysReconnect'),
+    () => act(() => api('POST', `/api/bots/${encodeURIComponent(bot.id)}/reconnect`), t('reconnectSent')))));
+  if (newer) {
+    // TeamSpeak has the head then, so the update still needs to say what it is.
+    if (tsDown) acts.push(el('p', { class: 'sp-warn' }, icon('download', 'ic sm'), el('span', { text: `${t('sysUpd')}: ${t('sysUpdSub', u.latest, u.current)}` })));
+    const msg = updMsg.panda;
+    if (msg) acts.push(el('p', { class: 'upd-msg ' + msg.kind, role: 'status' },
+      msg.kind === 'busy' ? el('span', { class: 'spin', 'aria-hidden': 'true' }) : icon(msg.kind === 'err' ? 'alert' : 'check'),
+      el('span', { text: typeof msg.text === 'function' ? msg.text() : msg.text })));
+    if (!canUpdate) acts.push(el('p', { class: 'hint', text: t('updHow.' + u.install) }));
+    const notesBtn = u.notes ? btn('notes', 'ghost', null, t('updNotes'), () => { popNotes = !popNotes; renderPop(); }) : null;
+    notesBtn?.setAttribute('aria-expanded', String(popNotes));
+    if (msg?.kind !== 'busy') acts.push(el('div', { class: 'sp-acts' }, canUpdate ? btn('update', 'primary', 'download', t('updNow'), async () => { await startUpgrade(); renderPop(); }) : null, notesBtn));
+    if (popNotes && u.notes) acts.push(el('pre', { class: 'notes sp-notes', text: u.notes }));
+  }
+
+  const focus = document.activeElement?.dataset?.f;
+  $('sys-pop-body').replaceChildren(...[
+    el('div', { class: 'sp-head ' + kind }, el('span', { class: 'sp-icon', 'aria-hidden': 'true' }, icon(iconName)),
+      el('div', {}, el('strong', { id: 'sys-pop-title', text: title }), el('span', { class: 'sp-sub', text: sub }))),
+    busyHost && (tsDown || newer) ? el('p', { class: 'sp-warn' }, icon('pulse', 'ic sm'), el('span', { text: t('sysBusySub', whole(m.cpuPercent)) })) : null,
+    el('div', { class: 'sp-box' },
+      bar(t('hPandaCpu'), t('usage', whole(p.cpuCorePercent), whole(cpuMax)), (p.cpuCorePercent || 0) / cpuMax * 100, cpuSrc),
+      bar(t('hPandaRam'), ramMax ? t('usage', fmtBytes(p.memoryBytes), fmtBytes(ramMax)) : fmtBytes(p.memoryBytes), ramMax ? p.memoryBytes / ramMax * 100 : 0, ramSrc)),
+    el('div', { class: 'sp-box rows' },
+      bot ? row(t('hTs'), bot.state === 'connected' ? `${t('connected')} · ${t('listeners', bot.listeners)}` : stateText(bot.state), bot.state === 'connected' ? 'good' : bot.state === 'disconnected' ? 'bad' : '') : null,
+      row(t('hUptime'), t('uptime', Math.floor(h.uptimeSeconds / 86400), Math.floor(h.uptimeSeconds / 3600) % 24, Math.floor(h.uptimeSeconds / 60) % 60)),
+      row(t('hVersion'), 'v' + h.version)),
+    ...acts].filter(Boolean));
+  if (focus) $('sys-pop-body').querySelector(`[data-f="${focus}"]`)?.focus();
+}
 $('tab-health').addEventListener('click', () => showSysTab('health'));
 $('tab-logs').addEventListener('click', () => showSysTab('logs'));
 
@@ -2623,6 +2751,7 @@ function renderUpdate() {
     canUpdate ? autoUpdateSwitch(u) : '',
     item({ name: 'yt-dlp', what: t('updYtWhat'), installed: u?.ytDlp, newest: u?.ytDlpLatest,
       newer: u?.ytDlpNewer, msg: updMsg.yt, actions: ytActions }));
+  if (openMenu?.menu === $('sys-pop')) renderPop();   // an update's progress shows there too
 }
 
 // "Install updates by themselves": saved at once; Panda does it when no bot plays anything.
