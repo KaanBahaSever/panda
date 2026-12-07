@@ -981,7 +981,7 @@ function renderBotMenu() {
 }
 $('status').addEventListener('click', () => togglePop($('bot-menu'), $('status'), 'start'));
 $('bot-add').addEventListener('click', e => busy(e.currentTarget, async () => {
-  closePop();
+  closePop(true);   // focus back on the pill; on success it moves on to the new bot's channel field
   const b = await act(() => api('POST', '/api/bots', { like: botId }));
   if (!b) return;
   selectBot(b.id);
