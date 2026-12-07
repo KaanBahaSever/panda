@@ -164,7 +164,7 @@ body.playing .logo { animation: bob 1.6s ease-in-out infinite; }
 .tools { display: flex; gap: 2px; margin-left: auto; }
 .bot-pick { position: relative; order: 3; flex: 1 1 100%; min-width: 0; }
 .status {
-  display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 34px; padding: 6px 12px; border: 0; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 42px; padding: 4px 12px 4px 16px; border: 0; cursor: pointer;   /* as high as the buttons next to it */
   border-radius: 999px; background: var(--surface); font-size: 13.5px; font-weight: 650; text-align: left;
 }
 .status:hover { background: color-mix(in srgb, var(--surface) 85%, var(--surface-2)); }
@@ -210,7 +210,7 @@ body.playing .logo { animation: bob 1.6s ease-in-out infinite; }
 #lang-menu { width: 288px; }   /* the hint below the list fits in 2 lines in every language */
 .menu-head:has(.menu-count) { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .menu-count { font-weight: 600; font-variant-numeric: tabular-nums; }
-#bot-menu .menu-item:not(.add) { min-height: 54px; }
+#bot-menu .menu-item:not(.add) { min-height: 56px; }
 #bot-menu .tx { flex: 1; min-width: 0; display: grid; }
 .status[aria-expanded="true"] { box-shadow: inset 0 0 0 1.5px var(--border); }   /* flat like the other buttons up there; only the menu floats */
 @keyframes menu-up { from { transform: translateY(100%); } }
@@ -838,5 +838,6 @@ dialog::backdrop { background: rgba(22,22,30,.45); backdrop-filter: blur(2px); }
 /* On a touch screen the header's buttons stay as they look, but take 44px to tap (Apple 44, Material 48). */
 @media (pointer: coarse) {
   .tools .icon-btn::before { content: ""; position: absolute; inset: min(0px, calc((44px - 100%) / -2)); }
+  .status { min-height: 44px; }
   .menu-item { min-height: 48px; }
 }
