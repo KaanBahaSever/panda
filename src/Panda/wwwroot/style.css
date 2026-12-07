@@ -261,6 +261,7 @@ body.playing .logo { animation: bob 1.6s ease-in-out infinite; }
 #system .sheet-head { gap: 8px; }
 #system .tabs { margin-right: auto; }
 #system .hcard { border-radius: var(--radius-sm); }   /* cards inside the panel: 12 in its 20 */
+#system .upd-item { border-radius: 8px; }   /* and the boxes inside those cards less round than the card */
 @keyframes menu-up { from { transform: translateY(100%); } }
 .status-err, .offline { margin: 0 16px 8px; padding: 8px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; }
 .status-err { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); overflow-wrap: anywhere; }
