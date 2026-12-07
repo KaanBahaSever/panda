@@ -70,7 +70,7 @@
 <!-- ============ Login ============ -->
 <section id="login" class="login" hidden>
   <div class="corner-tools">
-    <button class="icon-btn js-lang" type="button" data-i18n-aria="language"><svg class="ic"><use href="#i-globe"/></svg><span class="js-lang-label">EN</span></button>
+    <button class="icon-btn js-lang" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu"><svg class="ic"><use href="#i-globe"/></svg><span class="js-lang-label">EN</span></button>
     <button class="icon-btn js-theme" type="button" data-i18n-aria="theme"><svg class="ic"><use href="#i-moon"/></svg></button>
   </div>
   <form id="login-form" class="login-card card">
@@ -130,7 +130,7 @@
       </div>
     </div>
     <nav class="tools">
-      <button class="icon-btn js-lang" type="button" data-i18n-aria="language"><svg class="ic"><use href="#i-globe"/></svg><span class="js-lang-label">EN</span></button>
+      <button class="icon-btn js-lang" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu"><svg class="ic"><use href="#i-globe"/></svg><span class="js-lang-label">EN</span></button>
       <button class="icon-btn js-theme" type="button" data-i18n-aria="theme"><svg class="ic"><use href="#i-moon"/></svg></button>
       <button id="open-system" class="icon-btn admin-only" type="button" data-i18n-aria="system"><svg class="ic"><use href="#i-pulse"/></svg></button>
       <button id="open-settings" class="icon-btn" type="button" data-i18n-aria="settings"><svg class="ic"><use href="#i-gear"/></svg></button>
@@ -783,6 +783,13 @@
   <h3 class="eyebrow" data-i18n="plAdd">Add to playlist</h3>
   <ul id="pl-menu-list"></ul>
   <button id="pl-menu-new" class="menu-item add" type="button"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="plNew">New playlist…</span></button>
+</div>
+
+<!-- Panel language, opened from the globe (login page and top bar): next to it, or a sheet from the bottom on a phone -->
+<div id="lang-menu" class="menu pop" role="menu" aria-labelledby="lang-menu-title" popover="manual" hidden>
+  <h3 id="lang-menu-title" class="menu-head" data-i18n="panelLang">Panel language</h3>
+  <ul id="lang-list"></ul>
+  <p id="lang-hint" class="menu-hint"></p>
 </div>
 
 <div id="toasts" class="toasts" aria-live="polite" popover="manual"></div>
