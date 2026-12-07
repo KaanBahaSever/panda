@@ -2636,7 +2636,7 @@ function renderPop(h = lastPop) {
     sub2 ? el('span', { class: 'sp-sub', text: sub2 }) : null);
   const row = (k, v, cls) => el('div', { class: 'sp-row' }, el('span', { class: 'k', text: k }), el('span', { class: 'v' + (cls ? ' ' + cls : ''), text: v }));
   const btn = (key, cls, iconN, label, fn) => {
-    const b = el('button', { class: 'btn sm ' + cls, type: 'button', 'data-f': key }, iconN && icon(iconN), el('span', { text: label }));
+    const b = el('button', { class: 'btn ' + cls, type: 'button', 'data-f': key }, iconN && icon(iconN), el('span', { text: label }));
     b.addEventListener('click', () => busy(b, fn)); return b;
   };
 
@@ -2658,6 +2658,7 @@ function renderPop(h = lastPop) {
   }
 
   const focus = document.activeElement?.dataset?.f;
+  $('sys-pop-body').removeAttribute('aria-busy');
   $('sys-pop-body').replaceChildren(...[
     el('div', { class: 'sp-head ' + kind }, el('span', { class: 'sp-icon', 'aria-hidden': 'true' }, icon(iconName)),
       el('div', {}, el('strong', { id: 'sys-pop-title', text: title }), el('span', { class: 'sp-sub', text: sub }))),

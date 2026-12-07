@@ -818,7 +818,18 @@
 
 <!-- System at a glance, from the pulse in the top bar (admins); "Details and logs" opens the panel on the right -->
 <div id="sys-pop" class="menu pop sys-pop" role="dialog" aria-labelledby="sys-pop-title" popover="manual" hidden>
-  <div id="sys-pop-body"></div>
+  <div id="sys-pop-body" aria-busy="true">
+    <div class="sp-head"><span class="sp-icon sk"></span><div><strong id="sys-pop-title" data-i18n="system">System</strong><span class="sk sk-line"></span></div></div>
+    <div class="sp-box">
+      <div class="sp-res"><span class="sk sk-line short"></span><span class="sk sk-bar"></span><span class="sk sk-line"></span></div>
+      <div class="sp-res"><span class="sk sk-line short"></span><span class="sk sk-bar"></span><span class="sk sk-line"></span></div>
+    </div>
+    <div class="sp-box rows">
+      <div class="sp-row"><span class="sk sk-line short"></span></div>
+      <div class="sp-row"><span class="sk sk-line short"></span></div>
+      <div class="sp-row"><span class="sk sk-line short"></span></div>
+    </div>
+  </div>
   <button id="sys-details" class="menu-item sys-details" type="button"><svg class="ic"><use href="#i-list"/></svg><span data-i18n="sysDetails">Details and logs</span><svg class="ic sm chev-r" aria-hidden="true"><use href="#i-down"/></svg></button>
 </div>
 

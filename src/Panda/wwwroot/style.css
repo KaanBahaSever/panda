@@ -217,7 +217,7 @@ body.playing .logo { animation: bob 1.6s ease-in-out infinite; }
 /* the system at a glance (popover under the pulse) */
 .sys-pop { width: 360px; display: grid; gap: 8px; }
 #sys-pop-body { display: grid; gap: 8px; }
-.sp-head { display: flex; align-items: center; gap: 12px; padding: 6px 6px 4px; }
+.sp-head { display: flex; align-items: center; gap: 12px; padding: 4px 8px; }
 .sp-head > div { display: grid; min-width: 0; }
 .sp-head strong { font-size: 15.5px; font-weight: 800; }
 .sp-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; border-radius: 50%; }
@@ -225,13 +225,13 @@ body.playing .logo { animation: bob 1.6s ease-in-out infinite; }
 .sp-head.warn .sp-icon { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
 .sp-head.bad .sp-icon { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
 .sp-sub { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-.sp-warn { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn); font-size: 13px; font-weight: 600; }
+.sp-warn { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn); font-size: 13px; font-weight: 600; }
 .sp-warn .ic { margin-top: 2px; }
-.sp-box { display: grid; gap: 12px; padding: 12px; border-radius: 14px; background: var(--surface-2); }
-.sp-box.rows { gap: 0; padding: 2px 12px; }
-.sp-res { display: grid; gap: 5px; }
+.sp-box { display: grid; gap: 12px; padding: 12px; border-radius: 10px; background: var(--surface-2); }   /* 18 of the menu - 8 inside */
+.sp-box.rows { gap: 0; padding: 0 12px; }
+.sp-res { display: grid; gap: 4px; }
 .sp-line, .sp-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13.5px; }
-.sp-row { padding: 9px 0; border-top: 1px solid var(--border); }
+.sp-row { padding: 8px 0; border-top: 1px solid var(--border); }
 .sp-row:first-child { border-top: 0; }
 .sp-line .k, .sp-row .k { color: var(--muted); font-weight: 600; }
 .sp-line .v, .sp-row .v { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
@@ -240,11 +240,18 @@ body.playing .logo { animation: bob 1.6s ease-in-out infinite; }
 .sp-res .meter { flex: none; height: 6px; }
 .sp-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .sp-acts .btn.primary { flex: 1; }
-.sp-notes { max-height: 180px; overflow: auto; margin: 0; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); font-size: 12.5px; white-space: pre-wrap; }
+.sp-notes { max-height: 180px; overflow: auto; margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); font-size: 12.5px; white-space: pre-wrap; }
 .sys-pop .upd-msg { margin: 0; }
-.sys-details { border-top: 1px solid var(--border); border-radius: 0 0 12px 12px; color: var(--accent-text); font-weight: 700; }
+.sys-details { border-top: 1px solid var(--border); border-radius: 0 0 10px 10px; color: var(--accent-text); font-weight: 700; }
 .sys-details > span { flex: 1; }
 .chev-r { rotate: -90deg; }
+/* until the first numbers are there: grey lines in the shape of what comes, so the popover does not jump */
+.sk { display: block; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, transparent); animation: sk 1.2s ease-in-out infinite; }
+.sk-line { width: 72%; height: 12px; margin: 4px 0; }
+.sk-line.short { width: 40%; }
+.sk-bar { height: 6px; }
+.sp-icon.sk { border-radius: 50%; }
+@keyframes sk { 50% { opacity: .5; } }
 
 /* System details and logs: a panel on the right over the page, which stays usable and undimmed */
 #system {
@@ -253,6 +260,7 @@ body.playing .logo { animation: bob 1.6s ease-in-out infinite; }
 }
 #system .sheet-head { gap: 8px; }
 #system .tabs { margin-right: auto; }
+#system .hcard { border-radius: var(--radius-sm); }   /* cards inside the panel: 12 in its 20 */
 @keyframes menu-up { from { transform: translateY(100%); } }
 .status-err, .offline { margin: 0 16px 8px; padding: 8px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; }
 .status-err { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); overflow-wrap: anywhere; }
@@ -837,7 +845,7 @@ dialog::backdrop { background: rgba(22,22,30,.45); backdrop-filter: blur(2px); }
   .menu.pop .menu-hint { font-size: 13px; padding: 12px 12px 0; }
   /* the system's details fill the screen */
   #system { inset: 0; width: 100vw; border-radius: 0; box-shadow: none; }
-  #system .sheet-head { gap: 4px; padding: 10px 8px 10px 16px; }   /* title, two tabs and X in 320px, in every language */
+  #system .sheet-head { gap: 4px; padding: 8px 8px 8px 16px; }   /* title, two tabs and X in 320px, in every language */
 }
 
 /* On a touch screen everything to tap in the settings is at least 44px (Apple 44, Material 48). */
@@ -880,7 +888,8 @@ dialog::backdrop { background: rgba(22,22,30,.45); backdrop-filter: blur(2px); }
 
 /* On a touch screen the header's buttons stay as they look, but take 44px to tap (Apple 44, Material 48). */
 @media (pointer: coarse) {
-  .tools .icon-btn::before { content: ""; position: absolute; inset: min(0px, calc((44px - 100%) / -2)); }
+  .tools .icon-btn::before, #system .sheet-head .icon-btn::before { content: ""; position: absolute; inset: min(0px, calc((44px - 100%) / -2)); }
+  .sys-pop .btn { min-height: 44px; }
   .status { min-height: 44px; }
   .menu-item { min-height: 48px; }
 }
