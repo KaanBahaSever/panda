@@ -2335,7 +2335,7 @@ $('pl-menu-new').addEventListener('click', async () => {
   if (name?.trim()) saveToPlaylist(name.trim(), { songs: plMenuSongs });
 });
 document.addEventListener('click', e => { if (!e.target.closest('#pl-menu, .js-star, #np-save')) closePlMenu(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closePlMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pl-menu').hidden) { e.preventDefault(); closePlMenu(); } });   // only this menu, not the system panel too
 addEventListener('scroll', closePlMenu, { passive: true });
 $('np-save').addEventListener('click', e => {
   const cur = S?.player.current;
@@ -2584,18 +2584,26 @@ $('open-system').addEventListener('click', () => {
 $('sys-details').addEventListener('click', () => {
   closePop();
   $('system').show();
+  $('app').inert = phoneMq.matches;   // on a phone the panel fills the screen: Tab and screen readers stay in it
+  $('open-system').setAttribute('aria-controls', 'system');
   $('open-system').setAttribute('aria-expanded', 'true');
   showSysTab(store.get('panda.sysTab') || 'health');
   $('system').querySelector('[data-close]').focus();
 });
+phoneMq.addEventListener?.('change', () => { if ($('system').open) $('app').inert = phoneMq.matches; });
 $('system').addEventListener('click', e => { if (e.target.closest('[data-close]')) $('system').close(); });
 $('system').addEventListener('close', () => {
   clearTimeout(healthTimer); stopLogs();
+  $('app').inert = false;
+  $('open-system').setAttribute('aria-controls', 'sys-pop');
   $('open-system').setAttribute('aria-expanded', 'false');
   if ($('system').contains(document.activeElement) || document.activeElement === document.body) $('open-system').focus();
 });
+// Esc closes the panel, but not when it only empties a search field (the log filter) or closes something else first.
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !e.defaultPrevented && $('system').open && !openMenu && !document.querySelector('dialog[open]:modal')) $('system').close();
+  if (e.key !== 'Escape' || e.defaultPrevented || !$('system').open || openMenu || document.querySelector('dialog[open]:modal')) return;
+  if (e.target.matches?.('input[type="search"]') && e.target.value) return;
+  $('system').close();
 });
 
 /** Every 3 s while the popover is open. */
@@ -2654,8 +2662,9 @@ function renderPop(h = lastPop) {
       msg.kind === 'busy' ? el('span', { class: 'spin', 'aria-hidden': 'true' }) : icon(msg.kind === 'err' ? 'alert' : 'check'),
       el('span', { text: typeof msg.text === 'function' ? msg.text() : msg.text })));
     if (!canUpdate) acts.push(el('p', { class: 'hint', text: t('updHow.' + u.install) }));
-    const notesBtn = u.notes ? btn('notes', 'ghost', null, t('updNotes'), () => { popNotes = !popNotes; renderPop(); }) : null;
-    notesBtn?.setAttribute('aria-expanded', String(popNotes));
+    // Only opens or closes the notes: no busy state, or the redrawn button would come out disabled and lose the focus.
+    const notesBtn = u.notes ? el('button', { class: 'btn ghost', type: 'button', 'data-f': 'notes', 'aria-expanded': String(popNotes) }, el('span', { text: t('updNotes') })) : null;
+    notesBtn?.addEventListener('click', () => { popNotes = !popNotes; renderPop(); });
     if (msg?.kind !== 'busy') acts.push(el('div', { class: 'sp-acts' }, canUpdate ? btn('update', 'primary', 'download', t('updNow'), async () => { await startUpgrade(); renderPop(); }) : null, notesBtn));
     if (popNotes && u.notes) acts.push(el('pre', { class: 'notes sp-notes', text: u.notes }));
   }
@@ -2674,7 +2683,8 @@ function renderPop(h = lastPop) {
       row(t('hUptime'), t('uptime', Math.floor(h.uptimeSeconds / 86400), Math.floor(h.uptimeSeconds / 3600) % 24, Math.floor(h.uptimeSeconds / 60) % 60)),
       row(t('hVersion'), 'v' + h.version)),
     ...acts].filter(Boolean));
-  if (focus) $('sys-pop-body').querySelector(`[data-f="${focus}"]`)?.focus();
+  // The button that had the focus may be gone in the new drawing (Reconnect once the bot is back): keep it in the popover.
+  if (focus) ($('sys-pop-body').querySelector(`[data-f="${focus}"]`) || $('sys-details')).focus();
 }
 $('tab-health').addEventListener('click', () => showSysTab('health'));
 $('tab-logs').addEventListener('click', () => showSysTab('logs'));
