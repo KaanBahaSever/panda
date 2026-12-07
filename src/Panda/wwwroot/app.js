@@ -2031,6 +2031,9 @@ function findSettings() {
   }
   $('settings').classList.add('searching');
   for (const b of $('set-nav').querySelectorAll('[data-pane]')) b.removeAttribute('aria-current');
+  // Every word on its own, in any order: "name show" finds "Show the song in the bot's name".
+  const words = q.split(/\s+/).filter(Boolean);
+  const hasAll = text => words.every(w => text.includes(w));
   const counts = {};
   let total = 0;
   for (const g of $('set-body').querySelectorAll('[data-pane]')) {
@@ -2038,11 +2041,18 @@ function findSettings() {
     let n = 0;
     if (item && navShown(item))
       for (const u of g.querySelectorAll(FIND_UNITS)) {
-        if (u.closest('[hidden]') || !findText(u).includes(q)) continue;
+        if (u.closest('[hidden]')) continue;
+        // A row and the hints under it count as one, when neither has every word alone:
+        // "loud bot" finds "How loud" with "…the bot's volume…" under it.
+        const hints = [];
+        if (!u.matches('p.hint, legend, h3.legend'))
+          for (let h = u.nextElementSibling; h?.matches('p.hint') && !h.hidden; h = h.nextElementSibling) hints.push(h);
+        const own = hasAll(findText(u));
+        if (!own && (hints.some(h => hasAll(findText(h))) || !hasAll([u, ...hints].map(findText).join(' ')))) continue;
         // A hint explains the row above it: that row is outlined too.
         const prev = u.matches('p.hint') ? u.previousElementSibling : null;
         (prev?.matches('.switch, .check, .field') ? prev : u).classList.add('hit');
-        markText(u, q);
+        for (const w of words) for (const x of own ? [u] : [u, ...hints]) markText(x, w);
         n++;
       }
     g.classList.toggle('pane-off', n === 0);
@@ -2062,7 +2072,7 @@ function findSettings() {
   $('set-reconnect').classList.remove('pane-off');
   // The bar's own button is no card, but a search for it should still show where it is.
   const rc = $('set-reconnect');
-  if (rc.offsetParent !== null && findText(rc).includes(q)) { rc.classList.add('hit'); total++; }
+  if (rc.offsetParent !== null && hasAll(findText(rc))) { rc.classList.add('hit'); total++; }
   none.hidden = total > 0;
   none.textContent = total ? '' : t('findNone', $('set-find').value.trim());
   $('set-body').scrollTop = 0;
