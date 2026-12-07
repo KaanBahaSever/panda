@@ -191,7 +191,6 @@ body.playing .logo { animation: bob 1.6s ease-in-out infinite; }
   background: transparent; color: var(--text); text-align: left; cursor: pointer;
 }
 .menu-item:hover { background: var(--surface-2); }
-.menu-item[aria-current="true"] { background: var(--soft); }
 .menu-item .tx { line-height: 1.25; }
 .menu-item .nm { font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .menu-item .song { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -209,6 +208,11 @@ body.playing .logo { animation: bob 1.6s ease-in-out infinite; }
 .js-lang .chev { width: 14px; height: 14px; color: var(--muted); transition: rotate .15s; }
 .js-lang[aria-expanded="true"] .chev { rotate: 180deg; color: currentColor; }
 #lang-menu { width: 288px; }   /* the hint below the list fits in 2 lines in every language */
+.menu-head:has(.menu-count) { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.menu-count { font-weight: 600; font-variant-numeric: tabular-nums; }
+#bot-menu .menu-item:not(.add) { min-height: 54px; }
+#bot-menu .tx { flex: 1; min-width: 0; display: grid; }
+.status[aria-expanded="true"] { box-shadow: var(--shadow), inset 0 0 0 1.5px var(--border); }
 @keyframes menu-up { from { transform: translateY(100%); } }
 .status-err, .offline { margin: 0 16px 8px; padding: 8px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; }
 .status-err { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); overflow-wrap: anywhere; }
