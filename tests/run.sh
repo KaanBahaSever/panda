@@ -29,6 +29,8 @@ if [ "$MODE" = chat ]; then
 fi
 
 run "translations" node "$R/tests/i18n-check.mjs"
+run "ui checks" node "$R/tests/ui-check.mjs"
+run "unit tests" dotnet run --project "$R/tests/unit/UnitTests.csproj" -v q
 
 echo; echo "##### build"
 rm -rf "$B"

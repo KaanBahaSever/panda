@@ -59,11 +59,13 @@ bash scripts/build-release.sh linux-x64
 ### Fast Check (Works on Any OS)
 
 ```bash
-# 1. Verify C# builds cleanly
+# 1. Verify C# builds cleanly & run unit tests
 dotnet build src/Panda
+dotnet run --project tests/unit/UnitTests.csproj
 
-# 2. Verify all panel & chat translations match across EN / TR / FR / DE / PT-BR
+# 2. Verify all panel & chat translations + UI layout/CSP invariants
 node tests/i18n-check.mjs
+node tests/ui-check.mjs
 ```
 
 ### Full End-to-End Suite (Linux or Windows + WSL)

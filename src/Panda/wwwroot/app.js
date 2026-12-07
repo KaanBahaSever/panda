@@ -87,7 +87,7 @@ const I18N = {
     system: 'System', health: 'Status', logs: 'Logs', logLevel: 'Level', lvlAll: 'All', lvlWarn: 'Warnings and errors', lvlError: 'Errors only',
     logSearch: 'Search the log', logFollow: 'Follow', download: 'Download', logNote: 'The latest 2000 lines since Panda started.', logEmpty: 'No log lines match.',
     hPanda: 'Panda', hVersion: 'Version', hUptime: 'Running for', hRuntime: 'Runtime', hOs: 'System', hTs: 'TeamSpeak', hCpu: 'CPU', hRam: 'Memory',
-    hDisk: 'Disk', hThis: 'Panda', hMachine: 'Whole server', hFree: 'free', hLib: 'Library',
+    hDisk: 'Disk', hThis: 'Panda', hMachine: 'Whole server', hPlan: 'Your plan', hHost: 'Host', hFree: 'free', hLib: 'Library',
     hUsed: (a, b) => `${a} of ${b} used`, hLibUsed: a => `${a} on disk`, hLibOff: 'Saving is off', hLimit: 'Limit', hNoLimit: 'none', missingTool: 'not found',
     updates: 'Updates', updCheck: 'Check', updChecked: x => `Last checked: ${x}`, updNotes: 'What\'s new',
     updUnreachable: 'GitHub could not be reached; try again later.', updRelease: 'Release page',
@@ -105,7 +105,7 @@ const I18N = {
     ytCurrent: x => `Already the newest version (${x || '?'}).`, ytPending: 'The server is still updating it; press Check in a minute.',
     'err.ytdlp-update-failed': 'yt-dlp could not be updated; see the logs.',
     'err.cannot-update': 'This install can\'t update itself.',
-    cores: n => n === 1 ? '1 core' : `${n} cores`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`,
+    cores: (n, s = n) => n === 1 ? '1 core' : `${s} cores`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`, confirmUnsaved: 'You have unsaved changes. Close settings without saving?',
     stats: 'Statistics', statsRange: 'Period', last7: 'Last 7 days', last30: 'Last 30 days', last365: 'Last year', allTime: 'All time',
     thisBot: 'This bot', allBots: 'All bots', statsEmpty: 'Nothing was played in this period.', sPlays: 'plays', sListened: 'listened',
     sSongs: 'different songs', sPeople: 'people', topSongs: 'Most played', topPeople: 'Who asked the most', activity: 'Activity', byHour: 'By hour of day',
@@ -196,7 +196,7 @@ const I18N = {
     system: 'Sistem', health: 'Durum', logs: 'Kayıtlar', logLevel: 'Seviye', lvlAll: 'Hepsi', lvlWarn: 'Uyarı ve hatalar', lvlError: 'Sadece hatalar',
     logSearch: 'Kayıtlarda ara', logFollow: 'Canlı takip', download: 'İndir', logNote: 'Panda açıldığından beri son 2000 satır.', logEmpty: 'Eşleşen kayıt yok.',
     hPanda: 'Panda', hVersion: 'Sürüm', hUptime: 'Çalışma süresi', hRuntime: 'Çalışma ortamı', hOs: 'Sistem', hTs: 'TeamSpeak', hCpu: 'İşlemci', hRam: 'Bellek',
-    hDisk: 'Disk', hThis: 'Panda', hMachine: 'Tüm sunucu', hFree: 'boş', hLib: 'Kütüphane',
+    hDisk: 'Disk', hThis: 'Panda', hMachine: 'Tüm sunucu', hPlan: 'Planın', hHost: 'Ana makine', hFree: 'boş', hLib: 'Kütüphane',
     hUsed: (a, b) => `${a} / ${b} dolu`, hLibUsed: a => `diskte ${a}`, hLibOff: 'Kaydetme kapalı', hLimit: 'Sınır', hNoLimit: 'yok', missingTool: 'bulunamadı',
     updates: 'Güncellemeler', updCheck: 'Denetle', updChecked: x => `Son denetim: ${x}`, updNotes: 'Neler yeni',
     updUnreachable: 'GitHub\'a ulaşılamadı; sonra tekrar dene.', updRelease: 'Sürüm sayfası',
@@ -214,7 +214,7 @@ const I18N = {
     ytCurrent: x => `Zaten en son sürüm (${x || '?'}).`, ytPending: 'Sunucu hâlâ güncelliyor; bir dakika sonra Denetle\'ye bas.',
     'err.ytdlp-update-failed': 'yt-dlp güncellenemedi; kayıtlara bak.',
     'err.cannot-update': 'Bu kurulum kendini güncelleyemiyor.',
-    cores: n => `${n} çekirdek`, uptime: (d, h, m) => d ? `${d} gün ${h} sa` : h ? `${h} sa ${m} dk` : `${m} dk`,
+    cores: (n, s = n) => `${s} çekirdek`, uptime: (d, h, m) => d ? `${d} gün ${h} sa` : h ? `${h} sa ${m} dk` : `${m} dk`, confirmUnsaved: 'Kaydedilmemiş değişikliklerin var. Kaydetmeden ayarları kapatmak istiyor musun?',
     stats: 'İstatistikler', statsRange: 'Aralık', last7: 'Son 7 gün', last30: 'Son 30 gün', last365: 'Son 1 yıl', allTime: 'Tüm zamanlar',
     thisBot: 'Bu bot', allBots: 'Tüm botlar', statsEmpty: 'Bu aralıkta bir şey çalınmadı.', sPlays: 'çalma', sListened: 'dinlendi',
     sSongs: 'farklı şarkı', sPeople: 'kişi', topSongs: 'En çok çalınanlar', topPeople: 'En çok isteyenler', activity: 'Hareketlilik', byHour: 'Saatlere göre',
@@ -305,7 +305,7 @@ const I18N = {
     system: 'Système', health: 'État', logs: 'Journaux', logLevel: 'Niveau', lvlAll: 'Tout', lvlWarn: 'Avertissements et erreurs', lvlError: 'Erreurs seulement',
     logSearch: 'Rechercher dans le journal', logFollow: 'Suivre', download: 'Télécharger', logNote: 'Les 2000 dernières lignes depuis le démarrage de Panda.', logEmpty: 'Aucune ligne ne correspond.',
     hPanda: 'Panda', hVersion: 'Version', hUptime: 'En marche depuis', hRuntime: 'Environnement', hOs: 'Système', hTs: 'TeamSpeak', hCpu: 'Processeur', hRam: 'Mémoire',
-    hDisk: 'Disque', hThis: 'Panda', hMachine: 'Tout le serveur', hFree: 'libre', hLib: 'Bibliothèque',
+    hDisk: 'Disque', hThis: 'Panda', hMachine: 'Tout le serveur', hPlan: 'Votre offre', hHost: 'Hôte', hFree: 'libre', hLib: 'Bibliothèque',
     hUsed: (a, b) => `${a} sur ${b} utilisés`, hLibUsed: a => `${a} sur le disque`, hLibOff: 'Enregistrement désactivé', hLimit: 'Limite', hNoLimit: 'aucune', missingTool: 'introuvable',
     updates: 'Mises à jour', updCheck: 'Vérifier', updChecked: x => `Dernière vérification : ${x}`, updNotes: 'Nouveautés',
     updUnreachable: 'Impossible de joindre GitHub ; réessayez plus tard.', updRelease: 'Page de la version',
@@ -323,7 +323,7 @@ const I18N = {
     ytCurrent: x => `Déjà la dernière version (${x || '?'}).`, ytPending: 'Le serveur est encore en train de le mettre à jour ; appuyez sur Vérifier dans une minute.',
     'err.ytdlp-update-failed': 'Impossible de mettre à jour yt-dlp ; consultez les journaux.',
     'err.cannot-update': 'Cette installation ne peut pas se mettre à jour elle-même.',
-    cores: n => n <= 1 ? `${n} cœur` : `${n} cœurs`, uptime: (d, h, m) => d ? `${d} j ${h} h` : h ? `${h} h ${m} min` : `${m} min`,
+    cores: (n, s = n) => n <= 1 ? `${s} cœur` : `${s} cœurs`, uptime: (d, h, m) => d ? `${d} j ${h} h` : h ? `${h} h ${m} min` : `${m} min`, confirmUnsaved: 'Vous avez des modifications non enregistrées. Fermer sans enregistrer ?',
     stats: 'Statistiques', statsRange: 'Période', last7: '7 derniers jours', last30: '30 derniers jours', last365: 'Dernière année', allTime: 'Depuis le début',
     thisBot: 'Ce bot', allBots: 'Tous les bots', statsEmpty: 'Rien n\'a été joué sur cette période.', sPlays: 'écoutes', sListened: 'd\'écoute',
     sSongs: 'morceaux différents', sPeople: 'personnes', topSongs: 'Les plus joués', topPeople: 'Ceux qui en demandent le plus', activity: 'Activité', byHour: 'Par heure de la journée',
@@ -414,7 +414,7 @@ const I18N = {
     system: 'System', health: 'Status', logs: 'Protokoll', logLevel: 'Stufe', lvlAll: 'Alle', lvlWarn: 'Warnungen und Fehler', lvlError: 'Nur Fehler',
     logSearch: 'Im Protokoll suchen', logFollow: 'Mitlaufen', download: 'Herunterladen', logNote: 'Die letzten 2000 Zeilen seit dem Start von Panda.', logEmpty: 'Keine passenden Zeilen.',
     hPanda: 'Panda', hVersion: 'Version', hUptime: 'Läuft seit', hRuntime: 'Laufzeitumgebung', hOs: 'System', hTs: 'TeamSpeak', hCpu: 'CPU', hRam: 'Arbeitsspeicher',
-    hDisk: 'Festplatte', hThis: 'Panda', hMachine: 'Ganzer Server', hFree: 'frei', hLib: 'Bibliothek',
+    hDisk: 'Festplatte', hThis: 'Panda', hMachine: 'Ganzer Server', hPlan: 'Dein Tarif', hHost: 'Host', hFree: 'frei', hLib: 'Bibliothek',
     hUsed: (a, b) => `${a} von ${b} belegt`, hLibUsed: a => `${a} auf der Festplatte`, hLibOff: 'Speichern ist aus', hLimit: 'Limit', hNoLimit: 'keins', missingTool: 'nicht gefunden',
     updates: 'Updates', updCheck: 'Prüfen', updChecked: x => `Zuletzt geprüft: ${x}`, updNotes: 'Was ist neu',
     updUnreachable: 'GitHub war nicht erreichbar; versuch es später nochmal.', updRelease: 'Release-Seite',
@@ -432,7 +432,7 @@ const I18N = {
     ytCurrent: x => `Schon die neueste Version (${x || '?'}).`, ytPending: 'Der Server aktualisiert es noch; drück in einer Minute auf Prüfen.',
     'err.ytdlp-update-failed': 'yt-dlp konnte nicht aktualisiert werden; schau ins Protokoll.',
     'err.cannot-update': 'Diese Installation kann sich nicht selbst aktualisieren.',
-    cores: n => n === 1 ? '1 Kern' : `${n} Kerne`, uptime: (d, h, m) => d ? `${d} T. ${h} Std.` : h ? `${h} Std. ${m} Min.` : `${m} Min.`,
+    cores: (n, s = n) => n === 1 ? '1 Kern' : `${s} Kerne`, uptime: (d, h, m) => d ? `${d} T. ${h} Std.` : h ? `${h} Std. ${m} Min.` : `${m} Min.`, confirmUnsaved: 'Du hast ungespeicherte Änderungen. Einstellungen ohne Speichern schließen?',
     stats: 'Statistiken', statsRange: 'Zeitraum', last7: 'Letzte 7 Tage', last30: 'Letzte 30 Tage', last365: 'Letztes Jahr', allTime: 'Gesamte Zeit',
     thisBot: 'Dieser Bot', allBots: 'Alle Bots', statsEmpty: 'In diesem Zeitraum wurde nichts gespielt.', sPlays: 'Wiedergaben', sListened: 'gehört',
     sSongs: 'verschiedene Songs', sPeople: 'Personen', topSongs: 'Meistgespielt', topPeople: 'Wer am meisten gewünscht hat', activity: 'Aktivität', byHour: 'Nach Tageszeit',
@@ -523,7 +523,7 @@ const I18N = {
     system: 'Sistema', health: 'Status', logs: 'Logs', logLevel: 'Nível', lvlAll: 'Todos', lvlWarn: 'Avisos e erros', lvlError: 'Somente erros',
     logSearch: 'Pesquisar nos logs', logFollow: 'Acompanhar', download: 'Baixar', logNote: 'As últimas 2000 linhas desde que o Panda iniciou.', logEmpty: 'Nenhuma linha de log corresponde.',
     hPanda: 'Panda', hVersion: 'Versão', hUptime: 'Ativo há', hRuntime: 'Runtime', hOs: 'Sistema', hTs: 'TeamSpeak', hCpu: 'CPU', hRam: 'Memória',
-    hDisk: 'Disco', hThis: 'Panda', hMachine: 'Servidor inteiro', hFree: 'livre', hLib: 'Biblioteca',
+    hDisk: 'Disco', hThis: 'Panda', hMachine: 'Servidor inteiro', hPlan: 'Seu plano', hHost: 'Host', hFree: 'livre', hLib: 'Biblioteca',
     hUsed: (a, b) => `${a} de ${b} usados`, hLibUsed: a => `${a} em disco`, hLibOff: 'Salvamento desativado', hLimit: 'Limite', hNoLimit: 'nenhum', missingTool: 'não encontrado',
     updates: 'Atualizações', updCheck: 'Verificar', updChecked: x => `Última verificação: ${x}`, updNotes: 'Novidades',
     updUnreachable: 'Não foi possível acessar o GitHub; tente mais tarde.', updRelease: 'Página da versão',
@@ -541,7 +541,7 @@ const I18N = {
     ytCurrent: x => `Já está na versão mais recente (${x || '?'}).`, ytPending: 'O servidor ainda está atualizando; clique em Verificar em um minuto.',
     'err.ytdlp-update-failed': 'Não foi possível atualizar o yt-dlp; verifique os logs.',
     'err.cannot-update': 'Esta instalação não pode se atualizar sozinha.',
-    cores: n => n === 1 ? '1 núcleo' : `${n} núcleos`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`,
+    cores: (n, s = n) => n === 1 ? '1 núcleo' : `${s} núcleos`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`, confirmUnsaved: 'Você tem alterações não salvas. Fechar as configurações sem salvar?',
     stats: 'Estatísticas', statsRange: 'Período', last7: 'Últimos 7 dias', last30: 'Últimos 30 dias', last365: 'Último ano', allTime: 'Todo o período',
     thisBot: 'Este bot', allBots: 'Todos os bots', statsEmpty: 'Nada foi tocado neste período.', sPlays: 'reproduções', sListened: 'ouvidos',
     sSongs: 'músicas diferentes', sPeople: 'pessoas', topSongs: 'Mais tocadas', topPeople: 'Quem mais pediu', activity: 'Atividade', byHour: 'Por hora do dia',
@@ -1334,12 +1334,26 @@ $('set-nav').addEventListener('click', e => {
 });
 // Changed but not saved yet: said next to the title until it's saved or the settings are closed.
 // Inputs that don't save with the form (the command filter, the avatar upload, the schedule draft) don't count.
-const markDirty = on => { $('set-dirty').hidden = !on; };
+let settingsDirty = false, closingSettings = false;
+const markDirty = on => { settingsDirty = !!on; $('set-dirty').hidden = !settingsDirty; };
+async function tryCloseSettings() {
+  if (closingSettings) return;
+  if (!settingsDirty) { $('settings').close(); return; }
+  closingSettings = true;
+  try {
+    if (await confirmBox(t('confirmUnsaved'))) $('settings').close();
+  } finally { closingSettings = false; }
+}
 for (const ev of ['input', 'change']) $('set-form').addEventListener(ev, e => {
   if (!settings || e.target.closest('#cmd-filter, #avatar-file, .sch-add')) return;
   markDirty(true);
 });
 $('settings').addEventListener('close', () => markDirty(false));
+$('settings').addEventListener('cancel', e => {
+  if (!settingsDirty) return;
+  e.preventDefault();
+  tryCloseSettings();
+});
 
 /* ---------------- panel users (admins) ---------------- */
 async function loadUsers() {
@@ -1442,7 +1456,7 @@ $('settings').addEventListener('close', () => {
   perm = null; tsPeople = null;
 });
 $('settings').addEventListener('click', e => {
-  if (e.target === $('settings') || e.target.closest('[data-close]')) $('settings').close();   // backdrop / close button
+  if (e.target === $('settings') || e.target.closest('[data-close]')) tryCloseSettings();   // backdrop / close button
 });
 
 // The name's format only matters when the song goes into the name.
@@ -2534,8 +2548,26 @@ function renderHealth(h) {
   const gauge = (emoji, name, r, big, cap, ...foot) => el('section', { class: 'hcard gauge' }, title(emoji, name), r,
     el('div', { class: 'gauge-main' }, el('strong', { text: big }), el('span', { class: 'muted', text: cap })),
     el('div', { class: 'gauge-foot' }, ...foot));
-  const up = h.uptimeSeconds, m = h.machine, d = h.disk, L = h.library;
-  const ram = m.memoryUsedBytes != null && m.memoryTotalBytes ? m.memoryUsedBytes / m.memoryTotalBytes * 100 : null;
+  const up = h.uptimeSeconds, m = h.machine, c = h.container, d = h.disk, L = h.library;
+  const fmtCore = n => t('cores', n, n.toLocaleString(locale(), { maximumFractionDigits: 2 }));
+  // When running in a container with cgroup limits, show the plan's CPU/RAM as the gauge and keep the host on its own line.
+  const hasCpuPlan = c?.cpuCores != null;
+  const cpuRingPct = hasCpuPlan ? (c.cpuPercent ?? h.process.cpuPercent) : m.cpuPercent;
+  const cpuMain = fmtCore(hasCpuPlan ? c.cpuCores : m.cores);
+  const cpuCap = hasCpuPlan ? t('hPlan') : t('hMachine');
+  const cpuHostRow = hasCpuPlan
+    ? kv(t('hHost'), m.cpuPercent != null ? `${pct(m.cpuPercent)} · ${fmtCore(m.cores)}` : fmtCore(m.cores))
+    : null;
+
+  const hasMemPlan = c?.memoryLimitBytes != null;
+  const memTotal = hasMemPlan ? c.memoryLimitBytes : m.memoryTotalBytes;
+  const memUsed = hasMemPlan ? (c.memoryUsedBytes ?? h.process.memoryBytes) : m.memoryUsedBytes;
+  const ram = memUsed != null && memTotal ? memUsed / memTotal * 100 : null;
+  const ramCap = hasMemPlan ? t('hPlan') : t('hMachine');
+  const ramHostRow = hasMemPlan && m.memoryTotalBytes
+    ? kv(t('hHost'), m.memoryUsedBytes != null ? t('usage', fmtBytes(m.memoryUsedBytes), fmtBytes(m.memoryTotalBytes)) : fmtBytes(m.memoryTotalBytes))
+    : null;
+
   const disk = d ? (1 - d.freeBytes / d.totalBytes) * 100 : null;
   const lib = L.limitBytes > 0 ? L.usedBytes / L.limitBytes * 100 : null;
 
@@ -2548,12 +2580,12 @@ function renderHealth(h) {
 
   box.replaceChildren(
     el('div', { class: 'gauges' },
-      gauge('⚡', t('hCpu'), ring('cpu', m.cpuPercent, m.cpuPercent == null ? '—' : null), t('cores', m.cores), t('hMachine'),
-        kv(t('hThis'), pct(h.process.cpuPercent)), meter('cpu-panda', h.process.cpuPercent)),
+      gauge('⚡', t('hCpu'), ring('cpu', cpuRingPct, cpuRingPct == null ? '—' : null), cpuMain, cpuCap,
+        kv(t('hThis'), pct(h.process.cpuPercent)), meter('cpu-panda', h.process.cpuPercent), cpuHostRow),
       gauge('🧠', t('hRam'), ring('ram', ram, ram == null ? '—' : null),
-        m.memoryTotalBytes ? (ram != null ? t('usage', fmtBytes(m.memoryUsedBytes), fmtBytes(m.memoryTotalBytes)) : fmtBytes(m.memoryTotalBytes)) : '—',
-        t('hMachine'), kv(t('hThis'), fmtBytes(h.process.memoryBytes)),
-        m.memoryTotalBytes ? meter('ram-panda', h.process.memoryBytes / m.memoryTotalBytes * 100) : null),
+        memTotal ? (ram != null ? t('usage', fmtBytes(memUsed), fmtBytes(memTotal)) : fmtBytes(memTotal)) : '—',
+        ramCap, kv(t('hThis'), fmtBytes(h.process.memoryBytes)),
+        memTotal ? meter('ram-panda', h.process.memoryBytes / memTotal * 100) : null, ramHostRow),
       gauge('💾', t('hDisk'), ring('disk', disk, d ? null : '—'),
         d ? `${fmtBytes(d.freeBytes)} ${t('hFree')}` : '—',
         d ? t('hUsed', fmtBytes(d.totalBytes - d.freeBytes), fmtBytes(d.totalBytes)) : '',
