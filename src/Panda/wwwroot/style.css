@@ -688,9 +688,10 @@ dialog::backdrop { background: rgba(22,22,30,.45); backdrop-filter: blur(2px); }
 .settings .hit { outline: 2px solid color-mix(in srgb, var(--green) 60%, transparent); outline-offset: 4px; border-radius: 6px; background: color-mix(in srgb, var(--green) 7%, transparent); }
 .settings mark.hl { padding: 0 2px; border-radius: 4px; background: color-mix(in srgb, var(--green) 38%, transparent); color: inherit; }
 .find-where {
-  display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 3px 10px; border-radius: 999px;
-  background: var(--soft); color: var(--soft-text); font-size: 12.5px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 3px 10px; border: 0; border-radius: 999px;
+  background: var(--soft); color: var(--soft-text); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
 }
+.find-where:hover { background: color-mix(in srgb, var(--green) 26%, var(--surface)); }
 .find-none { padding: 8px 4px; text-align: left; color: var(--muted); font-weight: 600; }
 .settings .flash { animation: flash 2s ease-out; }
 @keyframes flash { from { background: color-mix(in srgb, var(--green) 30%, transparent); outline: 2px solid var(--green); outline-offset: 4px; } }
@@ -698,22 +699,65 @@ dialog::backdrop { background: rgba(22,22,30,.45); backdrop-filter: blur(2px); }
 /* texts in the settings and their dialogs start on the left, like everything else there */
 .settings .empty, .picker .empty { padding: 4px 2px; text-align: left; }
 
+/* closing the settings with unsaved changes: three ways out, stacked */
+.unsaved h2 { margin-bottom: 6px; font-size: 18px; font-weight: 800; }
+.unsaved p { margin-bottom: 18px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.unsaved-acts { display: grid; gap: 8px; }
+.unsaved-acts .btn { width: 100%; }
+.unsaved .btn.danger { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--danger) 45%, transparent); }
+.btn.quiet { box-shadow: none; }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+
+/* parts of the settings only a phone shows (its search row, Discard, Reconnect as a card) */
+.set-find-open, .set-find-close, .set-discard, .settings .set-phone-only { display: none; }
+
 /* ---------- narrow & phone overrides (kept at end so desktop rules never override them) ---------- */
 @media (max-width: 760px) {
   .settings { width: 100vw; height: 100dvh; max-width: 100vw; border-radius: 0; }
   .settings .sheet-head { padding: 8px 8px 8px 16px; }
+  /* the head: only the title, the bot's name under it, and X */
+  .set-title-row { display: grid; gap: 0; }
+  .set-bot { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .settings .set-dirty { display: none; }
   .set-wrap { flex-direction: column; }
-  .set-side { width: 100%; border-right: 0; border-bottom: 1px solid var(--border); }
+  .set-body { padding: 16px; }
+  /* at the bottom, in reach of a thumb: a magnifier and the sections as tabs to swipe */
+  .set-side {
+    order: 1; width: 100%; flex-direction: row; align-items: center; gap: 4px; min-height: 64px;
+    padding: 8px 12px max(8px, env(safe-area-inset-bottom)); border-right: 0; border-top: 1px solid var(--border);
+  }
   .set-nav, .set-side .set-nav {
-    width: 100%; flex: none; flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 4px; padding: 8px 12px;
+    flex: 1; min-width: 0; width: auto; flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 4px; padding: 2px 0;
     border-right: 0; border-bottom: 0; scrollbar-width: none;
   }
   .set-nav-label { display: none; }
-  .set-find { margin: 8px 12px 0; }
-  .set-nav-item { width: auto; flex: none; white-space: nowrap; min-height: 36px; border-radius: 999px; }
+  .set-nav-item { width: auto; flex: none; white-space: nowrap; min-height: 40px; padding: 0 14px; border-radius: 999px; }
+  .set-nav-item .ic { display: none; }
   .set-nav-item.danger { margin-top: 0; }
-  .set-body { padding: 16px; }
-  .set-actions { padding: 12px 16px; }
+  .set-find-open { display: inline-flex; flex: none; background: var(--surface-2); }
+  /* the magnifier opens the search in the same row, with X to close it */
+  .set-find { display: none; flex: 1; min-width: 0; margin: 0; }
+  .set-find input { min-height: 44px; border-radius: 999px; font-size: 16px; }
+  .set-find input::-webkit-search-cancel-button { display: none; }   /* X next to it clears and closes */
+  .find-open .set-find { display: block; }
+  .find-open .set-find-close { display: inline-flex; flex: none; }
+  .find-open .set-find-open, .find-open .set-nav { display: none; }
+  /* changed: Discard and Save take the row until it's saved or discarded */
+  .settings.dirty .set-side { display: none; }
+  .settings:not(.dirty) .set-actions { display: none; }
+  .set-actions { flex-wrap: nowrap; align-items: center; gap: 8px; min-height: 64px; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); }
+  .set-actions #set-reconnect { display: none; }
+  .set-actions .set-discard { display: inline-flex; min-height: 48px; }
+  .set-actions #set-save { flex: 1; min-height: 48px; }
+  .settings .set-phone-only { display: grid; }
+  .set-reconnect-phone { justify-self: start; }
+  /* toasts above the row at the bottom */
+  html:has(.settings[open]) .toasts { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  /* the question on closing: a sheet from the bottom */
+  .unsaved { width: 100vw; max-width: 100vw; margin: auto 0 0; padding: 8px 16px max(20px, env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; }
+  .unsaved[open] { animation: sheet-up .25s cubic-bezier(.2,.8,.2,1); }
+  .unsaved form::before { content: ""; display: block; width: 40px; height: 5px; margin: 0 auto 12px; border-radius: 99px; background: var(--border); }
+  .unsaved-acts .btn { min-height: 48px; }
 }
 @media (max-width: 520px) {
   .settings .group { padding: 16px; }
