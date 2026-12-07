@@ -133,7 +133,7 @@
     <nav class="tools">
       <button class="icon-btn js-lang" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu"><svg class="ic"><use href="#i-globe"/></svg><span class="js-lang-label">EN</span><svg class="ic chev" aria-hidden="true"><use href="#i-down"/></svg></button>
       <button class="icon-btn js-theme" type="button" data-i18n-aria="theme"><svg class="ic"><use href="#i-moon"/></svg></button>
-      <button id="open-system" class="icon-btn admin-only" type="button" data-i18n-aria="system"><svg class="ic"><use href="#i-pulse"/></svg></button>
+      <button id="open-system" class="icon-btn admin-only" type="button" data-i18n-aria="system" aria-haspopup="dialog" aria-expanded="false" aria-controls="sys-pop"><svg class="ic"><use href="#i-pulse"/></svg></button>
       <button id="open-settings" class="icon-btn" type="button" data-i18n-aria="settings"><svg class="ic"><use href="#i-gear"/></svg></button>
       <button id="logout" class="icon-btn" type="button" data-i18n-aria="logout"><svg class="ic"><use href="#i-logout"/></svg></button>
     </nav>
@@ -814,6 +814,23 @@
   <h3 id="lang-menu-title" class="menu-head" data-i18n="panelLang">Panel language</h3>
   <ul id="lang-list" role="none"></ul>
   <p id="lang-hint" class="menu-hint"></p>
+</div>
+
+<!-- System at a glance, from the pulse in the top bar (admins); "Details and logs" opens the panel on the right -->
+<div id="sys-pop" class="menu pop sys-pop" role="dialog" aria-labelledby="sys-pop-title" popover="manual" hidden>
+  <div id="sys-pop-body" aria-busy="true">
+    <div class="sp-head"><span class="sp-icon sk"></span><div><strong id="sys-pop-title" data-i18n="system">System</strong><span class="sk sk-line"></span></div></div>
+    <div class="sp-box">
+      <div class="sp-res"><span class="sk sk-line short"></span><span class="sk sk-bar"></span><span class="sk sk-line"></span></div>
+      <div class="sp-res"><span class="sk sk-line short"></span><span class="sk sk-bar"></span><span class="sk sk-line"></span></div>
+    </div>
+    <div class="sp-box rows">
+      <div class="sp-row"><span class="sk sk-line short"></span></div>
+      <div class="sp-row"><span class="sk sk-line short"></span></div>
+      <div class="sp-row"><span class="sk sk-line short"></span></div>
+    </div>
+  </div>
+  <button id="sys-details" class="menu-item sys-details" type="button"><svg class="ic"><use href="#i-list"/></svg><span data-i18n="sysDetails">Details and logs</span><svg class="ic sm chev-r" aria-hidden="true"><use href="#i-down"/></svg></button>
 </div>
 
 <div id="toasts" class="toasts" aria-live="polite" popover="manual"></div>
