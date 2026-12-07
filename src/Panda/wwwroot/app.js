@@ -4,7 +4,7 @@
 /* ---------------- i18n ---------------- */
 const I18N = {
   en: {
-    loginHint: 'Your cozy TeamSpeak DJ', password: 'Password', login: 'Log in', language: 'Language: English (switch to Türkçe)',
+    loginHint: 'Your cozy TeamSpeak DJ', password: 'Password', login: 'Log in', langName: 'English', panelLang: 'Panel language', panelLangHint: (s, c) => `Only for this panel. Chat language per bot: ${s} › ${c}.`,
     theme: 'Toggle dark mode', settings: 'Settings', logout: 'Log out', offline: 'Lost connection to Panda — reconnecting…',
     nowPlaying: 'Now playing', live: 'LIVE', napping: 'Panda is napping 💤 — add a song!', seek: 'Seek',
     shuffle: 'Shuffle queue', stop: 'Stop', play: 'Play', pause: 'Pause', skip: 'Skip', mute: 'Mute', unmute: 'Unmute', volume: 'Volume',
@@ -115,7 +115,7 @@ const I18N = {
     pcMissing: x => `Missing: give the bot's server group ${x}.`, pcTalk: (h, n) => `Talk power ${h}, the channel needs ${n}.`, confirmKeyRevoke: x => `Revoke the key "${x}"? Programs using it stop working.`, keyUsed: x => `Last used ${x}`
   },
   tr: {
-    loginHint: 'Sevimli TeamSpeak DJ\'in', password: 'Şifre', login: 'Giriş yap', language: 'Dil: Türkçe (Français\'ye geç)',
+    loginHint: 'Sevimli TeamSpeak DJ\'in', password: 'Şifre', login: 'Giriş yap', langName: 'Türkçe', panelLang: 'Panel dili', panelLangHint: (s, c) => `Yalnızca bu panel için. Sohbet dili her bot için: ${s} › ${c}.`,
     theme: 'Karanlık modu aç/kapat', settings: 'Ayarlar', logout: 'Çıkış yap', offline: 'Panda ile bağlantı koptu — yeniden bağlanılıyor…',
     nowPlaying: 'Şimdi çalıyor', live: 'CANLI', napping: 'Panda uyukluyor 💤 — bir şarkı ekle!', seek: 'Sar',
     shuffle: 'Sırayı karıştır', stop: 'Durdur', play: 'Oynat', pause: 'Duraklat', skip: 'Geç', mute: 'Sessize al', unmute: 'Sesi aç', volume: 'Ses',
@@ -226,7 +226,7 @@ const I18N = {
     pcMissing: x => `Eksik: botun sunucu grubuna ${x} iznini verin.`, pcTalk: (h, n) => `Konuşma gücü ${h}, kanal ${n} istiyor.`, confirmKeyRevoke: x => `"${x}" anahtarı iptal edilsin mi? Onu kullanan programlar çalışmayı bırakır.`, keyUsed: x => `Son kullanım: ${x}`
   },
   fr: {
-    loginHint: 'Votre DJ TeamSpeak douillet', password: 'Mot de passe', login: 'Se connecter', language: 'Langue : français (passer à Deutsch)',
+    loginHint: 'Votre DJ TeamSpeak douillet', password: 'Mot de passe', login: 'Se connecter', langName: 'Français', panelLang: 'Langue du panneau', panelLangHint: (s, c) => `Seulement pour ce panneau. Langue du chat par bot : ${s} › ${c}.`,
     theme: 'Activer/désactiver le mode sombre', settings: 'Paramètres', logout: 'Se déconnecter', offline: 'Connexion à Panda perdue — reconnexion…',
     nowPlaying: 'En cours de lecture', live: 'EN DIRECT', napping: 'Panda fait la sieste 💤 — ajoutez un morceau !', seek: 'Position',
     shuffle: 'Mélanger la file', stop: 'Arrêter', play: 'Lecture', pause: 'Pause', skip: 'Passer', mute: 'Couper le son', unmute: 'Rétablir le son', volume: 'Volume',
@@ -337,7 +337,7 @@ const I18N = {
     pcMissing: x => `Manquant : donnez ${x} au groupe de serveur du bot.`, pcTalk: (h, n) => `Puissance de parole ${h}, le canal demande ${n}.`, confirmKeyRevoke: x => `Révoquer la clé « ${x} » ? Les programmes qui l'utilisent cesseront de fonctionner.`, keyUsed: x => `Dernière utilisation : ${x}`
   },
   de: {
-    loginHint: 'Dein gemütlicher TeamSpeak-DJ', password: 'Passwort', login: 'Anmelden', language: 'Sprache: Deutsch (zu Português (BR) wechseln)',
+    loginHint: 'Dein gemütlicher TeamSpeak-DJ', password: 'Passwort', login: 'Anmelden', langName: 'Deutsch', panelLang: 'Sprache des Panels', panelLangHint: (s, c) => `Nur für dieses Panel. Chat-Sprache pro Bot: ${s} › ${c}.`,
     theme: 'Dunkelmodus an/aus', settings: 'Einstellungen', logout: 'Abmelden', offline: 'Verbindung zu Panda verloren — verbinde neu…',
     nowPlaying: 'Läuft gerade', live: 'LIVE', napping: 'Panda macht ein Nickerchen 💤 — füg einen Song hinzu!', seek: 'Position',
     shuffle: 'Warteschlange mischen', stop: 'Stopp', play: 'Abspielen', pause: 'Pause', skip: 'Überspringen', mute: 'Stummschalten', unmute: 'Ton an', volume: 'Lautstärke',
@@ -448,7 +448,7 @@ const I18N = {
     pcMissing: x => `Fehlt: gib der Servergruppe des Bots ${x}.`, pcTalk: (h, n) => `Talk Power ${h}, der Channel braucht ${n}.`, confirmKeyRevoke: x => `Den Schlüssel „${x}“ widerrufen? Programme, die ihn benutzen, funktionieren dann nicht mehr.`, keyUsed: x => `Zuletzt benutzt: ${x}`
   },
   pt: {
-    loginHint: 'Seu DJ aconchegante do TeamSpeak', password: 'Senha', login: 'Entrar', language: 'Idioma: Português (BR) (mudar para English)',
+    loginHint: 'Seu DJ aconchegante do TeamSpeak', password: 'Senha', login: 'Entrar', langName: 'Português (BR)', panelLang: 'Idioma do painel', panelLangHint: (s, c) => `Só para este painel. Idioma do chat por bot: ${s} › ${c}.`,
     theme: 'Alternar modo escuro', settings: 'Configurações', logout: 'Sair', offline: 'Conexão com o Panda perdida — reconectando…',
     nowPlaying: 'Tocando agora', live: 'AO VIVO', napping: 'O Panda está tirando um cochilo 💤 — adicione uma música!', seek: 'Avançar/voltar',
     shuffle: 'Embaralhar fila', stop: 'Parar', play: 'Tocar', pause: 'Pausar', skip: 'Pular', mute: 'Silenciar', unmute: 'Ativar som', volume: 'Volume',
@@ -712,6 +712,8 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
   document.querySelectorAll('[data-i18n-aria]').forEach(e => setLabel(e, t(e.dataset.i18nAria)));
   document.querySelectorAll('.js-lang-label').forEach(e => { e.textContent = lang === 'pt' ? 'PT-BR' : lang.toUpperCase(); });
+  document.querySelectorAll('.js-lang').forEach(b => setLabel(b, `${t('panelLang')}: ${t('langName')}`));
+  renderLangMenu();
   if (me.name) applyRole();
   lastQueueSig = lastHistorySig = '';
   if (S) { render(); if (libBox.open) loadLib(); if (statsBox.open) loadStats(); }
@@ -723,8 +725,95 @@ function applyLang() {
 document.querySelectorAll('.js-theme').forEach(b => b.addEventListener('click', () => {
   store.set('panda.theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); applyTheme();
 }));
+/* Menus that drop from a button: placed under it (by the button's start or end), or a sheet from the bottom on a phone.
+   They sit in the top layer (popover), so the sticky, blurred top bar doesn't cut them off. Arrow keys move between
+   the items; Esc, Tab or a click elsewhere closes them. */
+const phoneMq = matchMedia('(max-width: 760px)');
+const canPop = typeof HTMLElement.prototype.showPopover === 'function';
+let openMenu = null;   // { menu, anchor }
+function openPop(menu, anchor, align = 'end') {
+  if (openMenu) closePop();
+  openMenu = { menu, anchor, align };
+  menu.hidden = false;
+  if (canPop) menu.showPopover();
+  anchor.setAttribute('aria-expanded', 'true');
+  placePop();
+  (menu.querySelector('.menu-item[aria-checked="true"]') || menu.querySelector('.menu-item'))?.focus({ preventScroll: true });
+}
+function placePop() {
+  if (!openMenu) return;
+  const { menu, anchor, align } = openMenu;
+  if (phoneMq.matches) { menu.style.left = menu.style.top = menu.style.maxHeight = menu.style.overflowY = ''; return; }
+  const r = anchor.getBoundingClientRect(), w = menu.offsetWidth;
+  menu.style.left = Math.max(8, Math.min(align === 'start' ? r.left : r.right - w, innerWidth - w - 8)) + 'px';
+  const top = r.bottom + 8;
+  menu.style.top = top + 'px';
+  // A low window: the menu gets shorter and scrolls instead of running off the bottom.
+  menu.style.maxHeight = Math.max(160, innerHeight - top - 8) + 'px';
+  menu.style.overflowY = 'auto';
+}
+function closePop(focusBack = false) {
+  if (!openMenu) return;
+  const { menu, anchor } = openMenu;
+  openMenu = null;
+  if (canPop && menu.matches(':popover-open')) menu.hidePopover();
+  menu.hidden = true;
+  anchor.setAttribute('aria-expanded', 'false');
+  if (focusBack) anchor.focus();
+}
+const togglePop = (menu, anchor, align) => openMenu?.menu === menu && openMenu.anchor === anchor ? closePop() : openPop(menu, anchor, align);
+addEventListener('resize', placePop);
+phoneMq.addEventListener?.('change', placePop);
+// A click outside the menu closes it. A button inside may redraw the menu, so a target that is gone counts as inside.
+// On a phone the page under the sheet is dimmed: that tap only closes the sheet. The popover's backdrop lets clicks
+// through, so without stopping it here the tap would also press what lies under the dim (Log out, Skip …).
+const outsidePop = e => openMenu && e.target.isConnected && !openMenu.menu.contains(e.target) && !openMenu.anchor.contains(e.target);
+document.addEventListener('pointerdown', e => { if (phoneMq.matches && outsidePop(e)) e.preventDefault(); }, true);
+document.addEventListener('click', e => {
+  if (!outsidePop(e) || e.detail === 0) return;   // detail 0: Enter or Space on a button, not a click outside
+  if (phoneMq.matches) { e.preventDefault(); e.stopPropagation(); }
+  closePop();
+}, true);
+document.addEventListener('keydown', e => {
+  if (!openMenu) return;
+  if (e.key === 'Escape') { e.preventDefault(); closePop(true); return; }
+  // Tab leaves the menu: back to its button, so the next Tab goes on from there (the menu itself sits at the end of the page).
+  if (e.key === 'Tab') { e.preventDefault(); closePop(true); return; }
+  if (!openMenu.menu.contains(document.activeElement)) return;
+  const items = [...openMenu.menu.querySelectorAll('.menu-item')].filter(x => !x.hidden && !x.disabled && x.offsetParent !== null);
+  const i = items.indexOf(document.activeElement);
+  // A letter jumps to the next entry that starts with it ("p" twice: Português, then Panda 2 …).
+  if (e.key.length === 1 && e.key.trim() && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const k = e.key.toLocaleLowerCase();
+    const hit = [...items.slice(i + 1), ...items.slice(0, i + 1)].find(x => x.textContent.trim().toLocaleLowerCase().startsWith(k));
+    if (hit) { e.preventDefault(); hit.focus(); }
+    return;
+  }
+  const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key];
+  if (to === undefined || !items.length) return;
+  e.preventDefault();
+  items[(to + items.length) % items.length].focus();
+});
+
+/* The panel's language: every language in its own spelling, sorted by that, the current one ticked. */
+function renderLangMenu() {
+  const names = LANGS.map(l => [l, I18N[l].langName || l]).sort((a, b) => a[1].localeCompare(b[1]));
+  $('lang-list').replaceChildren(...names.map(([l, name]) => {
+    const b = el('button', { class: 'menu-item', type: 'button', role: 'menuitemradio', 'aria-checked': String(l === lang), lang: l === 'pt' ? 'pt-BR' : l },
+      el('span', { class: 'nm', text: name }), icon('check', 'ic sm tick'));
+    b.addEventListener('click', () => {
+      closePop(true);
+      if (l === lang) return;
+      lang = l; store.set('panda.lang', lang); applyLang();
+    });
+    return el('li', { role: 'none' }, b);
+  }));
+  $('lang-hint').textContent = t('panelLangHint', t('settings'), t('sChatQueue'));
+}
 document.querySelectorAll('.js-lang').forEach(b => b.addEventListener('click', () => {
-  lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]; store.set('panda.lang', lang); applyLang();
+  // The hint points to a page only admins can open; on the login page nobody is signed in yet.
+  $('lang-hint').hidden = !($('login').hidden && isAdmin());
+  togglePop($('lang-menu'), b);
 }));
 
 /* ---------------- login / logout ---------------- */
