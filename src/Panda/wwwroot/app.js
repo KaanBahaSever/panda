@@ -754,16 +754,22 @@ function closePop(focusBack = false) {
 const togglePop = (menu, anchor, align) => openMenu?.menu === menu && openMenu.anchor === anchor ? closePop() : openPop(menu, anchor, align);
 addEventListener('resize', placePop);
 phoneMq.addEventListener?.('change', placePop);
-// A click outside the menu (on a phone: on the dimmed page above the sheet) closes it.
+// A click outside the menu closes it. A button inside may redraw the menu, so a target that is gone counts as inside.
+// On a phone the page under the sheet is dimmed: that tap only closes the sheet. The popover's backdrop lets clicks
+// through, so without stopping it here the tap would also press what lies under the dim (Log out, Skip …).
+const outsidePop = e => openMenu && e.target.isConnected && !openMenu.menu.contains(e.target) && !openMenu.anchor.contains(e.target);
+document.addEventListener('pointerdown', e => { if (phoneMq.matches && outsidePop(e)) e.preventDefault(); }, true);
 document.addEventListener('click', e => {
-  if (!openMenu || openMenu.anchor.contains(e.target)) return;
-  const r = openMenu.menu.getBoundingClientRect();
-  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePop();
-});
+  if (!outsidePop(e) || e.detail === 0) return;   // detail 0: Enter or Space on a button, not a click outside
+  if (phoneMq.matches) { e.preventDefault(); e.stopPropagation(); }
+  closePop();
+}, true);
 document.addEventListener('keydown', e => {
   if (!openMenu) return;
   if (e.key === 'Escape') { e.preventDefault(); closePop(true); return; }
-  if (e.key === 'Tab') { closePop(); return; }
+  // Tab leaves the menu: back to its button, so the next Tab goes on from there (the menu itself sits at the end of the page).
+  if (e.key === 'Tab') { e.preventDefault(); closePop(true); return; }
+  if (!openMenu.menu.contains(document.activeElement)) return;
   const items = [...openMenu.menu.querySelectorAll('.menu-item')].filter(x => !x.hidden && !x.disabled && x.offsetParent !== null);
   const i = items.indexOf(document.activeElement);
   // A letter jumps to the next entry that starts with it ("p" twice: Português, then Panda 2 …).
@@ -794,7 +800,11 @@ function renderLangMenu() {
   }));
   $('lang-hint').textContent = t('panelLangHint', t('settings'), t('sChatQueue'));
 }
-document.querySelectorAll('.js-lang').forEach(b => b.addEventListener('click', () => togglePop($('lang-menu'), b)));
+document.querySelectorAll('.js-lang').forEach(b => b.addEventListener('click', () => {
+  // The hint points to a page only admins can open; on the login page nobody is signed in yet.
+  $('lang-hint').hidden = !($('login').hidden && isAdmin());
+  togglePop($('lang-menu'), b);
+}));
 
 /* ---------------- login / logout ---------------- */
 function showLogin() {
