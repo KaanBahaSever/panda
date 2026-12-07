@@ -837,6 +837,7 @@ dialog::backdrop { background: rgba(22,22,30,.45); backdrop-filter: blur(2px); }
   .menu.pop .menu-hint { font-size: 13px; padding: 12px 12px 0; }
   /* the system's details fill the screen */
   #system { inset: 0; width: 100vw; border-radius: 0; box-shadow: none; }
+  #system .sheet-head { gap: 4px; padding: 10px 8px 10px 16px; }   /* title, two tabs and X in 320px, in every language */
 }
 
 /* On a touch screen everything to tap in the settings is at least 44px (Apple 44, Material 48). */
