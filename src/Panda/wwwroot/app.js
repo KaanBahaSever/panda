@@ -2609,6 +2609,7 @@ async function loadPop() {
   popTimer = setTimeout(loadPop, 3000);
 }
 let lastPop = null;
+const popRunning = new Set();   // keys of popover buttons whose action hasn't finished
 function renderPop(h = lastPop) {
   if (!h) return;
   lastPop = h;
@@ -2629,7 +2630,7 @@ function renderPop(h = lastPop) {
   const [kind, iconName, title, sub] = tsDown ? ['bad', 'alert', t('sysTsDown'), t('sysTsDownSub', bot.nickname)]
     : newer ? ['warn', 'download', t('sysUpd'), t('sysUpdSub', u.latest, u.current)]
     : busyHost ? ['warn', 'pulse', t(inContainer ? 'sysBusy' : 'sysBusyOwn'), t('sysBusySub', whole(m.cpuPercent))]
-    : ['ok', 'check', t('sysOk'), t('sysOkSub', h.version)];
+    : ['ok', 'check', t('sysOk'), u && !u.error ? t('sysOkSub', h.version) : 'Panda v' + h.version];   // "up to date" only once the check worked
   const bar = (k, val, max, sub2) => el('div', { class: 'sp-res' },
     el('div', { class: 'sp-line' }, el('span', { class: 'k', text: k }), el('span', { class: 'v', text: val })),
     el('div', { class: 'meter' }, el('span', { style: { width: `${Math.min(100, Math.max(1.5, max))}%` } })),
@@ -2637,7 +2638,9 @@ function renderPop(h = lastPop) {
   const row = (k, v, cls) => el('div', { class: 'sp-row' }, el('span', { class: 'k', text: k }), el('span', { class: 'v' + (cls ? ' ' + cls : ''), text: v }));
   const btn = (key, cls, iconN, label, fn) => {
     const b = el('button', { class: 'btn ' + cls, type: 'button', 'data-f': key }, iconN && icon(iconN), el('span', { text: label }));
-    b.addEventListener('click', () => busy(b, fn)); return b;
+    // The popover redraws every 3 s: a button whose action still runs stays disabled in the new drawing too.
+    if (popRunning.has(key)) b.disabled = true;
+    b.addEventListener('click', () => { popRunning.add(key); busy(b, fn).finally(() => popRunning.delete(key)); }); return b;
   };
 
   const acts = [];
