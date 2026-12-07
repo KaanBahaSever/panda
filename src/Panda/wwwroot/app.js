@@ -115,7 +115,7 @@ const I18N = {
     pcMissing: x => `Missing: give the bot's server group ${x}.`, pcTalk: (h, n) => `Talk power ${h}, the channel needs ${n}.`, confirmKeyRevoke: x => `Revoke the key "${x}"? Programs using it stop working.`, keyUsed: x => `Last used ${x}`
   },
   tr: {
-    loginHint: 'Sevimli TeamSpeak DJ\'in', password: 'Şifre', login: 'Giriş yap', langName: 'Türkçe', panelLang: 'Panel dili', panelLangHint: (s, c) => `Yalnızca bu panel için. Sohbet dili her bot için: ${s} › ${c}.`,
+    loginHint: 'Sevimli TeamSpeak DJ\'in', password: 'Şifre', login: 'Giriş yap', langName: 'Türkçe', panelLang: 'Panel dili', panelLangHint: (s, c) => `Yalnızca bu panel için. Her botun sohbet dili: ${s} › ${c}.`,
     theme: 'Karanlık modu aç/kapat', settings: 'Ayarlar', logout: 'Çıkış yap', offline: 'Panda ile bağlantı koptu — yeniden bağlanılıyor…',
     nowPlaying: 'Şimdi çalıyor', live: 'CANLI', napping: 'Panda uyukluyor 💤 — bir şarkı ekle!', seek: 'Sar',
     shuffle: 'Sırayı karıştır', stop: 'Durdur', play: 'Oynat', pause: 'Duraklat', skip: 'Geç', mute: 'Sessize al', unmute: 'Sesi aç', volume: 'Ses',
@@ -1677,9 +1677,12 @@ function fillForm(s) {
   f.ytNoRepeat.value = yt.autoplayNoRepeat ?? 30; f.ytSameArtist.checked = yt.autoplaySameArtist !== false;
   renderSbCats(yt.sponsorBlockCategories || []);
   srcWarn();
+  renderCookieStatus(s.hasCookies);
+}
+function renderCookieStatus(on) {
   const c = $('cookie-status');
-  c.textContent = t(s.hasCookies ? 'cookiesOn' : 'cookiesOff'); c.classList.toggle('on', s.hasCookies);
-  $('cookie-remove').hidden = !s.hasCookies;
+  c.textContent = t(on ? 'cookiesOn' : 'cookiesOff'); c.classList.toggle('on', !!on);
+  $('cookie-remove').hidden = !on;
 }
 for (const k of ['serverPassword', 'channelPassword']) {
   F()[k].addEventListener('input', () => { pwTouched[k] = true; });
@@ -2172,7 +2175,7 @@ $('cookie-save').addEventListener('click', e => {
   if (!text.trim()) return toast(t('cookiesEmpty'), 'err');
   busy(e.currentTarget, async () => {
     const r = await act(() => api('POST', '/api/cookies', text), t('cookiesSaved'));
-    if (r) { $('cookie-text').value = ''; fillSettings({ ...settings, hasCookies: r.hasCookies }); }
+    if (r) { $('cookie-text').value = ''; if (settings) settings.hasCookies = !!r.hasCookies; renderCookieStatus(r.hasCookies); }
   });
 });
 $('cookie-remove').addEventListener('click', async e => {
@@ -2180,7 +2183,7 @@ $('cookie-remove').addEventListener('click', async e => {
   if (!(await confirmBox(t('confirmCookies')))) return;
   busy(btn, async () => {
     const r = await act(() => api('POST', '/api/cookies', ''), t('cookiesRemoved'));
-    if (r) fillSettings({ ...settings, hasCookies: r.hasCookies });
+    if (r) { if (settings) settings.hasCookies = !!r.hasCookies; renderCookieStatus(r.hasCookies); }
   });
 });
 
