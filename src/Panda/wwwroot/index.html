@@ -283,7 +283,9 @@
   </div>
   <div class="set-wrap">
     <div class="set-side">
+    <button id="set-find-open" class="icon-btn set-find-open" type="button" data-i18n-aria="findPh"><svg class="ic"><use href="#i-search"/></svg></button>
     <label class="set-find"><svg class="ic"><use href="#i-search"/></svg><input id="set-find" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="findPh" data-i18n-aria="findPh"></label>
+    <button id="set-find-close" class="icon-btn set-find-close" type="button" data-i18n-aria="closeSearch"><svg class="ic"><use href="#i-x"/></svg></button>
     <nav id="set-nav" class="set-nav" data-i18n-aria="setSections">
       <p class="set-nav-label manage-only" data-i18n="gThisBot">This bot</p>
       <button class="set-nav-item admin-only" type="button" data-pane="conn"><svg class="ic"><use href="#i-globe"/></svg><span data-i18n="sConn">Connection</span></button>
@@ -324,6 +326,12 @@
           <input name="channelPassword" type="password" autocomplete="new-password"></label>
         <label class="check" data-has="hasChannelPassword"><input type="checkbox" name="channelPasswordRemove"><span data-i18n="removePw">Remove password</span></label>
       </fieldset>
+      <!-- On a phone, Reconnect lives here instead of in the bar at the bottom. -->
+      <div class="group admin-only set-phone-only" data-pane="conn">
+        <h3 class="legend" data-i18n="reconnect">Reconnect bot</h3>
+        <p class="hint" data-i18n="reconnectHint">Disconnects the bot for a moment and connects it again with the saved details. Helps when it hangs or can’t be heard.</p>
+        <button id="set-reconnect-phone" class="btn ghost set-reconnect-phone" type="button"><svg class="ic"><use href="#i-refresh"/></svg><span data-i18n="reconnectNow">Reconnect now</span></button>
+      </div>
 
       <fieldset class="group" data-pane="name">
         <legend data-i18n="sNameDesc">Name and description</legend>
@@ -656,6 +664,7 @@
   </div>
   <div id="set-actions" class="set-actions manage-only">
     <button id="set-reconnect" class="btn ghost admin-only" type="button"><svg class="ic"><use href="#i-refresh"/></svg><span data-i18n="reconnect">Reconnect bot</span></button>
+    <button id="set-discard" class="btn ghost set-discard" type="button"><span data-i18n="discard">Discard</span></button>
     <button id="set-save" class="btn primary" type="submit" form="set-form"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="save">Save</span></button>
   </div>
 </dialog>
@@ -763,6 +772,19 @@
     <div class="dlg-actions">
       <button class="btn ghost" value="close" data-i18n="close">Close</button>
       <button id="picker-uid-add" class="btn primary" type="button"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="addPerson">Add</span></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Closing the settings with unsaved changes: save, discard or go back. A sheet from the bottom on a phone. -->
+<dialog id="unsaved" class="confirm unsaved" aria-labelledby="unsaved-title" aria-describedby="unsaved-msg">
+  <form method="dialog">
+    <h2 id="unsaved-title" data-i18n="unsaved">Unsaved changes</h2>
+    <p id="unsaved-msg"></p>
+    <div class="unsaved-acts">
+      <button class="btn primary" value="save"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="saveClose">Save and close</span></button>
+      <button class="btn ghost danger" value="discard" data-i18n="discardClose">Discard and close</button>
+      <button class="btn ghost quiet" value="keep" data-i18n="keepEditing" autofocus>Keep editing</button>
     </div>
   </form>
 </dialog>

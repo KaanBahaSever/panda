@@ -105,7 +105,9 @@ const I18N = {
     ytCurrent: x => `Already the newest version (${x || '?'}).`, ytPending: 'The server is still updating it; press Check in a minute.',
     'err.ytdlp-update-failed': 'yt-dlp could not be updated; see the logs.',
     'err.cannot-update': 'This install can\'t update itself.',
-    cores: (n, s = n) => n === 1 ? '1 core' : `${s} cores`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`, confirmUnsaved: 'You have unsaved changes. Close settings without saving?',
+    cores: (n, s = n) => n === 1 ? '1 core' : `${s} cores`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`, unsavedBody: n => n === 1 ? 'One change isn’t saved yet.' : `${n} changes aren’t saved yet.`, saveClose: 'Save and close', discardClose: 'Discard and close', keepEditing: 'Keep editing',
+    discard: 'Discard', discarded: n => n === 1 ? 'One change discarded' : `${n} changes discarded`, closeSearch: 'Close search',
+    reconnectNow: 'Reconnect now', reconnectHint: 'Disconnects the bot for a moment and connects it again with the saved details. Helps when it hangs or can’t be heard.',
     stats: 'Statistics', statsRange: 'Period', last7: 'Last 7 days', last30: 'Last 30 days', last365: 'Last year', allTime: 'All time',
     thisBot: 'This bot', allBots: 'All bots', statsEmpty: 'Nothing was played in this period.', sPlays: 'plays', sListened: 'listened',
     sSongs: 'different songs', sPeople: 'people', topSongs: 'Most played', topPeople: 'Who asked the most', activity: 'Activity', byHour: 'By hour of day',
@@ -214,7 +216,9 @@ const I18N = {
     ytCurrent: x => `Zaten en son sürüm (${x || '?'}).`, ytPending: 'Sunucu hâlâ güncelliyor; bir dakika sonra Denetle\'ye bas.',
     'err.ytdlp-update-failed': 'yt-dlp güncellenemedi; kayıtlara bak.',
     'err.cannot-update': 'Bu kurulum kendini güncelleyemiyor.',
-    cores: (n, s = n) => `${s} çekirdek`, uptime: (d, h, m) => d ? `${d} gün ${h} sa` : h ? `${h} sa ${m} dk` : `${m} dk`, confirmUnsaved: 'Kaydedilmemiş değişikliklerin var. Kaydetmeden ayarları kapatmak istiyor musun?',
+    cores: (n, s = n) => `${s} çekirdek`, uptime: (d, h, m) => d ? `${d} gün ${h} sa` : h ? `${h} sa ${m} dk` : `${m} dk`, unsavedBody: n => n === 1 ? 'Bir değişiklik henüz kaydedilmedi.' : `${n} değişiklik henüz kaydedilmedi.`, saveClose: 'Kaydet ve kapat', discardClose: 'Kaydetmeden kapat', keepEditing: 'Düzenlemeye devam et',
+    discard: 'Geri al', discarded: n => n === 1 ? 'Bir değişiklik geri alındı' : `${n} değişiklik geri alındı`, closeSearch: 'Aramayı kapat',
+    reconnectNow: 'Şimdi yeniden bağla', reconnectHint: 'Botun bağlantısını kısa süre keser ve kayıtlı bilgilerle yeniden bağlar. Bot takılırsa ya da duyulmazsa işe yarar.',
     stats: 'İstatistikler', statsRange: 'Aralık', last7: 'Son 7 gün', last30: 'Son 30 gün', last365: 'Son 1 yıl', allTime: 'Tüm zamanlar',
     thisBot: 'Bu bot', allBots: 'Tüm botlar', statsEmpty: 'Bu aralıkta bir şey çalınmadı.', sPlays: 'çalma', sListened: 'dinlendi',
     sSongs: 'farklı şarkı', sPeople: 'kişi', topSongs: 'En çok çalınanlar', topPeople: 'En çok isteyenler', activity: 'Hareketlilik', byHour: 'Saatlere göre',
@@ -323,7 +327,9 @@ const I18N = {
     ytCurrent: x => `Déjà la dernière version (${x || '?'}).`, ytPending: 'Le serveur est encore en train de le mettre à jour ; appuyez sur Vérifier dans une minute.',
     'err.ytdlp-update-failed': 'Impossible de mettre à jour yt-dlp ; consultez les journaux.',
     'err.cannot-update': 'Cette installation ne peut pas se mettre à jour elle-même.',
-    cores: (n, s = n) => n <= 1 ? `${s} cœur` : `${s} cœurs`, uptime: (d, h, m) => d ? `${d} j ${h} h` : h ? `${h} h ${m} min` : `${m} min`, confirmUnsaved: 'Vous avez des modifications non enregistrées. Fermer sans enregistrer ?',
+    cores: (n, s = n) => n <= 1 ? `${s} cœur` : `${s} cœurs`, uptime: (d, h, m) => d ? `${d} j ${h} h` : h ? `${h} h ${m} min` : `${m} min`, unsavedBody: n => n === 1 ? 'Une modification n’est pas encore enregistrée.' : `${n} modifications ne sont pas encore enregistrées.`, saveClose: 'Enregistrer et fermer', discardClose: 'Fermer sans enregistrer', keepEditing: 'Continuer à modifier',
+    discard: 'Ignorer', discarded: n => n === 1 ? 'Une modification annulée' : `${n} modifications annulées`, closeSearch: 'Fermer la recherche',
+    reconnectNow: 'Reconnecter maintenant', reconnectHint: 'Déconnecte le bot un instant puis le reconnecte avec les réglages enregistrés. Utile s’il est bloqué ou inaudible.',
     stats: 'Statistiques', statsRange: 'Période', last7: '7 derniers jours', last30: '30 derniers jours', last365: 'Dernière année', allTime: 'Depuis le début',
     thisBot: 'Ce bot', allBots: 'Tous les bots', statsEmpty: 'Rien n\'a été joué sur cette période.', sPlays: 'écoutes', sListened: 'd\'écoute',
     sSongs: 'morceaux différents', sPeople: 'personnes', topSongs: 'Les plus joués', topPeople: 'Ceux qui en demandent le plus', activity: 'Activité', byHour: 'Par heure de la journée',
@@ -432,7 +438,9 @@ const I18N = {
     ytCurrent: x => `Schon die neueste Version (${x || '?'}).`, ytPending: 'Der Server aktualisiert es noch; drück in einer Minute auf Prüfen.',
     'err.ytdlp-update-failed': 'yt-dlp konnte nicht aktualisiert werden; schau ins Protokoll.',
     'err.cannot-update': 'Diese Installation kann sich nicht selbst aktualisieren.',
-    cores: (n, s = n) => n === 1 ? '1 Kern' : `${s} Kerne`, uptime: (d, h, m) => d ? `${d} T. ${h} Std.` : h ? `${h} Std. ${m} Min.` : `${m} Min.`, confirmUnsaved: 'Du hast ungespeicherte Änderungen. Einstellungen ohne Speichern schließen?',
+    cores: (n, s = n) => n === 1 ? '1 Kern' : `${s} Kerne`, uptime: (d, h, m) => d ? `${d} T. ${h} Std.` : h ? `${h} Std. ${m} Min.` : `${m} Min.`, unsavedBody: n => n === 1 ? 'Eine Änderung ist noch nicht gespeichert.' : `${n} Änderungen sind noch nicht gespeichert.`, saveClose: 'Speichern und schließen', discardClose: 'Verwerfen und schließen', keepEditing: 'Weiter bearbeiten',
+    discard: 'Verwerfen', discarded: n => n === 1 ? 'Eine Änderung verworfen' : `${n} Änderungen verworfen`, closeSearch: 'Suche schließen',
+    reconnectNow: 'Jetzt neu verbinden', reconnectHint: 'Trennt den Bot kurz und verbindet ihn mit den gespeicherten Daten neu. Hilft, wenn er hängt oder nicht zu hören ist.',
     stats: 'Statistiken', statsRange: 'Zeitraum', last7: 'Letzte 7 Tage', last30: 'Letzte 30 Tage', last365: 'Letztes Jahr', allTime: 'Gesamte Zeit',
     thisBot: 'Dieser Bot', allBots: 'Alle Bots', statsEmpty: 'In diesem Zeitraum wurde nichts gespielt.', sPlays: 'Wiedergaben', sListened: 'gehört',
     sSongs: 'verschiedene Songs', sPeople: 'Personen', topSongs: 'Meistgespielt', topPeople: 'Wer am meisten gewünscht hat', activity: 'Aktivität', byHour: 'Nach Tageszeit',
@@ -541,7 +549,9 @@ const I18N = {
     ytCurrent: x => `Já está na versão mais recente (${x || '?'}).`, ytPending: 'O servidor ainda está atualizando; clique em Verificar em um minuto.',
     'err.ytdlp-update-failed': 'Não foi possível atualizar o yt-dlp; verifique os logs.',
     'err.cannot-update': 'Esta instalação não pode se atualizar sozinha.',
-    cores: (n, s = n) => n === 1 ? '1 núcleo' : `${s} núcleos`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`, confirmUnsaved: 'Você tem alterações não salvas. Fechar as configurações sem salvar?',
+    cores: (n, s = n) => n === 1 ? '1 núcleo' : `${s} núcleos`, uptime: (d, h, m) => d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`, unsavedBody: n => n === 1 ? 'Uma alteração ainda não foi salva.' : `${n} alterações ainda não foram salvas.`, saveClose: 'Salvar e fechar', discardClose: 'Descartar e fechar', keepEditing: 'Continuar editando',
+    discard: 'Descartar', discarded: n => n === 1 ? 'Uma alteração descartada' : `${n} alterações descartadas`, closeSearch: 'Fechar busca',
+    reconnectNow: 'Reconectar agora', reconnectHint: 'Desconecta o bot por um instante e conecta de novo com os dados salvos. Ajuda quando ele trava ou não dá para ouvir.',
     stats: 'Estatísticas', statsRange: 'Período', last7: 'Últimos 7 dias', last30: 'Últimos 30 dias', last365: 'Último ano', allTime: 'Todo o período',
     thisBot: 'Este bot', allBots: 'Todos os bots', statsEmpty: 'Nada foi tocado neste período.', sPlays: 'reproduções', sListened: 'ouvidos',
     sSongs: 'músicas diferentes', sPeople: 'pessoas', topSongs: 'Mais tocadas', topPeople: 'Quem mais pediu', activity: 'Atividade', byHour: 'Por hora do dia',
@@ -1276,6 +1286,7 @@ const F = () => $('set-form').elements;
 async function openSettings() {
   if (!$('settings').open) $('settings').showModal();
   $('set-find').value = ''; findSettings();
+  $('settings').classList.remove('find-open');
   showPane(store.get('panda.setPane'));
   updatePwRules();
   $('set-bot').textContent = canManage() ? botName() : '';
@@ -1314,9 +1325,11 @@ pwRules($('owner-pw'));
 /* The settings show one section at a time, picked in the side menu (the last one comes back next time).
    A section is every element in the settings with its data-pane; the menu shows only what the role may see. */
 const SHARED_PANES = new Set(['sources', 'youtube', 'library', 'users']);
+// A menu item the role may see. Not offsetParent: on a phone the whole row is hidden while searching or editing.
+const navShown = b => !b.hidden && getComputedStyle(b).display !== 'none';
 function showPane(name) {
   const items = [...$('set-nav').querySelectorAll('[data-pane]')];
-  const shown = items.filter(b => b.offsetParent !== null);
+  const shown = items.filter(navShown);
   const item = shown.find(b => b.dataset.pane === name) || shown[0];
   if (!item) return;
   const pane = item.dataset.pane;
@@ -1326,29 +1339,69 @@ function showPane(name) {
   $('set-actions').classList.toggle('pane-off', !$('set-form').querySelector(`[data-pane="${pane}"]`));
   $('set-reconnect').classList.toggle('pane-off', SHARED_PANES.has(pane));
   $('set-body').scrollTop = 0;
+  // On a phone the menu is a row of tabs: the picked one scrolls into sight.
+  if (item.offsetParent !== null) item.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   if (name !== pane || store.get('panda.setPane') !== pane) store.set('panda.setPane', pane);
 }
 $('set-nav').addEventListener('click', e => {
   const b = e.target.closest('[data-pane]');
   if (b) { showPane(b.dataset.pane); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
 });
-// Changed but not saved yet: said next to the title until it's saved or the settings are closed.
-// Inputs that don't save with the form (the command filter, the avatar upload, the schedule draft) don't count.
-let settingsDirty = false, closingSettings = false;
-const markDirty = on => { settingsDirty = !!on; $('set-dirty').hidden = !settingsDirty; };
+/* Changed but not saved yet: compared with the settings as last loaded or saved, so a value set back by hand is no
+   change. Said next to the title; on a phone, Discard and Save take the place of the tabs until it's saved or discarded.
+   Inputs that don't save with the form (the command filter, the avatar upload, the schedule draft) don't count. */
+let settingsDirty = false, dirtyCount = 0, savedForm = null, closingSettings = false;
+function formState() {
+  const st = {};
+  for (const e of $('set-form').elements) {
+    if (!e.name || e.closest('#cmd-filter, #avatar-file, .sch-add')) continue;
+    st[e.name] = e.type === 'checkbox' ? e.checked : e.value;
+  }
+  // Edited outside the fields: people and command levels, the schedule, AFK's groups, SponsorBlock's parts.
+  st.$perm = JSON.stringify(perm); st.$sched = JSON.stringify(sched); st.$afk = JSON.stringify(afkExempt);
+  st.$sb = [...$('sb-cats').querySelectorAll('input:checked')].map(x => x.value).join();
+  return st;
+}
+function markDirty() {
+  const now = settings && savedForm ? formState() : null;
+  dirtyCount = now ? Object.keys(now).filter(k => now[k] !== savedForm[k]).length : 0;
+  settingsDirty = dirtyCount > 0;
+  $('set-dirty').hidden = !settingsDirty;
+  $('settings').classList.toggle('dirty', settingsDirty);
+}
+/** What's in the form now is the saved state (after loading, saving or discarding). */
+const keepAsSaved = () => { savedForm = settings ? formState() : null; markDirty(); };
+
+/* Closing with unsaved changes asks: save and close, discard and close, or keep editing (Esc = keep editing). */
 async function tryCloseSettings() {
   if (closingSettings) return;
   if (!settingsDirty) { $('settings').close(); return; }
   closingSettings = true;
   try {
-    if (await confirmBox(t('confirmUnsaved'))) $('settings').close();
+    const d = $('unsaved');
+    $('unsaved-msg').textContent = t('unsavedBody', dirtyCount);
+    d.returnValue = '';
+    d.showModal();
+    const choice = await new Promise(res => d.addEventListener('close', () => res(d.returnValue), { once: true }));
+    if (choice === 'save') { if (await saveSettings()) $('settings').close(); }
+    else if (choice === 'discard') { discardSettings(); $('settings').close(); }
   } finally { closingSettings = false; }
 }
+/** Back to the saved settings. */
+function discardSettings() {
+  if (!settings || !settingsDirty) return;
+  const n = dirtyCount;
+  schedFor = null;   // the schedule comes back from the saved settings too
+  fillSettings(settings);
+  toast(t('discarded', n));
+}
+$('set-discard').addEventListener('click', discardSettings);
 for (const ev of ['input', 'change']) $('set-form').addEventListener(ev, e => {
   if (!settings || e.target.closest('#cmd-filter, #avatar-file, .sch-add')) return;
-  markDirty(true);
+  markDirty();
 });
-$('settings').addEventListener('close', () => markDirty(false));
+// A close event can arrive after the settings were opened again (a busy page): then there's nothing to reset.
+$('settings').addEventListener('close', () => { if (!$('settings').open) { savedForm = null; markDirty(); } });
 $('settings').addEventListener('cancel', e => {
   if (!settingsDirty) return;
   e.preventDefault();
@@ -1446,6 +1499,7 @@ $('bot-remove').addEventListener('click', async e => {
 });
 // Typed passwords and cookies don't stay in the form for the next opening (or the next user).
 $('settings').addEventListener('close', () => {
+  if ($('settings').open) return;   // opened again already
   const pw = $('pw-form').elements;
   pw.current.value = pw.new.value = '';
   $('user-form').reset();
@@ -1488,8 +1542,10 @@ function renderAfkGroups() {
 }
 
 function fillSettings(s) {
+  try { fillForm(s); } finally { keepAsSaved(); }
+}
+function fillForm(s) {
   settings = s; pwTouched = {};
-  markDirty(false);
   $('set-bot').textContent = s.nickname;
   const f = F();
   f.description.value = s.description ?? '';
@@ -1562,18 +1618,20 @@ function pwValue(k) {
   return pwTouched[k] && f[k].value ? f[k].value : null;
 }
 
-$('set-form').addEventListener('submit', async e => {
-  e.preventDefault();
+$('set-form').addEventListener('submit', e => { e.preventDefault(); saveSettings(); });
+/** Saves the form; true when it was saved. */
+async function saveSettings() {
   const form = $('set-form'), f = form.elements;
-  if (!settings) return;
+  if (!settings) return false;
+  const saveAs = (body, reconnects) => busy($('set-save'), async () => {
+    const s = await act(() => api('PUT', SB('/settings'), body), t(reconnects ? 'reconnecting' : 'saved'));
+    if (s) fillSettings(s);
+    return !!s;
+  });
   if (!isAdmin()) {
-    if (!f.nickname.checkValidity()) { showPane('name'); f.nickname.reportValidity(); return toast(t('invalid'), 'err'); }
+    if (!f.nickname.checkValidity()) { showPane('name'); f.nickname.reportValidity(); toast(t('invalid'), 'err'); return false; }
     const body = { nickname: f.nickname.value.trim(), description: f.description.value.trim() };
-    await busy($('set-save'), async () => {
-      const s = await act(() => api('PUT', SB('/settings'), body), t(body.nickname !== settings.nickname ? 'reconnecting' : 'saved'));
-      if (s) fillSettings(s);
-    });
-    return;
+    return !!(await saveAs(body, body.nickname !== settings.nickname));
   }
   const gb = +f.libraryMaxGb.value;
   f.libraryMaxGb.setCustomValidity(gb === 0 || gb >= 0.1 ? '' : t('sLibMaxBad'));
@@ -1581,11 +1639,13 @@ $('set-form').addEventListener('submit', async e => {
     const bad = form.querySelector(':invalid');
     if (bad) {
       if ($('settings').classList.contains('searching')) { $('set-find').value = ''; findSettings(); }
+      $('settings').classList.remove('find-open');
       const pane = bad.closest('[data-pane]')?.dataset.pane;
       if (pane) showPane(pane);
       bad.reportValidity();
     } else form.reportValidity();
-    return toast(t('invalid'), 'err');
+    toast(t('invalid'), 'err');
+    return false;
   }
   const body = {
     ...settings,
@@ -1616,12 +1676,11 @@ $('set-form').addEventListener('submit', async e => {
   const old = settings;
   const reconnects = body.serverAddress !== old.serverAddress || body.channel !== old.channel || body.nickname !== old.nickname ||
     body.serverPassword !== null || body.channelPassword !== null;
-  await busy($('set-save'), async () => {
-    const s = await act(() => api('PUT', SB('/settings'), body), t(reconnects ? 'reconnecting' : 'saved'));
-    if (s) fillSettings(s);
-  });
-});
-$('set-reconnect').addEventListener('click', e => busy(e.currentTarget, () => act(() => api('POST', SB('/reconnect')), t('reconnectSent'))));
+  return !!(await saveAs(body, reconnects));
+}
+const reconnectBot = e => busy(e.currentTarget, () => act(() => api('POST', SB('/reconnect')), t('reconnectSent')));
+$('set-reconnect').addEventListener('click', reconnectBot);
+$('set-reconnect-phone').addEventListener('click', reconnectBot);
 
 /* ---------------- the bot's picture ---------------- */
 let avatarUrl = null;
@@ -1738,7 +1797,7 @@ function renderSchedule() {
     const on = el('input', { type: 'checkbox', checked: e.enabled !== false, 'aria-label': t('schOn') });
     on.addEventListener('change', () => { e.enabled = on.checked; });
     const del = el('button', { class: 'icon-btn sm del', type: 'button', title: t('remove'), 'aria-label': t('remove') }, icon('trash'));
-    del.addEventListener('click', () => { sched.splice(i, 1); renderSchedule(); markDirty(true); });
+    del.addEventListener('click', () => { sched.splice(i, 1); renderSchedule(); markDirty(); });
     return el('li', {}, el('label', { class: 'check' }, on, el('span', { text: schText(e) })), del);
   }) : [el('li', { class: 'empty muted', text: t('schNone') })]));
 }
@@ -1750,7 +1809,7 @@ $('sch-add').addEventListener('click', () => {
   sched.push({ time: $('sch-time').value, days: days.length === 7 ? [] : days, action, target: action === 'stop' ? '' : $('sch-target').value,
     shuffle: action === 'playlist' && $('sch-shuffle').checked, enabled: true });
   renderSchedule();
-  markDirty(true);
+  markDirty();
   toast(t('schAdded'));
 });
 
@@ -1854,7 +1913,7 @@ function findSettings() {
   for (const g of $('set-body').querySelectorAll('[data-pane]')) {
     const pane = g.dataset.pane, item = $('set-nav').querySelector(`[data-pane="${pane}"]`);
     let n = 0;
-    if (item && item.offsetParent !== null)
+    if (item && navShown(item))
       for (const u of g.querySelectorAll(FIND_UNITS)) {
         if (u.closest('[hidden]') || !u.textContent.toLowerCase().includes(q)) continue;
         // A hint explains the row above it: that row is outlined too.
@@ -1867,7 +1926,8 @@ function findSettings() {
     if (n && g.offsetParent !== null) {
       counts[pane] = (counts[pane] || 0) + n; total += n;
       const head = g.querySelector(':scope > legend, :scope > h3.legend');
-      const where = el('p', { class: 'find-where' }, icon(item.querySelector('use').getAttribute('href').slice(3), 'ic sm'), el('span', { text: item.textContent.trim() }));
+      // Where it is; a click goes there (on a phone the menu is out of sight while searching).
+      const where = el('button', { class: 'find-where', type: 'button', 'data-go': pane }, icon(item.querySelector('use').getAttribute('href').slice(3), 'ic sm'), el('span', { text: item.textContent.trim() }));
       if (head) head.after(where); else g.prepend(where);
     }
   }
@@ -1881,7 +1941,24 @@ function findSettings() {
   $('set-body').scrollTop = 0;
 }
 $('set-find').addEventListener('input', findSettings);
-$('set-find').addEventListener('keydown', e => { if (e.key === 'Escape' && e.target.value) { e.preventDefault(); e.stopPropagation(); e.target.value = ''; findSettings(); } });
+$('set-find').addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (e.target.value) { e.preventDefault(); e.stopPropagation(); e.target.value = ''; findSettings(); }
+  else if ($('settings').classList.contains('find-open')) { e.preventDefault(); e.stopPropagation(); closeFind(); }
+});
+// On a phone the search sits behind a magnifier next to the tabs and takes their row while it's open.
+$('set-find-open').addEventListener('click', () => { $('settings').classList.add('find-open'); $('set-find').focus(); });
+function closeFind() {
+  $('settings').classList.remove('find-open');
+  if ($('set-find').value) { $('set-find').value = ''; findSettings(); }
+}
+$('set-find-close').addEventListener('click', closeFind);
+$('set-body').addEventListener('click', e => {
+  const b = e.target.closest('.find-where[data-go]');
+  if (!b) return;
+  $('settings').classList.remove('find-open');   // first, so the menu item can be shown
+  $('set-nav').querySelector(`[data-pane="${b.dataset.go}"]`)?.click();
+});
 // While searching, a section in the menu opens at its first match, which lights up for a moment.
 $('set-nav').addEventListener('click', e => {
   const b = e.target.closest('[data-pane]');
@@ -1901,7 +1978,7 @@ function permChip(list, groups, it) {
     if (it.id != null) perm[groups] = perm[groups].filter(g => g !== it.id);
     else perm[list] = perm[list].filter(p => p.uid !== it.p.uid);
     renderPerm();
-    markDirty(true);
+    markDirty();
   });
   return el('li', { title: it.id != null ? `#${it.id}` : it.p.uid }, el('span', { text: label }), x);
 }
@@ -1922,7 +1999,7 @@ function addPicked(item) {
   let added = false;
   if (item.id != null) { if (!perm[pickFor.groups].includes(item.id)) { perm[pickFor.groups].push(item.id); added = true; } }
   else if (!perm[pickFor.list].some(p => p.uid === item.uid)) { perm[pickFor.list].push({ uid: item.uid, name: item.name || '' }); added = true; }
-  if (added) markDirty(true);
+  if (added) markDirty();
   renderPerm();
   renderPicker();
 }
@@ -1970,7 +2047,7 @@ $('cmd-recommended').addEventListener('click', () => {
   Object.assign(perm.commandLevels, perm.recommended);
   F().othersSongs.value = 'dj'; F().voteSkip.checked = true;
   renderPerm();
-  markDirty(true);
+  markDirty();
   toast(t('sRecommendedHint'));
 });
 // A vote is for the people below "other people's songs"; with everyone allowed there'd be nobody to vote.
