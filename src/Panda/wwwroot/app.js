@@ -982,10 +982,13 @@ function renderBotMenu() {
 $('status').addEventListener('click', () => togglePop($('bot-menu'), $('status'), 'start'));
 $('bot-add').addEventListener('click', e => busy(e.currentTarget, async () => {
   closePop();
-  const b = await act(() => api('POST', '/api/bots', { like: botId }), t('botAdded'));
+  const b = await act(() => api('POST', '/api/bots', { like: botId }));
   if (!b) return;
   selectBot(b.id);
-  openSettings();
+  // Straight to where the new bot needs something, and the toast after the sheet, or the sheet covers it.
+  await openSettings('conn');
+  toast(t('botAdded'));
+  $('settings').querySelector('[name="channel"]')?.focus();
 }));
 
 let shownTrackId = null;
@@ -1374,11 +1377,11 @@ const SB = path => `/api/bots/${encodeURIComponent(settingsBot)}${path}`;
 const F = () => $('set-form').elements;
 
 /** Settings of the bot shown in the panel (plus the shared ones). Others only get their password. */
-async function openSettings() {
+async function openSettings(pane = store.get('panda.setPane')) {
   if (!$('settings').open) $('settings').showModal();
   $('set-find').value = ''; findSettings();
   $('settings').classList.remove('find-open');
-  showPane(store.get('panda.setPane'));
+  showPane(pane);
   updatePwRules();
   $('set-bot').textContent = canManage() ? botName() : '';
   const v = api('GET', '/api/version').then(v => { $('version').textContent = 'v' + v.version; }).catch(() => {});
@@ -1393,7 +1396,7 @@ async function openSettings() {
   }
   await v;
 }
-$('open-settings').addEventListener('click', openSettings);
+$('open-settings').addEventListener('click', () => openSettings());
 
 /* What a new password needs, under the field, ticked off while it's typed. PW_MIN is what the server checks
    (PanelApi: password-too-short). */
