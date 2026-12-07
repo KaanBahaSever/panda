@@ -2001,14 +2001,15 @@ function findText(u) {
   return s.toLowerCase();
 }
 /** Only what matches stays in a card, so every letter makes the list shorter: a row with its hint, and a hint with
-   the row it explains. A heading that matches keeps the whole card, and so does the hint right under it, which is
-   about the whole card rather than one row. Buttons and lists without a label of their own
+   the row it explains. A heading that matches keeps the whole card. So does the hint right under it, which is about
+   the whole card rather than one row, when nothing else in the card matches; otherwise it stays with the rows that do. Buttons and lists without a label of their own
    stay, so what is shown can still be used; in the command list only the matching commands stay. */
 function trimCard(g, head) {
   const kids = [...g.children].filter(c => c !== head && !c.matches('.find-where') && !c.hidden);
   const labelled = c => c.matches(FIND_UNITS) || !!c.querySelector(FIND_UNITS);
   const matched = c => c.matches('.hit') || !!c.querySelector('.hit, mark.hl');
-  if (head?.classList.contains('hit') || (kids[0]?.matches('p.hint') && matched(kids[0]))) return;
+  const intro = kids[0]?.matches('p.hint') && matched(kids[0]);
+  if (head?.classList.contains('hit') || (intro && !kids.slice(1).some(c => labelled(c) && matched(c)))) return;
   const keep = new Set();
   kids.forEach((c, i) => {
     if (!labelled(c) || !matched(c)) return;
