@@ -2076,6 +2076,8 @@ function findSettings() {
   none.hidden = total > 0;
   none.textContent = total ? '' : t('findNone', $('set-find').value.trim());
   $('set-body').scrollTop = 0;
+  // The first section with hits in view in the list on the left, even when it was scrolled down before.
+  $('set-nav').querySelector('[data-count]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 $('set-find').addEventListener('input', findSettings);
 $('set-find').addEventListener('keydown', e => {
