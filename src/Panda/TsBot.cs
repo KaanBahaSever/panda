@@ -74,17 +74,21 @@ public sealed partial class TsBot : BackgroundService
 	/// <summary>"!panel": a reply's key and, when there is one, the link to make a bot owner's panel account (set by BotManager).</summary>
 	public Func<string, string, (string Key, string? Link)>? PanelLink { get; set; }
 
+	static int CountListeners(TsFullClient c)
+	{
+		if (!c.Connected || c.Book.Self() is not { } self) return -1;
+		return c.Book.Clients.Values.Count(x => x.Channel == self.Channel && x.Id != self.Id && x.ClientType == ClientType.Full
+			&& !(x.Uid is { } u && PandaUids.ContainsKey(u.Value)));
+	}
+
 	/// <summary>People (not bots) in the bot's channel; -1 when not connected.</summary>
 	public async Task<int> CountListenersAsync()
 	{
 		try
 		{
 			return await scheduler.Invoke(() =>
-			{
-				if (client is not { Connected: true } c || c.Book.Self() is not { } self) return -1;
-				return c.Book.Clients.Values.Count(x => x.Channel == self.Channel && x.Id != self.Id && x.ClientType == ClientType.Full
-					&& !(x.Uid is { } u && PandaUids.ContainsKey(u.Value)));
-			}).WaitAsync(TimeSpan.FromSeconds(5));
+				client is { } c ? CountListeners(c) : -1
+			).WaitAsync(TimeSpan.FromSeconds(5));
 		}
 		catch (Exception ex) when (ex is TimeoutException or ObjectDisposedException or TaskCanceledException) { return -1; }
 	}
@@ -284,6 +288,7 @@ public sealed partial class TsBot : BackgroundService
 		subscribeWarned = false;
 		shownView = null;
 		await SubscribeAllAsync(c);
+		ViewChanged(c);
 		await ShowSong();
 		return null;
 	}
@@ -321,6 +326,8 @@ public sealed partial class TsBot : BackgroundService
 
 	void ViewChanged(TsFullClient c)
 	{
+		var listeners = CountListeners(c);
+		if (listeners >= 0) player.SetChannelEmpty(listeners == 0);
 		var self = c.Book.Self();
 		(ChannelId, int) view = self is null ? (ChannelId.Null, -1) : (self.Channel, c.Book.Clients.Values.Count(x => x.Channel == self.Channel));
 		if (shownView == view) return;

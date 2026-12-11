@@ -76,6 +76,26 @@ Check<string?>("cgroup v2 path", "/docker/abcdef1234", CgroupProbe.ResolveCgroup
 Check<string?>("cgroup v2 root path", "/", CgroupProbe.ResolveCgroupV2Path(["0::/"]));
 Check<string?>("cgroup v1 only -> null", null, CgroupProbe.ResolveCgroupV2Path(["2:memory:/docker/abc"]));
 
+// 8. Autoplay empty-channel pause & resume policy
+Check("autoplay empty pauses active autoplay track", AutoplayEmptyAction.PauseCurrent,
+	AutoplayChannelPolicy.OnOccupancyChanged(empty: true, autoplayEnabled: true, currentIsAutoplay: true, hasCurrent: true, hasQueue: false, isPaused: false, pausedForEmpty: false));
+Check("autoplay empty does NOT pause user-requested track", AutoplayEmptyAction.None,
+	AutoplayChannelPolicy.OnOccupancyChanged(empty: true, autoplayEnabled: true, currentIsAutoplay: false, hasCurrent: true, hasQueue: false, isPaused: false, pausedForEmpty: false));
+Check("autoplay empty does NOT override manual pause", AutoplayEmptyAction.None,
+	AutoplayChannelPolicy.OnOccupancyChanged(empty: true, autoplayEnabled: true, currentIsAutoplay: true, hasCurrent: true, hasQueue: false, isPaused: true, pausedForEmpty: false));
+Check("autoplay disabled ignores empty channel", AutoplayEmptyAction.None,
+	AutoplayChannelPolicy.OnOccupancyChanged(empty: true, autoplayEnabled: false, currentIsAutoplay: true, hasCurrent: true, hasQueue: false, isPaused: false, pausedForEmpty: false));
+Check("listener returning resumes auto-paused autoplay track", AutoplayEmptyAction.ResumeCurrent,
+	AutoplayChannelPolicy.OnOccupancyChanged(empty: false, autoplayEnabled: true, currentIsAutoplay: true, hasCurrent: true, hasQueue: false, isPaused: true, pausedForEmpty: true));
+Check("listener returning does NOT resume manual pause", AutoplayEmptyAction.None,
+	AutoplayChannelPolicy.OnOccupancyChanged(empty: false, autoplayEnabled: true, currentIsAutoplay: true, hasCurrent: true, hasQueue: false, isPaused: true, pausedForEmpty: false));
+Check("listener returning resumes from history when idle after user track ended", AutoplayEmptyAction.ResumeFromHistory,
+	AutoplayChannelPolicy.OnOccupancyChanged(empty: false, autoplayEnabled: true, currentIsAutoplay: false, hasCurrent: false, hasQueue: false, isPaused: false, pausedForEmpty: true));
+Check("listener returning clears pending if autoplay was turned off", AutoplayEmptyAction.ClearPending,
+	AutoplayChannelPolicy.OnOccupancyChanged(empty: false, autoplayEnabled: false, currentIsAutoplay: true, hasCurrent: true, hasQueue: false, isPaused: true, pausedForEmpty: true));
+Check("listener returning clears pending if user track already playing", AutoplayEmptyAction.ClearPending,
+	AutoplayChannelPolicy.OnOccupancyChanged(empty: false, autoplayEnabled: true, currentIsAutoplay: false, hasCurrent: true, hasQueue: false, isPaused: false, pausedForEmpty: true));
+
 if (failed > 0)
 {
 	Console.Error.WriteLine($"unit tests failed: {failed} failed, {passed} passed");

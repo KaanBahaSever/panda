@@ -86,6 +86,9 @@ public sealed class Player : IDisposable
 	int autoGen;
 	string? autoNoMix;
 	int autoFailures;
+	// Autoplay pauses while nobody (human) is in the bot's channel, and resumes when someone joins.
+	bool channelEmpty;
+	bool autoplayPausedForEmpty;
 	// The bot was removed: work that finishes late (an autoplay pick, a song still being looked up)
 	// must not start playback, nor touch the library, on a player whose audio thread is gone.
 	bool disposed;
@@ -200,6 +203,7 @@ public sealed class Player : IDisposable
 			if (current != null && !exempt && WaitingLocked(track.RequesterId) >= PerUser)
 				throw new UserLimitException(PerUser);
 			DropAutoplayPicksLocked();
+			autoplayPausedForEmpty = false;
 			if (current is null)
 			{
 				StartLocked(track, 0);
@@ -228,6 +232,7 @@ public sealed class Player : IDisposable
 		{
 			if (disposed) return 0;
 			DropAutoplayPicksLocked();
+			autoplayPausedForEmpty = false;
 			foreach (var t in tracks)
 			{
 				if (youtube.TooLong(t)) continue;   // a playlist song over the length limit
@@ -259,6 +264,7 @@ public sealed class Player : IDisposable
 			if (current != null && !exempt && WaitingLocked(track.RequesterId) >= PerUser)
 				throw new UserLimitException(PerUser);
 			DropAutoplayPicksLocked();
+			autoplayPausedForEmpty = false;
 			queue.Insert(0, track);
 			AdvanceLocked(finished: false);
 			// Loop "all" put the song that was playing back at the end; that may not pass the limit.
@@ -292,6 +298,7 @@ public sealed class Player : IDisposable
 			if (disposed || history.Recent().FirstOrDefault(p => p.Id != current?.Id) is not { } last) return null;
 			prev = last.ToTrack();
 			DropAutoplayPicksLocked();
+			autoplayPausedForEmpty = false;
 			// The interrupted song isn't a finished play: it comes again right after.
 			if (current != null)
 			{
@@ -330,6 +337,7 @@ public sealed class Player : IDisposable
 		{
 			epoch++;
 			autoGen++; // a pick on its way must not start playing again
+			autoplayPausedForEmpty = false;
 			queue.Clear();
 			if (current != null) AddHistoryLocked(current);
 			StopSourceLocked();
@@ -346,6 +354,7 @@ public sealed class Player : IDisposable
 		lock (gate)
 		{
 			resumeOnConnect = false;
+			autoplayPausedForEmpty = false;
 			if (current is null || paused == value) return false;
 			paused = value;
 			timePipe.Paused = value;
@@ -481,13 +490,73 @@ public sealed class Player : IDisposable
 			autoGen++;
 			autoNoMix = null;
 			autoFailures = 0;
+			autoplayPausedForEmpty = false;
 			if (!on) queue.RemoveAll(t => t.Autoplay);
-			// Turned on while idle: start from the last song played.
-			else if (current is null && queue.Count == 0) seed = LastYouTubeLocked();
+			// Turned on while idle: start from the last song played (or wait until someone enters the channel).
+			else if (current is null && queue.Count == 0)
+			{
+				if (channelEmpty) autoplayPausedForEmpty = true;
+				else seed = LastYouTubeLocked();
+			}
 		}
 		config.Save();
 		if (seed != null) FetchAutoplay(seed);
 		RaiseChanged();
+	}
+
+	/// <summary>
+	/// Updates whether the bot is alone in its channel (0 human listeners).
+	/// Autoplay pauses while nobody is listening and resumes automatically when someone joins back.
+	/// </summary>
+	public void SetChannelEmpty(bool empty)
+	{
+		var changed = false;
+		Track? seed = null;
+		lock (gate)
+		{
+			if (disposed || channelEmpty == empty) return;
+			channelEmpty = empty;
+			var action = AutoplayChannelPolicy.OnOccupancyChanged(
+				empty,
+				settings.Bot.Autoplay,
+				currentIsAutoplay: current is { Autoplay: true },
+				hasCurrent: current != null,
+				hasQueue: queue.Count > 0,
+				paused,
+				autoplayPausedForEmpty);
+			if (empty && (queue.RemoveAll(t => t.Autoplay) > 0 || autoBusy))
+			{
+				autoGen++;
+				changed = true;
+			}
+			switch (action)
+			{
+			case AutoplayEmptyAction.PauseCurrent:
+				paused = true;
+				timePipe.Paused = true;
+				autoplayPausedForEmpty = true;
+				changed = true;
+				log.LogInformation("Autoplay paused: nobody left in the channel");
+				break;
+			case AutoplayEmptyAction.ResumeCurrent:
+				autoplayPausedForEmpty = false;
+				paused = false;
+				timePipe.Paused = false;
+				changed = true;
+				log.LogInformation("Autoplay resumed: listener joined the channel");
+				break;
+			case AutoplayEmptyAction.ResumeFromHistory:
+				autoplayPausedForEmpty = false;
+				seed = LastYouTubeLocked();
+				break;
+			case AutoplayEmptyAction.ClearPending:
+				autoplayPausedForEmpty = false;
+				break;
+			}
+		}
+		if (changed) RaiseChanged();
+		if (seed != null) FetchAutoplay(seed);
+		else if (!empty) CheckAutoplay();
 	}
 
 	// A song someone asked for goes first; autoplay picks again after it.
@@ -504,7 +573,7 @@ public sealed class Player : IDisposable
 		Track seed;
 		lock (gate)
 		{
-			if (disposed || !settings.Bot.Autoplay || autoBusy || current is null || queue.Count > 0 || current.IsLive) return;
+			if (disposed || !settings.Bot.Autoplay || channelEmpty || autoBusy || current is null || queue.Count > 0 || current.IsLive) return;
 			if ((current.IsYouTube ? current : LastYouTubeLocked()) is not { } s || s.Id == autoNoMix) return;
 			seed = s;
 		}
@@ -532,7 +601,7 @@ public sealed class Player : IDisposable
 			lock (gate)
 			{
 				autoBusy = false;
-				if (gen != autoGen || !settings.Bot.Autoplay) { } // outdated: looked at again below
+				if (gen != autoGen || !settings.Bot.Autoplay || channelEmpty) { } // outdated or room emptied: looked at again later
 				else if (pick is null) autoNoMix = seed.Id; // stays quiet after this song
 				else if (queue.Count == 0)
 				{
@@ -614,16 +683,21 @@ public sealed class Player : IDisposable
 			if (Loop == LoopMode.All) queue.Add(prev);
 		}
 		Track? next = null;
-		if (queue.Count > 0)
+		while (queue.Count > 0)
 		{
-			next = queue[0];
+			var candidate = queue[0];
 			queue.RemoveAt(0);
+			if (candidate.Autoplay && channelEmpty) continue;
+			next = candidate;
+			break;
 		}
 
 		if (next is null)
 		{
 			StopSourceLocked();
 			current = null;
+			if (finished && settings.Bot.Autoplay && channelEmpty)
+				autoplayPausedForEmpty = true;
 		}
 		else
 		{
@@ -638,6 +712,7 @@ public sealed class Player : IDisposable
 	{
 		if (disposed) return;
 		resumeOnConnect = false;
+		autoplayPausedForEmpty = false;
 		StopSourceLocked(keepPlaying: crossfadeFrom != null);
 		// The same song again (a seek, a retry, a new speed): its loudness so far isn't forgotten.
 		var heardLevel = (seeking || retry > 0) && lastLevel is { } last && ReferenceEquals(last.Track, track) ? last.Leveler : null;
@@ -1230,5 +1305,43 @@ public sealed class Player : IDisposable
 			Interlocked.Exchange(ref done, 1);
 			audio.Dispose();
 		}
+	}
+}
+
+public enum AutoplayEmptyAction
+{
+	None,
+	PauseCurrent,
+	ResumeCurrent,
+	ResumeFromHistory,
+	ClearPending,
+}
+
+/// <summary>
+/// Pure decision rules for pausing autoplay when nobody is left in the channel and resuming
+/// when a listener comes back (without ever overriding manual pause or user-requested tracks).
+/// </summary>
+public static class AutoplayChannelPolicy
+{
+	public static AutoplayEmptyAction OnOccupancyChanged(
+		bool empty,
+		bool autoplayEnabled,
+		bool currentIsAutoplay,
+		bool hasCurrent,
+		bool hasQueue,
+		bool isPaused,
+		bool pausedForEmpty)
+	{
+		if (empty)
+		{
+			return autoplayEnabled && currentIsAutoplay && !isPaused
+				? AutoplayEmptyAction.PauseCurrent
+				: AutoplayEmptyAction.None;
+		}
+		if (!pausedForEmpty) return AutoplayEmptyAction.None;
+		if (!autoplayEnabled) return AutoplayEmptyAction.ClearPending;
+		if (currentIsAutoplay && isPaused) return AutoplayEmptyAction.ResumeCurrent;
+		if (!hasCurrent && !hasQueue) return AutoplayEmptyAction.ResumeFromHistory;
+		return AutoplayEmptyAction.ClearPending;
 	}
 }
