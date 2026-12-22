@@ -318,10 +318,14 @@ public sealed partial class Updates(PandaConfig config, DataPaths paths, SystemI
 	{
 		try
 		{
-			using var p = Process.Start(new ProcessStartInfo(file, arg)
+			var psi = new ProcessStartInfo(file, arg)
 			{
 				RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false,
-			});
+			};
+			var isYtDlp = Path.GetFileName(file).Contains("yt-dlp", StringComparison.OrdinalIgnoreCase);
+			if (isYtDlp) YtDlpTemp.ApplyEnvironment(psi);
+			using var guard = isYtDlp ? YtDlpTemp.TrackProcess() : null;
+			using var p = Process.Start(psi);
 			if (p is null) return (-1, "");
 			using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(3));
 			var stdout = p.StandardOutput.ReadToEndAsync(cts.Token);

@@ -96,6 +96,99 @@ Check("listener returning clears pending if autoplay was turned off", AutoplayEm
 Check("listener returning clears pending if user track already playing", AutoplayEmptyAction.ClearPending,
 	AutoplayChannelPolicy.OnOccupancyChanged(empty: false, autoplayEnabled: true, currentIsAutoplay: false, hasCurrent: true, hasQueue: false, isPaused: false, pausedForEmpty: true));
 
+// 9. yt-dlp temp leak protection, mount noexec detection, /proc parsing, and safe orphan _MEI* sweeping
+var mountSample = """
+28 1 259:2 / / rw,relatime shared:1 - ext4 /dev/nvme0n1p2 rw
+35 28 0:25 / /var/lib/data rw,nosuid,nodev,noexec shared:2 - ext4 /dev/sdb1 rw
+36 35 0:26 / /var/lib/data/execok rw,relatime shared:3 - ext4 /dev/sdc1 rw
+""";
+Check("noexec false on normal root mount", false, YtDlpTemp.IsMountNoExec("/var/lib/panda/ytdlp-tmp", mountSample));
+Check("noexec true on noexec mount", true, YtDlpTemp.IsMountNoExec("/var/lib/data/ytdlp-tmp", mountSample));
+Check("noexec false on nested exec mount", false, YtDlpTemp.IsMountNoExec("/var/lib/data/execok/ytdlp-tmp", mountSample));
+
+var procMaps = """
+7f1234000000-7f1234200000 r-xp 00000000 00:22 12345 /tmp/_MEI001807e5fP61xo/libpython3.14.so.1.0
+7f1234300000-7f1234400000 r--p 00000000 00:22 12346 /var/lib/panda/ytdlp-tmp/_MEI999abc/Cryptodome/Util/_cpuid.so
+""";
+var activeMei = YtDlpTemp.ParseActiveMeiNames(procMaps);
+Check("proc maps finds 2 active _MEI dirs", 2, activeMei.Count);
+Check("proc maps contains /tmp _MEI", true, activeMei.Contains("_MEI001807e5fP61xo"));
+Check("proc maps contains disk _MEI", true, activeMei.Contains("_MEI999abc"));
+
+var tempRoot = Path.Combine(Path.GetTempPath(), $"panda-ytdlp-unit-{Environment.ProcessId}-{Guid.NewGuid():N}");
+Directory.CreateDirectory(tempRoot);
+try
+{
+	// Modern yt-dlp extraction
+	var modern = Path.Combine(tempRoot, "_MEImodern1");
+	Directory.CreateDirectory(Path.Combine(modern, "yt_dlp_ejs"));
+	File.WriteAllBytes(Path.Combine(modern, "payload.bin"), new byte[4096]);
+	Check("IsYtDlpMeiDir modern yt_dlp_ejs", true, YtDlpTemp.IsYtDlpMeiDir(modern));
+
+	// Partial/older yt-dlp extraction (Cryptodome + _brotli)
+	var partial = Path.Combine(tempRoot, "_MEIpartial2");
+	Directory.CreateDirectory(Path.Combine(partial, "Cryptodome"));
+	File.WriteAllBytes(Path.Combine(partial, "_brotli.cpython-314-x86_64.so"), new byte[2048]);
+	Check("IsYtDlpMeiDir partial Cryptodome+_brotli", true, YtDlpTemp.IsYtDlpMeiDir(partial));
+
+	// Live yt-dlp dir (referenced by /proc)
+	var liveDir = Path.Combine(tempRoot, "_MEIlive3");
+	Directory.CreateDirectory(Path.Combine(liveDir, "yt_dlp_ejs"));
+	File.WriteAllBytes(Path.Combine(liveDir, "lib.so"), new byte[1024]);
+
+	// Unrelated PyInstaller app (must NOT be matched or removed!)
+	var otherApp = Path.Combine(tempRoot, "_MEIother4");
+	Directory.CreateDirectory(otherApp);
+	File.WriteAllBytes(Path.Combine(otherApp, "base_library.zip"), new byte[512]);
+	Check("IsYtDlpMeiDir rejects unrelated PyInstaller app", false, YtDlpTemp.IsYtDlpMeiDir(otherApp));
+
+	// Non-_MEI dir is never touched
+	var regular = Path.Combine(tempRoot, "normal_dir");
+	Directory.CreateDirectory(Path.Combine(regular, "yt_dlp_ejs"));
+	Check("IsYtDlpMeiDir rejects non-_MEI name", false, YtDlpTemp.IsYtDlpMeiDir(regular));
+
+	var sweep = YtDlpTemp.SweepDirectory(
+		tempRoot,
+		requireYtDlpMarker: true,
+		minAge: null,
+		liveMeiNames: ["_MEIlive3"],
+		checkOwner: false);
+	Check("SweepDirectory removed 2 orphaned yt-dlp dirs", 2, sweep.RemovedDirs);
+	Check("SweepDirectory reclaimed exact 6144 bytes", 6144L, sweep.ReclaimedBytes);
+	Check("orphan modern removed", false, Directory.Exists(modern));
+	Check("orphan partial removed", false, Directory.Exists(partial));
+	Check("live _MEI preserved", true, Directory.Exists(liveDir));
+	Check("unrelated PyInstaller app preserved", true, Directory.Exists(otherApp));
+	Check("regular dir preserved", true, Directory.Exists(regular));
+
+	// Bot-owned dataDir/ytdlp-tmp sweeps all inactive _MEI* dirs
+	var botData = Path.Combine(tempRoot, "botdata");
+	var ownMei = Path.Combine(botData, "ytdlp-tmp", "_MEIown5");
+	Directory.CreateDirectory(ownMei);
+	File.WriteAllBytes(Path.Combine(ownMei, "chunk.bin"), new byte[8192]);
+	var ownSweep = YtDlpTemp.SweepOrphaned(explicitDataDir: botData, includeSystemTemp: false);
+	Check("SweepOrphaned bot own dir count", 1, ownSweep.RemovedDirs);
+	Check("SweepOrphaned bot own dir bytes", 8192L, ownSweep.ReclaimedBytes);
+	Check("own _MEI removed", false, Directory.Exists(ownMei));
+
+	// Graceful stop terminates a running child process and releases ActiveCount
+	var psi = OperatingSystem.IsWindows()
+		? new System.Diagnostics.ProcessStartInfo("cmd.exe", "/C ping -n 30 127.0.0.1 >nul") { UseShellExecute = false, CreateNoWindow = true }
+		: new System.Diagnostics.ProcessStartInfo("sh", "-c \"sleep 30\"") { UseShellExecute = false };
+	var guard = YtDlpTemp.TrackProcess();
+	var proc = System.Diagnostics.Process.Start(psi)!;
+	Check("ActiveCount incremented", 1, YtDlpTemp.ActiveCount);
+	YtDlpTemp.StopGracefully(proc, guard, disposeWhenDone: true);
+	var deadline = DateTime.UtcNow.AddSeconds(6);
+	while (YtDlpTemp.ActiveCount > 0 && DateTime.UtcNow < deadline)
+		Thread.Sleep(50);
+	Check("ActiveCount returns to 0 after graceful stop", 0, YtDlpTemp.ActiveCount);
+}
+finally
+{
+	try { Directory.Delete(tempRoot, recursive: true); } catch { }
+}
+
 if (failed > 0)
 {
 	Console.Error.WriteLine($"unit tests failed: {failed} failed, {passed} passed");

@@ -27,7 +27,9 @@ public sealed class Scheduler(BotManager bots, Playlists playlists, RadioBrowser
 	// The first copy comes after a while: a session that breaks the start isn't written again at once.
 	DateTime lastSessionSave = DateTime.Now;
 	DateTime lastUpdateLook = DateTime.Now;
+	DateTime lastTempSweep = DateTime.Now;
 	int autoUpdating;
+	int sweepingTemp;
 	// A tick that came late (a pause, a slow radio lookup, the clock jumping) still runs what it passed; not older.
 	static readonly TimeSpan CatchUp = TimeSpan.FromMinutes(5);
 
@@ -80,6 +82,18 @@ public sealed class Scheduler(BotManager bots, Playlists playlists, RadioBrowser
 					try { await updates.AutoUpdateAsync(bots); }
 					catch (Exception ex) { log.LogWarning("Automatic update failed: {Error}", ex.Message); }
 					finally { Volatile.Write(ref autoUpdating, 0); }
+				});
+		}
+		// Periodic cleanup of any orphaned yt-dlp _MEI* temp directories (e.g. after unexpected crash/OOM).
+		if (now - lastTempSweep >= TimeSpan.FromMinutes(30))
+		{
+			lastTempSweep = now;
+			if (Interlocked.Exchange(ref sweepingTemp, 1) == 0)
+				_ = Task.Run(() =>
+				{
+					try { YtDlpTemp.SweepAndLog(includeSystemTemp: true, log); }
+					catch { }
+					finally { Volatile.Write(ref sweepingTemp, 0); }
 				});
 		}
 		// What plays, kept on disk in case Panda doesn't get to stop properly.

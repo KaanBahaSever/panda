@@ -95,10 +95,14 @@ public sealed partial class SystemInfo(PandaConfig config, Library library, BotM
 	{
 		try
 		{
-			using var p = Process.Start(new ProcessStartInfo(file, arg)
+			var psi = new ProcessStartInfo(file, arg)
 			{
 				RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false,
-			});
+			};
+			var isYtDlp = Path.GetFileName(file).Contains("yt-dlp", StringComparison.OrdinalIgnoreCase);
+			if (isYtDlp) YtDlpTemp.ApplyEnvironment(psi);
+			using var guard = isYtDlp ? YtDlpTemp.TrackProcess() : null;
+			using var p = Process.Start(psi);
 			if (p is null) return null;
 			using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
 			_ = p.StandardError.ReadToEndAsync(cts.Token);

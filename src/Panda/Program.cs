@@ -202,6 +202,9 @@ builder.Services.AddAuthorizationBuilder()
 	.AddPolicy(PanelApi.ManageBot, p => p.RequireRole(Roles.Admin, Roles.Owner));
 
 var app = builder.Build();
+// Route yt-dlp temp extraction to disk and immediately reclaim any orphaned _MEI* RAM/temp folders
+// left behind by earlier runs or versions (including systemd PrivateTmp across in-place self-updates).
+YtDlpTemp.Initialize(dataDir, app.Logger);
 
 // Behind a proxy (Caddy, nginx) every request comes from it: the visitor's own address is in X-Forwarded-For,
 // believed only from the proxy (this machine, or one named in panel.trustedProxies). The login guard counts

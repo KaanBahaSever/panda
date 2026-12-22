@@ -430,6 +430,7 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 			UseShellExecute = false,
 			StandardOutputEncoding = Encoding.UTF8,
 		};
+		YtDlpTemp.ApplyEnvironment(psi);
 		foreach (var a in BaseArgs(youtube)) psi.ArgumentList.Add(a);
 		psi.ArgumentList.Add("-J");
 		foreach (var a in extra) psi.ArgumentList.Add(a);
@@ -437,8 +438,17 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 		// yt-dlp can hang on a stalled connection; a chat command must not wait forever.
 		using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
 		timeout.CancelAfter(MetadataTimeout);
-		using var proc = StartProcess(psi);
-		using var reg = timeout.Token.Register(() => Kill(proc));
+		var guard = YtDlpTemp.TrackProcess();
+		Process proc;
+		try { proc = StartProcess(psi); }
+		catch { guard.Dispose(); throw; }
+		var released = 0;
+		void StopOnce()
+		{
+			if (Interlocked.Exchange(ref released, 1) == 0)
+				YtDlpTemp.StopGracefully(proc, guard, disposeWhenDone: true, log: log);
+		}
+		using var reg = timeout.Token.Register(StopOnce);
 		string output;
 		Task<string> stderr;
 		try
@@ -450,9 +460,26 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 		}
 		catch (OperationCanceledException) when (!ct.IsCancellationRequested)
 		{
+			StopOnce();
 			throw new YouTubeException("timeout");
 		}
-		if (proc.ExitCode != 0 || output.Length == 0)
+		catch
+		{
+			StopOnce();
+			throw;
+		}
+		int exitCode;
+		if (Interlocked.Exchange(ref released, 1) == 0)
+		{
+			exitCode = proc.ExitCode;
+			guard.Dispose();
+			proc.Dispose();
+		}
+		else
+		{
+			throw new YouTubeException(ct.IsCancellationRequested ? "cancelled" : "timeout");
+		}
+		if (exitCode != 0 || output.Length == 0)
 			throw new YouTubeException(FriendlyError(await stderr));
 		using var doc = JsonDocument.Parse(output);
 		return doc.RootElement.Clone();
@@ -476,6 +503,7 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 			RedirectStandardError = true,
 			UseShellExecute = false,
 		};
+		YtDlpTemp.ApplyEnvironment(yt);
 		foreach (var a in BaseArgs(track.IsYouTube)) yt.ArgumentList.Add(a);
 		if (track.IsYouTube && attempt >= 2 && (config.YouTube.RetryPlayerClients ?? "").Trim() is { Length: > 0 } clients)
 			foreach (var a in new[] { "--extractor-args", $"youtube:player_client={clients}" })
@@ -488,11 +516,14 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 		var ff = FfmpegInfo(["-i", "pipe:0", .. SeekArgs(startSeconds / (sound?.Rate ?? 1))], stdin: true, af: sound?.Filter);
 		// Only this one: other calls get paths that may be relative to Panda's own folder.
 		if (Directory.Exists(WorkDir.Value)) yt.WorkingDirectory = WorkDir.Value;
-		var ytProc = StartProcess(yt);
+		var ytGuard = YtDlpTemp.TrackProcess();
+		Process ytProc;
+		try { ytProc = StartProcess(yt); }
+		catch { ytGuard.Dispose(); throw; }
 		Process ffProc;
 		try { ffProc = StartProcess(ff); }
-		catch { Kill(ytProc); ytProc.Dispose(); throw; }
-		return new AudioStream(ytProc, ffProc, log, teePath, teeDone);
+		catch { YtDlpTemp.StopGracefully(ytProc, ytGuard, disposeWhenDone: true, log: log); throw; }
+		return new AudioStream(ytProc, ffProc, log, teePath, teeDone, ytGuard: ytGuard);
 	}
 
 	// "saver": YouTube's ~70 kbps Opus instead of ~130–160 kbps; the bot sends 96 kbps anyway.
@@ -586,36 +617,49 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 			RedirectStandardError = true,
 			UseShellExecute = false,
 		};
+		YtDlpTemp.ApplyEnvironment(psi);
 		foreach (var a in BaseArgs()) psi.ArgumentList.Add(a);
 		foreach (var a in new[] { "--quiet", "--no-playlist", "--no-part", "-f", Format(track), "-o", path, track.Url })
 			psi.ArgumentList.Add(a);
 
-		using var proc = StartProcess(psi);
-		using var reg = ct.Register(() => Kill(proc));
+		var guard = YtDlpTemp.TrackProcess();
+		Process proc;
+		try { proc = StartProcess(psi); }
+		catch { guard.Dispose(); throw; }
+		var released = 0;
+		void StopOnce()
+		{
+			if (Interlocked.Exchange(ref released, 1) == 0)
+				YtDlpTemp.StopGracefully(proc, guard, disposeWhenDone: true, log: log);
+		}
+		using var reg = ct.Register(StopOnce);
 		var stderr = proc.StandardError.ReadToEndAsync(CancellationToken.None);
 		_ = proc.StandardOutput.ReadToEndAsync(CancellationToken.None);
-		await proc.WaitForExitAsync(CancellationToken.None);
+		try
+		{
+			await proc.WaitForExitAsync(CancellationToken.None);
+		}
+		catch
+		{
+			StopOnce();
+			throw;
+		}
+		var exitCode = -1;
+		if (Interlocked.Exchange(ref released, 1) == 0)
+		{
+			exitCode = proc.ExitCode;
+			guard.Dispose();
+			proc.Dispose();
+		}
 		ct.ThrowIfCancellationRequested();
-		if (proc.ExitCode != 0)
+		if (exitCode != 0)
 			log.LogWarning("Could not download {Id}: {Error}", track.Id, FriendlyError(await stderr));
-		return proc.ExitCode == 0;
+		return exitCode == 0;
 	}
 
 	// yt-dlp sending an HLS stream (SoundCloud, Twitch...) to stdout keeps its pieces ("--Frag3") in the
-	// folder it runs in: a folder of its own, emptied when Panda starts.
-	static readonly Lazy<string> WorkDir = new(() =>
-	{
-		var dir = Path.Combine(Path.GetTempPath(), $"panda-ytdlp-{Environment.UserName}-{Environment.ProcessId}");
-		try
-		{
-			if (Directory.Exists(dir) && new DirectoryInfo(dir).LinkTarget is null) Directory.Delete(dir, recursive: true);
-			Directory.CreateDirectory(dir);
-			if (!OperatingSystem.IsWindows())
-				File.SetUnixFileMode(dir, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-		}
-		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
-		return dir;
-	});
+	// folder it runs in: kept on disk inside Panda's data directory instead of RAM-backed /tmp.
+	static readonly Lazy<string> WorkDir = new(() => YtDlpTemp.GetWorkDir());
 
 	Process StartProcess(ProcessStartInfo psi)
 	{
@@ -669,18 +713,23 @@ public sealed partial class YouTube(PandaConfig config, ILogger<YouTube> log)
 public sealed class AudioStream : IDisposable
 {
 	readonly Process? yt;
+	readonly IDisposable? ytGuard;
 	readonly Process ff;
+	readonly ILogger log;
 	readonly bool teeing;
+	int ytReleased;
 	readonly StringBuilder ytErrors = new();
 	public Stream Pcm => ff.StandardOutput.BaseStream;
 
 	readonly CancellationTokenSource? radioStop;
 
 	/// <param name="ffErrors">ffmpeg reads the source itself (a link): its errors count like yt-dlp's.</param>
-	public AudioStream(Process? yt, Process ff, ILogger log, string? teePath = null, Action<bool>? teeDone = null, bool ffErrors = false)
+	public AudioStream(Process? yt, Process ff, ILogger log, string? teePath = null, Action<bool>? teeDone = null, bool ffErrors = false, IDisposable? ytGuard = null)
 	{
 		this.yt = yt;
+		this.ytGuard = ytGuard;
 		this.ff = ff;
+		this.log = log;
 		teeing = yt != null && teePath != null;
 		if (yt != null)
 		{
@@ -825,7 +874,11 @@ public sealed class AudioStream : IDisposable
 				{
 					if (tee is null)
 					{
-						if (teeing) YouTube.Kill(yt);
+						if (teeing)
+						{
+							try { yt.StandardOutput.Close(); } catch { }
+							YtDlpTemp.StopGracefully(yt, log: log);
+						}
 						break;
 					}
 					continue;
@@ -836,7 +889,11 @@ public sealed class AudioStream : IDisposable
 					ffAlive = false;
 					if (tee is null)
 					{
-						if (teeing) YouTube.Kill(yt);
+						if (teeing)
+						{
+							try { yt.StandardOutput.Close(); } catch { }
+							YtDlpTemp.StopGracefully(yt, log: log);
+						}
 						break;
 					}
 				}
@@ -855,8 +912,14 @@ public sealed class AudioStream : IDisposable
 			}
 			if (teeing)
 			{
-				yt.Dispose();
+				if (Interlocked.Exchange(ref ytReleased, 1) == 0)
+					YtDlpTemp.StopGracefully(yt, ytGuard, disposeWhenDone: true, log: log);
 				teeDone?.Invoke(complete);
+			}
+			else
+			{
+				// Normal end of stream: release the active-process guard immediately.
+				try { if (yt.HasExited) ytGuard?.Dispose(); } catch { }
 			}
 		}
 	}
@@ -869,10 +932,10 @@ public sealed class AudioStream : IDisposable
 		YouTube.Kill(ff);
 		ff.Dispose();
 		// While saving, yt-dlp finishes the download on its own and Pump cleans up.
-		if (yt != null && !teeing)
+		if (yt != null && !teeing && Interlocked.Exchange(ref ytReleased, 1) == 0)
 		{
-			YouTube.Kill(yt);
-			yt.Dispose();
+			try { yt.StandardOutput.Close(); } catch { }
+			YtDlpTemp.StopGracefully(yt, ytGuard, disposeWhenDone: true, log: log);
 		}
 	}
 }
